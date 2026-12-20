@@ -54,6 +54,7 @@ figcaption{color:var(--muted);font-size:14px;margin-top:6px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}.board h3{margin:0 0 8px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
 .thumb{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit;color:inherit}
 .thumb[hidden]{display:none}
@@ -84,7 +85,7 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 @media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
 </style></head><body><header class="hero"><div class="wrap"><h1>Rule check: Old pullback entry with a minimum pullback size</h1><p>With your old rules kept and small pullbacks removed, is this the trend and the pullback entry you mean?</p></div></header><nav><div class="wrap"><a href="../index.html">Overview</a><a href="../tests.html">Tests</a><a href="../checks.html" aria-current=page>Rule checks</a><a href="../method.html">Method</a><a href="../data.html">Data</a></div></nav><main><div class="wrap">
 <p class="small"><a href="../checks.html">All rule checks</a> &middot; 2026-11-05 &middot; round 1</p>
-<p><span class="chip run">Waiting for your marks</span></p>
+<p><span class="chip none">Parked: Only 22 trades in 14 years, too few to test. Parked for the pattern scan (D058).</span></p>
 <div class="two">
 <div class="card"><h3>Draft rules</h3><ol class="rules"><li>1-hour candles. Your old trend structure, unchanged: low 1, high 2, low 3, high 4, low 5, high 6, with higher highs and higher lows, and at least 80 of the last 100 closes above the 200 SMA (orange line). Shorts mirror this.</li><li>New: both pullbacks inside the trend, high 2 to low 3 and high 4 to low 5, are each at least 1.5 ATR deep and at least 5 candles long.</li><li>Your old entry, unchanged: after high 6, price pulls back into high 4&#x27;s support zone (blue band, plus and minus 0.5 ATR).</li><li>A down candle is followed by an up candle closing at least half the down candle&#x27;s body above its close.</li><li>Entry at the next candle&#x27;s open. Stop 1 ATR below high 4, target 1.5R.</li><li>Cancelled by a close below the stop level, the trend filter failing, or 100 candles without entry.</li></ol></div>
 <div class="card"><h3>How to mark</h3><ul>
@@ -160,4 +161,4 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-20 22:56. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-20 23:16. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
