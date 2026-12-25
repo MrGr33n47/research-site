@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What limits v3&#x27;s 1-hour lead: an edge study of exits, filters and trade count</title><style>
+:root{--bg:#f4f6f9;--surface:#fff;--raised:#f8f9fb;--ink:#16191d;--muted:#5b6470;--line:#e1e5ea;--accent:#2f6fb5;
+--good:#157a49;--good-soft:#e5f4ec;--bad:#b23a2c;--bad-soft:#fbeae7;--warn:#9a6400;--warn-soft:#fbf1dd;--none:#5f6773;--none-soft:#eef0f3;--hero:linear-gradient(135deg,#1d3557,#2f6fb5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1013;--surface:#161a1f;--raised:#1b2026;--ink:#e7e9ec;--muted:#a0a8b2;--line:#2b3138;
+--accent:#7fb2e5;--good:#43b97d;--good-soft:#16281f;--bad:#e8705f;--bad-soft:#2e1a17;--warn:#e3a640;--warn-soft:#2c2414;--none:#a3aab4;--none-soft:#22272d;--hero:linear-gradient(135deg,#13233a,#24507f)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+header.hero{background:var(--hero);color:#fff}
+header.hero .wrap{padding:28px 16px 24px}
+header.hero h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+header.hero p{margin:0;max-width:800px;opacity:.92}
+nav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:22px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;padding:13px 0;white-space:nowrap;border-bottom:2px solid transparent;font-size:15px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--accent);font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+main{padding:24px 0 56px}
+h2{font-size:21px;margin:34px 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{color:var(--muted);font-size:17px;max-width:800px}
+.small{color:var(--muted);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-size:26px;line-height:1.2}
+.tile span{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.card ul{margin:6px 0 0;padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+.testcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.testcard:hover{box-shadow:0 6px 20px rgba(0,0,0,.12);transform:translateY(-1px)}
+.testcard img{width:100%;aspect-ratio:880/418;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+.testcard .body{padding:14px 16px}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.chip.good{color:var(--good);background:var(--good-soft)}.chip.bad{color:var(--bad);background:var(--bad-soft)}
+.chip.run{color:var(--warn);background:var(--warn-soft)}.chip.none{color:var(--none);background:var(--none-soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
+tr:last-child td{border-bottom:0}
+ul.tasks{list-style:none;padding:0;margin:0}
+ul.tasks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.tasks li:last-child{border-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.two>*,.grid>*{min-width:0}
+img{max-width:100%}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.rules{margin:0;padding-left:20px}
+ol.rules li{margin:4px 0}
+figure{margin:0}
+.chart{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}.board h3{margin:0 0 8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
+.thumb{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit;color:inherit}
+.thumb[hidden]{display:none}
+.thumb img{width:100%;display:block;background:#fff}
+.thumb span{display:block;padding:8px 10px;font-size:13px}
+.thumb .win{color:var(--good);font-weight:600}.thumb .loss{color:var(--bad);font-weight:600}
+dialog{border:0;border-radius:12px;padding:0;width:min(1100px,96vw);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog img{width:100%;display:block;background:#fff}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+dialog button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.stage{margin-top:30px}
+footer{color:var(--muted);font-size:13px;padding:0 0 32px}
+.marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px}
+.mark{background:var(--surface);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.mark[data-m=y]{border-color:var(--good)}.mark[data-m=n]{border-color:var(--bad)}
+.mark .thumb{border:0;border-radius:0;width:100%}
+.mark .do{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.mark .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pick{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 16px;cursor:pointer}
+.pick.y[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#fff}
+.pick.n[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.mark textarea{font:inherit;font-size:14px;width:100%;min-height:54px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--raised);color:var(--ink);resize:vertical}
+.sendbar{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:18px;
+display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.sendbar .main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.meter{flex:1 1 160px;height:8px;background:var(--none-soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);width:0}
+@media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
+</style></head><body><header class="hero"><div class="wrap"><h1>What limits v3&#x27;s 1-hour lead: an edge study of exits, filters and trade count</h1><p>v3&#x27;s entries beat random ones, but the result is too small and too rare to be a business, and the 13 new crosses lost. Where does the lead come from, and could better exits, a filter, or more trades turn it into an edge?</p></div></header><nav><div class="wrap"><a href="../index.html">Overview</a><a href="../tests.html">Tests</a><a href="../checks.html">Rule checks</a><a href="../procedure.html">Your procedure</a><a href="../method.html">Method</a><a href="../data.html">Data</a></div></nav><main><div class="wrap">
+<p class="small"><a href="../tests.html">All tests</a> &middot; 2026-12-25 &middot; 28 pairs, 1-hour, 2010 to Oct 2023, v3&#x27;s own 137 trades</p>
+<p><span class="chip run">Running</span> <b>Plan pushed, study running. It can point to ideas worth a fresh test, but it can&#x27;t prove an edge on data already used.</b></p>
+
+<div class="two">
+<div class="card"><h3>Rules tested</h3><ol class="rules"><li>v3 stays exactly as it is. The study uses v3&#x27;s own 137 entries on 28 pairs and only changes the way out, or which trades are kept. A baseline must reproduce v3&#x27;s published numbers first.</li><li>Diagnostics: where setups drop out between trend and trade; how far each trade runs in favour before its stop (share reaching 1R, 2R, 3R, 5R) against random entries; what costs take; results by the trend&#x27;s leg; the yearly return this gives at 1% risk.</li><li>Exit tests on the same entries: v3&#x27;s own exits; a fixed 2R target; a fixed 3R target; no target with a trailing stop (highest high since entry minus 3 ATR, moved at each 1-hour close, never back); half v3 and half trailing; v3&#x27;s target with the stop moved to the entry once price is 1R in favour.</li><li>Filter tests on v3&#x27;s exits: keep a trade only if the 4-hour trend agrees (your trend rules, approved on 4-hour charts); or the entry is 07:00 to 20:00 UTC; or the spread plus commission is under 10% of the risk; or the setup is on the trend&#x27;s first or second leg.</li><li>Every exit and filter is applied to 200 random entries per trade too (inside approved trends, same direction, year and stop size), so each row shows whether a change helps v3&#x27;s entries more than random ones.</li><li>Each number is given with real costs (bid and ask plus 0.7 pips) and with no costs. An idea counts only if, with real costs, it beats v3 by +0.05R a trade, is better on both the first 15 pairs and the 13 new crosses, beats random by +0.05R (and on the new crosses), keeps 60+ trades and stays positive without its best pair.</li><li>Even an idea that clears every bar is only a candidate for a fresh test on new data: nine variants on data already used makes a lucky pass likely. Plan pushed before any breakdown was looked at (D086). The holdout stays unused.</li></ol></div>
+<div><h3>Example</h3><figure><img class="chart" src="../charts/edge-study-v1/edge-exits.png" alt="The exits tested, drawn from made-up prices: v3&#x27;s target, 2R, 3R, the trailing stop and the break-even move."><figcaption>The exits tested, drawn from made-up prices: v3&#x27;s target, 2R, 3R, the trailing stop and the break-even move.</figcaption></figure></div>
+</div>
+<h2>Results</h2>
+<div class="two"><div class="scroll"><table><tbody><tr><td>Status</td><td><b>Plan pushed before any breakdown was looked at (D086); running</b></td></tr><tr><td>Entries</td><td><b>v3&#x27;s own 137 trades on 28 pairs, unchanged</b></td></tr><tr><td>Exits tested</td><td><b>5, each against v3&#x27;s own exits and random entries</b></td></tr><tr><td>Filters tested</td><td><b>4, each against random entries with the same filter</b></td></tr><tr><td>Holdout</td><td><b>Unused</b></td></tr></tbody></table></div><div class="card"><h3>What it shows</h3><ul><li>Running now. Results, the report and chart examples of every exit and filter will appear here.</li></ul></div></div>
+
+
+<h2>Chart library</h2>
+<p class="small">Our own diagrams of the exits and filters, drawn from made-up prices (no market data). 2 charts. Click one to enlarge, then use the arrows or arrow keys to step through.</p>
+<div class="gallery"><button class="thumb" data-full="../charts/edge-study-v1/edge-exits.png" data-cap="The exits tested, drawn from made-up prices: v3&#x27;s target, 2R, 3R, the trailing stop and the break-even move." data-o="all"><img loading="lazy" src="../charts/edge-study-v1/edge-exits.png" alt="The exits tested, drawn from made-up prices: v3&#x27;s target, 2R, 3R, the trailing stop and the break-even move."><span class="">The exits tested, drawn from made-up prices: v3&#x27;s target, 2R, 3R, the trailing stop and the break-even move.</span></button><button class="thumb" data-full="../charts/edge-study-v1/edge-filters.png" data-cap="The four filters, each judged at the entry." data-o="all"><img loading="lazy" src="../charts/edge-study-v1/edge-filters.png" alt="The four filters, each judged at the entry."><span class="">The four filters, each judged at the entry.</span></button></div>
+
+<dialog id="box"><img id="boximg" alt=""><div class="bar"><span id="boxcap" class="small"></span><span>
+<button id="boxprev" aria-label="Previous chart">&#8592;</button> <button id="boxnext" aria-label="Next chart">&#8594;</button> <button id="boxclose">Close</button></span></div></dialog>
+<script>
+const items=[...document.querySelectorAll(".thumb")];let at=0;
+function visible(){return items.filter(i=>!i.hidden)}
+function show(i){const v=visible();if(!v.length)return;at=(i+v.length)%v.length;const t=v[at];const img=document.getElementById("boximg");img.src=t.dataset.full;
+img.alt=t.dataset.cap;document.getElementById("boxcap").textContent=`${at+1} of ${v.length}: ${t.dataset.cap}`;const d=document.getElementById("box");if(!d.open)d.showModal()}
+items.forEach(t=>t.addEventListener("click",()=>show(visible().indexOf(t))));
+document.getElementById("boxclose").onclick=()=>document.getElementById("box").close();
+document.getElementById("boxprev").onclick=()=>show(at-1);document.getElementById("boxnext").onclick=()=>show(at+1);
+document.addEventListener("keydown",e=>{if(!document.getElementById("box").open)return;if(e.key==="ArrowRight")show(at+1);if(e.key==="ArrowLeft")show(at-1)});
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
+</script>
+
+</div></main><footer><div class="wrap">Updated 2026-12-25 23:31. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
