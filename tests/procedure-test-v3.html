@@ -39,6 +39,10 @@ table{border-collapse:collapse;width:100%;background:var(--surface);border:1px s
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
 tr:last-child td{border-bottom:0}
+table.data th,table.data td{padding:6px 10px;font-size:14px;white-space:nowrap}
+table.data td:first-child{font-weight:600}
+details{margin:18px 0}
+summary{cursor:pointer;padding:10px 0}
 ul.tasks{list-style:none;padding:0;margin:0}
 ul.tasks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 ul.tasks li:last-child{border-bottom:0}
@@ -94,6 +98,7 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 <h2>Results</h2>
 <div class="two"><div class="scroll"><table><tbody><tr><td>Trades</td><td><b>77</b></td></tr><tr><td>Win rate</td><td><b>44.2%</b></td></tr><tr><td>Average win / loss</td><td><b>+1.54R / -1.02R</b></td></tr><tr><td>Per trade after costs</td><td><b>+0.112R</b></td></tr><tr><td>95% range</td><td><b>-0.25R to +0.45R</b></td></tr><tr><td>Random entries, same trend</td><td><b>-0.153R</b></td></tr><tr><td>$10,000 play account became</td><td><b>$10,814</b></td></tr><tr><td>Deepest drawdown</td><td><b>$1,084 (9.6%)</b></td></tr><tr><td>Longest losing streak</td><td><b>9 trades</b></td></tr><tr><td>Pairs positive</td><td><b>10 of 15</b></td></tr><tr><td>Loss rate</td><td><b>55.8% (43 stops, 34 targets)</b></td></tr><tr><td>Target size, median</td><td><b>1.53R (middle half 1.04R to 1.94R)</b></td></tr><tr><td>Win rate needed to break even after costs</td><td><b>39.2%</b></td></tr><tr><td>Random entries win rate, same exits</td><td><b>36.1%</b></td></tr><tr><td>Beats random entries by</td><td><b>+0.265R (95% range -0.068R to +0.594R)</b></td></tr><tr><td>Setups dropped by the new rules</td><td><b>52 never within 0.25 ATR, 36 pullback before the break under 3 ATR, 33 closed through the zone first, 13 pullback before the break over 45 candles, 3 targets under 0.5R, 1 no break in time</b></td></tr><tr><td>Trigger also a classic pattern</td><td><b>58 trades +0.115R; plain break only 19 trades +0.104R</b></td></tr><tr><td>Buys / sells</td><td><b>38 trades +0.000R / 39 trades +0.221R</b></td></tr><tr><td>3-year periods positive</td><td><b>3 of 5</b></td></tr><tr><td>Robustness: minimum target 1R</td><td><b>58 trades, +0.213R; the 19 trades with targets under 1R averaged -0.194R</b></td></tr><tr><td>v2 on 153 trades</td><td><b>+0.077R a trade, total +11.8R, $11,069. v3 total +8.6R</b></td></tr></tbody></table></div><div class="card"><h3>What it shows</h3><ul><li>+0.112R a trade after costs, up from v2&#x27;s +0.077R, but on half the trades (77). One trade&#x27;s result varies by about 1.4R, so the uncertainty on 77 trades is about 0.16R: the 0.035R difference is noise.</li><li>In total v3 earned less than v2: +8.6R against +11.8R, $10,814 against $11,069 in 14 years.</li><li>Checked after the rules were pushed: the v2 setups that v3 drops had done better in v2 (88 trades, +0.135R) than the ones it keeps (65 trades, -0.001R). The new filters didn&#x27;t remove v2&#x27;s losers.</li><li>Your 31 marks against v2&#x27;s hidden results: trades you marked Right averaged -0.06R (14), Wrong +0.37R (17). Too few to judge your eye, but no sign yet that filtering by eye removes losing trades.</li><li>Fails on size: 5.6 trades a year across 15 pairs. Even a real +0.1R edge would make about 0.6R a year at that rate.</li></ul></div></div>
 
+
 <h2>Play account</h2><figure><img class="chart" src="../charts/procedure-test-v3/equity.png" alt="Account balance over time"><figcaption>$10,000 start, risking 1% of the balance at each entry, in exit order across all pairs. After spread and commission.</figcaption></figure>
 
 <h2>Chart library</h2>
@@ -115,4 +120,4 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-26 13:47. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-26 19:05. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>

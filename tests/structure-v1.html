@@ -39,6 +39,10 @@ table{border-collapse:collapse;width:100%;background:var(--surface);border:1px s
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
 tr:last-child td{border-bottom:0}
+table.data th,table.data td{padding:6px 10px;font-size:14px;white-space:nowrap}
+table.data td:first-child{font-weight:600}
+details{margin:18px 0}
+summary{cursor:pointer;padding:10px 0}
 ul.tasks{list-style:none;padding:0;margin:0}
 ul.tasks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 ul.tasks li:last-child{border-bottom:0}
@@ -96,6 +100,7 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 
 
 
+
 <h2>Chart library</h2>
 <p class="small">Every setup found. 10 charts. Click one to enlarge, then use the arrows or arrow keys to step through.</p>
 <div class="gallery"><button class="thumb" data-full="../charts/structure-v1/AUDJPY-S2.png" data-cap="AUDJPY-S2, 03 Feb 2020 07:00 UTC" data-o="all"><img loading="lazy" src="../charts/structure-v1/AUDJPY-S2.png" alt="AUDJPY-S2, 03 Feb 2020 07:00 UTC"><span class="">AUDJPY-S2, 03 Feb 2020 07:00 UTC</span></button><button class="thumb" data-full="../charts/structure-v1/GBPCHF-S1.png" data-cap="GBPCHF-S1, 29 Apr 2015 09:00 UTC" data-o="all"><img loading="lazy" src="../charts/structure-v1/GBPCHF-S1.png" alt="GBPCHF-S1, 29 Apr 2015 09:00 UTC"><span class="">GBPCHF-S1, 29 Apr 2015 09:00 UTC</span></button><button class="thumb" data-full="../charts/structure-v1/CADJPY-S2.png" data-cap="CADJPY-S2, 06 Oct 2021 07:00 UTC" data-o="all"><img loading="lazy" src="../charts/structure-v1/CADJPY-S2.png" alt="CADJPY-S2, 06 Oct 2021 07:00 UTC"><span class="">CADJPY-S2, 06 Oct 2021 07:00 UTC</span></button><button class="thumb" data-full="../charts/structure-v1/EURAUD-S1.png" data-cap="EURAUD-S1, 02 Aug 2013 20:00 UTC" data-o="all"><img loading="lazy" src="../charts/structure-v1/EURAUD-S1.png" alt="EURAUD-S1, 02 Aug 2013 20:00 UTC"><span class="">EURAUD-S1, 02 Aug 2013 20:00 UTC</span></button><button class="thumb" data-full="../charts/structure-v1/CADJPY-S1.png" data-cap="CADJPY-S1, 21 Apr 2020 19:00 UTC" data-o="all"><img loading="lazy" src="../charts/structure-v1/CADJPY-S1.png" alt="CADJPY-S1, 21 Apr 2020 19:00 UTC"><span class="">CADJPY-S1, 21 Apr 2020 19:00 UTC</span></button><button class="thumb" data-full="../charts/structure-v1/USDCAD-S1.png" data-cap="USDCAD-S1, 25 Aug 2017 13:00 UTC" data-o="all"><img loading="lazy" src="../charts/structure-v1/USDCAD-S1.png" alt="USDCAD-S1, 25 Aug 2017 13:00 UTC"><span class="">USDCAD-S1, 25 Aug 2017 13:00 UTC</span></button><button class="thumb" data-full="../charts/structure-v1/EURCHF-S1.png" data-cap="EURCHF-S1, 03 Aug 2018 00:00 UTC" data-o="all"><img loading="lazy" src="../charts/structure-v1/EURCHF-S1.png" alt="EURCHF-S1, 03 Aug 2018 00:00 UTC"><span class="">EURCHF-S1, 03 Aug 2018 00:00 UTC</span></button><button class="thumb" data-full="../charts/structure-v1/AUDUSD-S1.png" data-cap="AUDUSD-S1, 25 May 2010 13:00 UTC" data-o="all"><img loading="lazy" src="../charts/structure-v1/AUDUSD-S1.png" alt="AUDUSD-S1, 25 May 2010 13:00 UTC"><span class="">AUDUSD-S1, 25 May 2010 13:00 UTC</span></button><button class="thumb" data-full="../charts/structure-v1/EURCHF-S2.png" data-cap="EURCHF-S2, 06 Aug 2018 14:00 UTC" data-o="all"><img loading="lazy" src="../charts/structure-v1/EURCHF-S2.png" alt="EURCHF-S2, 06 Aug 2018 14:00 UTC"><span class="">EURCHF-S2, 06 Aug 2018 14:00 UTC</span></button><button class="thumb" data-full="../charts/structure-v1/AUDJPY-S1.png" data-cap="AUDJPY-S1, 01 Sep 2011 04:00 UTC" data-o="all"><img loading="lazy" src="../charts/structure-v1/AUDJPY-S1.png" alt="AUDJPY-S1, 01 Sep 2011 04:00 UTC"><span class="">AUDJPY-S1, 01 Sep 2011 04:00 UTC</span></button></div>
@@ -115,4 +120,4 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-26 13:47. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-26 19:05. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>

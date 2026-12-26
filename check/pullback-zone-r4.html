@@ -39,6 +39,10 @@ table{border-collapse:collapse;width:100%;background:var(--surface);border:1px s
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
 tr:last-child td{border-bottom:0}
+table.data th,table.data td{padding:6px 10px;font-size:14px;white-space:nowrap}
+table.data td:first-child{font-weight:600}
+details{margin:18px 0}
+summary{cursor:pointer;padding:10px 0}
 ul.tasks{list-style:none;padding:0;margin:0}
 ul.tasks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 ul.tasks li:last-child{border-bottom:0}
@@ -161,4 +165,4 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-26 13:47. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-26 19:05. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>

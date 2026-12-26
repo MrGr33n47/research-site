@@ -39,6 +39,10 @@ table{border-collapse:collapse;width:100%;background:var(--surface);border:1px s
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
 tr:last-child td{border-bottom:0}
+table.data th,table.data td{padding:6px 10px;font-size:14px;white-space:nowrap}
+table.data td:first-child{font-weight:600}
+details{margin:18px 0}
+summary{cursor:pointer;padding:10px 0}
 ul.tasks{list-style:none;padding:0;margin:0}
 ul.tasks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 ul.tasks li:last-child{border-bottom:0}
@@ -96,6 +100,7 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 
 
 
+
 <h2>Chart library</h2>
 <p class="small">EURUSD, 2022, one chart per version. 7 charts. Click one to enlarge, then use the arrows or arrow keys to step through.</p>
 <div class="gallery"><button class="thumb" data-full="../charts/sr-robust/swing3.png" data-cap="Swing length 3" data-o="all"><img loading="lazy" src="../charts/sr-robust/swing3.png" alt="Swing length 3"><span class="">Swing length 3</span></button><button class="thumb" data-full="../charts/sr-robust/swing8.png" data-cap="Swing length 8" data-o="all"><img loading="lazy" src="../charts/sr-robust/swing8.png" alt="Swing length 8"><span class="">Swing length 8</span></button><button class="thumb" data-full="../charts/sr-robust/width015.png" data-cap="Narrow zones, 0.15 ATR" data-o="all"><img loading="lazy" src="../charts/sr-robust/width015.png" alt="Narrow zones, 0.15 ATR"><span class="">Narrow zones, 0.15 ATR</span></button><button class="thumb" data-full="../charts/sr-robust/width035.png" data-cap="Wide zones, 0.35 ATR" data-o="all"><img loading="lazy" src="../charts/sr-robust/width035.png" alt="Wide zones, 0.35 ATR"><span class="">Wide zones, 0.35 ATR</span></button><button class="thumb" data-full="../charts/sr-robust/previous.png" data-cap="Previous highs and lows" data-o="all"><img loading="lazy" src="../charts/sr-robust/previous.png" alt="Previous highs and lows"><span class="">Previous highs and lows</span></button><button class="thumb" data-full="../charts/sr-robust/round.png" data-cap="Round numbers" data-o="all"><img loading="lazy" src="../charts/sr-robust/round.png" alt="Round numbers"><span class="">Round numbers</span></button><button class="thumb" data-full="../charts/sr-robust/placebo.png" data-cap="One set of random levels" data-o="all"><img loading="lazy" src="../charts/sr-robust/placebo.png" alt="One set of random levels"><span class="">One set of random levels</span></button></div>
@@ -115,4 +120,4 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-26 13:47. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-26 19:05. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>

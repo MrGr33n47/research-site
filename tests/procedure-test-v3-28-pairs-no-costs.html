@@ -39,6 +39,10 @@ table{border-collapse:collapse;width:100%;background:var(--surface);border:1px s
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
 tr:last-child td{border-bottom:0}
+table.data th,table.data td{padding:6px 10px;font-size:14px;white-space:nowrap}
+table.data td:first-child{font-weight:600}
+details{margin:18px 0}
+summary{cursor:pointer;padding:10px 0}
 ul.tasks{list-style:none;padding:0;margin:0}
 ul.tasks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 ul.tasks li:last-child{border-bottom:0}
@@ -94,6 +98,7 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 <h2>Results</h2>
 <div class="two"><div class="scroll"><table><tbody><tr><td>Trades</td><td><b>137</b></td></tr><tr><td>Win rate</td><td><b>42.3%</b></td></tr><tr><td>Average win / loss</td><td><b>+1.58R / -1.00R</b></td></tr><tr><td>Per trade after costs</td><td><b>+0.093R</b></td></tr><tr><td>95% range</td><td><b>-0.16R to +0.36R</b></td></tr><tr><td>Random entries, same trend</td><td><b>+0.007R</b></td></tr><tr><td>$10,000 play account became</td><td><b>$11,172</b></td></tr><tr><td>Deepest drawdown</td><td><b>$1,522 (12.5%)</b></td></tr><tr><td>Longest losing streak</td><td><b>9 trades</b></td></tr><tr><td>Pairs positive</td><td><b>9 of 15</b></td></tr><tr><td>First 15 pairs</td><td><b>77 trades, +0.166R a trade, 44.2% wins; random entries -0.050R</b></td></tr><tr><td>13 new crosses</td><td><b>60 trades, -0.002R a trade, 40.0% wins (95% range -0.33R to +0.35R); random entries +0.080R</b></td></tr><tr><td>New crosses against random</td><td><b>v3 did 0.082R worse than random entries on the same pairs, even with no costs</b></td></tr><tr><td>Loss rate</td><td><b>57.7% (79 stops, 58 targets)</b></td></tr><tr><td>Target size, median</td><td><b>1.54R (middle half 1.03R to 1.97R)</b></td></tr><tr><td>Win rate needed to break even</td><td><b>37.8%</b></td></tr><tr><td>Beats random entries by (all 28)</td><td><b>+0.085R (95% range -0.153R to +0.327R)</b></td></tr><tr><td>Buys / sells</td><td><b>First 15: +0.052R / +0.278R. New crosses: +0.354R / -0.381R. The sides swap, which is what noise looks like</b></td></tr><tr><td>Best and worst new pairs</td><td><b>CHFJPY +6.6R on 4 trades, EURCAD +3.7R on 3; NZDJPY -5.0R on 7, EURNZD -3.7R on 8</b></td></tr><tr><td>3-year periods positive</td><td><b>2 of 5</b></td></tr><tr><td>Pairs positive</td><td><b>16 of 27 (10 of 14 old, 6 of 13 new)</b></td></tr><tr><td>Robustness: minimum target 1R</td><td><b>108 trades +0.079R; first 15 +0.173R (63), new crosses -0.053R (45)</b></td></tr><tr><td>With real costs (own page)</td><td><b>+0.021R a trade, $10,141; new crosses -0.096R</b></td></tr><tr><td>Check</td><td><b>Ran twice: the full run with charts gave exactly the same numbers as the first no-cost run</b></td></tr></tbody></table></div><div class="card"><h3>What it shows</h3><ul><li>Even with no spread and no commission, the 13 new crosses made nothing: -0.002R a trade on 60 trades, while random entries on the same pairs made +0.080R. The rules did worse than random on the only pairs they were never shaped on.</li><li>All 28 pairs: 137 trades at +0.093R a trade. $10,000 became $11,172 in 13.8 years (about $85 a year), with a deepest drawdown of $1,522 (12.5%). That&#x27;s a best case no broker gives.</li><li>Almost all the profit comes from the first 15 pairs (+0.166R), the history the rules were built and eye-checked on. That pattern is what fitting looks like.</li><li>Fails the pass rules even before costs: 137 trades (300 needed), +0.093R (0.10R needed), the 95% range includes zero, and only 2 of 5 periods are positive.</li></ul></div></div>
 
+
 <h2>Play account</h2><figure><img class="chart" src="../charts/procedure-test-v3-28-pairs-no-costs/equity.png" alt="Account balance over time"><figcaption>$10,000 start, risking 1% of the balance at each entry, in exit order across all 28 pairs. No costs (zero spread and commission).</figcaption></figure>
 
 <h2>Chart library</h2>
@@ -115,4 +120,4 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-26 13:47. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-26 19:05. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
