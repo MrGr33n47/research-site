@@ -32,6 +32,7 @@ h3{font-size:17px;margin:0 0 6px}
 .testcard img{width:100%;aspect-ratio:880/418;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
 .testcard .body{padding:14px 16px}
 .chip{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.chip.long{white-space:normal;border-radius:12px}
 .chip.good{color:var(--good);background:var(--good-soft)}.chip.bad{color:var(--bad);background:var(--bad-soft)}
 .chip.run{color:var(--warn);background:var(--warn-soft)}.chip.none{color:var(--none);background:var(--none-soft)}
 .scroll{overflow-x:auto}
@@ -93,7 +94,7 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 @media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
 </style></head><body><header class="hero"><div class="wrap"><h1>Rule check: Step 2 round 3: pullback to the broken swing (1-hour), reviewed by Claude</h1><p>You asked Claude to review this round itself. With your round 2 fixes, does the code find a real pullback, resting at the broken swing, inside a real trend? Claude&#x27;s marks are shown on each chart, with the reason for every Wrong.</p></div></header><nav><div class="wrap"><a href="../index.html">Overview</a><a href="../tests.html">Tests</a><a href="../checks.html" aria-current=page>Rule checks</a><a href="../bbr.html">BBR strategy</a><a href="../procedure.html">Your procedure</a><a href="../method.html">Method</a><a href="../data.html">Data</a></div></nav><main><div class="wrap">
 <p class="small"><a href="../checks.html">All rule checks</a> &middot; 2026-12-23 &middot; round 3</p>
-<p><span class="chip bad">Claude&#x27;s review, not yours: 59 of 100 Right: rules need fixing</span></p>
+<p><span class="chip bad long">Claude&#x27;s review, not yours: 59 of 100 Right: rules need fixing</span></p>
 <div class="two">
 <div class="card"><h3>The step 2 rules, round 3 (D063 to D066)</h3><ol class="rules"><li>Same base as round 2: 1-hour candles, all 15 pairs, 2010 to October 2023. After each BOS, the zone is the broken swing plus or minus 1 ATR; price must first run 3+ ATR past it; the setup candle is the first touch of the zone while the trend lives; the pullback is at least 3.5 ATR deep, at most 45 candles, on smaller candles than the leg.</li><li><b>New after round 2 (D066): it gives back between 30% and two thirds of the leg</b>, from the strong point to the star. Your round 2 notes: deeper ones looked like the trend breaking; shallower ones came after a huge previous pullback.</li><li><b>New after round 2 (D066): no lower low inside the leg</b> (no higher high in a downtrend): a swing low made after the BOS must not be broken before the setup candle. Your round 2 notes: 'making a lower low in this uptrend', 'new high made in the downtrend'.</li><li>How often (counted, no outcomes): 249 setups; 172 not shown in round 2, of which 100 are here.</li><li>Downtrends are the mirror image. Everything is known at the close of the setup candle.</li></ol></div>
 <div class="card"><h3>How to mark</h3><ul>
@@ -157,16 +158,17 @@ paint();
 <dialog id="box"><div class="pic"><img id="boximg" alt=""></div><div class="bar"><span id="boxcap" class="small"></span><span>
 <button id="boxprev" aria-label="Previous chart">&#8592;</button> <button id="boxnext" aria-label="Next chart">&#8594;</button> <button id="boxclose">Close</button></span></div></dialog>
 <script>
-const items=[...document.querySelectorAll(".thumb")];let at=0;
-function visible(){return items.filter(i=>!i.hidden)}
+const items=[...document.querySelectorAll(".thumb")];let at=0,group=null;
+const own=t=>t.closest("[data-own]");
+function visible(){return items.filter(i=>!i.hidden&&own(i)===group)}
 function show(i){const v=visible();if(!v.length)return;at=(i+v.length)%v.length;const t=v[at];const img=document.getElementById("boximg");img.onload=()=>document.getElementById("box").classList.toggle("wide",img.naturalWidth>2.2*img.naturalHeight);img.src=t.dataset.full;
 img.alt=t.dataset.cap;document.getElementById("boxcap").textContent=`${at+1} of ${v.length}: ${t.dataset.cap}`;const d=document.getElementById("box");if(!d.open)d.showModal()}
-items.forEach(t=>t.addEventListener("click",()=>show(visible().indexOf(t))));
+items.forEach(t=>t.addEventListener("click",()=>{group=own(t);show(visible().indexOf(t))}));
 document.getElementById("boxclose").onclick=()=>document.getElementById("box").close();
 document.getElementById("boxprev").onclick=()=>show(at-1);document.getElementById("boxnext").onclick=()=>show(at+1);
 document.addEventListener("keydown",e=>{if(!document.getElementById("box").open)return;if(e.key==="ArrowRight")show(at+1);if(e.key==="ArrowLeft")show(at-1)});
 document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
+const f=b.dataset.f;items.filter(i=>!own(i)).forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-26 22:27. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-26 23:02. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>

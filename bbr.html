@@ -32,6 +32,7 @@ h3{font-size:17px;margin:0 0 6px}
 .testcard img{width:100%;aspect-ratio:880/418;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
 .testcard .body{padding:14px 16px}
 .chip{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.chip.long{white-space:normal;border-radius:12px}
 .chip.good{color:var(--good);background:var(--good-soft)}.chip.bad{color:var(--bad);background:var(--bad-soft)}
 .chip.run{color:var(--warn);background:var(--warn-soft)}.chip.none{color:var(--none);background:var(--none-soft)}
 .scroll{overflow-x:auto}
@@ -93,16 +94,27 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 @media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
 </style></head><body><header class="hero"><div class="wrap"><h1>BBR: Bollinger Band Reversal</h1><p>Main daily support and resistance, then a 1-hour reversal candle outside the band.</p></div></header><nav><div class="wrap"><a href="index.html">Overview</a><a href="tests.html">Tests</a><a href="checks.html">Rule checks</a><a href="bbr.html" aria-current=page>BBR strategy</a><a href="procedure.html">Your procedure</a><a href="method.html">Method</a><a href="data.html">Data</a></div></nav><main><div class="wrap">
 <p class="lead">The Bollinger Band Reversal from the three Desire To Trade PDFs you sent, rebuilt as exact rules. It trades reversals: the opposite of v3, but in the same order of
-structure, place, trigger and exits. <b>The test is running now.</b></p>
+structure, place, trigger and exits. <b>Tested on 28 pairs: no edge, even with no costs.</b></p>
+<h2>The result <span class="chip bad">Failed</span></h2>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Trades</th><th>Average a trade</th><th>Made money</th><th>Random entries</th><th>$10,000 became</th></tr></thead><tbody><tr><td>Main zones, no costs: the test</td><td>369</td><td><b>-0.078R</b></td><td>22.5%</td><td>0.000R</td><td>$7,283</td></tr><tr><td>Main zones, real costs</td><td>424</td><td><b>-0.214R</b></td><td>19.8%</td><td>-0.152R</td><td>$3,908</td></tr><tr><td>Coach&#x27;s robot zones, no costs</td><td>3,748</td><td><b>-0.028R</b></td><td>24.5%</td><td>-0.017R</td><td>-</td></tr><tr><td>Coach&#x27;s robot zones, real costs</td><td>4,301</td><td><b>-0.189R</b></td><td>21.4%</td><td>-</td><td>-</td></tr><tr><td>Same 1-hour signal away from main zones, no costs</td><td>10,046</td><td><b>+0.004R</b></td><td>28.4%</td><td>-</td><td>-</td></tr></tbody></table></div>
+<p class="small">R is the amount risked on a trade. Both of his take profits were used: half closed at 1R, half at 3R. So a trade ends at -1R, 0R or +2R, and about 25% making money is what chance gives.</p>
+<p><a href="tests/bbr-v1.html"><b>Open the full results</b></a>: all 369 main-zone trades on charts, the trade list, the account, every split and the eight pass marks.</p>
+<figure><img class="chart" src="charts/bbr/ranges.png" alt="Average result per trade for every version and split"><figcaption>The dot is the average result per trade and the line its 95% range. A pass needed +0.10R or more, the shaded area.</figcaption></figure>
 <div class="two">
-<div class="card"><h3>Your rule check</h3><ol class="rules"><li><a href="check/bbr-main-r1.html">BBR: reversal at a main daily zone</a>: 50 charts. <span class="chip none">19 of 19 marked Right, 31 not marked. You accepted the rules for testing</span></li><li><a href="check/bbr-trend-r1.html">BBR: pullback in a daily trend</a>: 50 charts. <span class="chip none">Not marked. You accepted the rules for testing</span></li></ol>
-<p class="small">You marked 19 main-zone charts, all Right, then asked for the test. So the rules are accepted by you, not passed: the usual bar is 45 of 50.</p></div>
-<div class="card"><h3>The test</h3><ol class="rules">
-<li>28 pairs, 1-hour, 2010 to October 2023, no costs, with real costs beside it. Both of his targets are used: half at 1R, half at 3R.</li>
-<li>Two versions are scored apart: your main zones, and the looser zones his robot draws. Only the looser ones trade often enough to compare with his published backtest.</li>
-<li>Both are compared with random entries, and with the same signal where the main zones said no.</li>
-<li>The eight pass marks were pushed before any result.</li></ol></div>
+<div class="card"><h3>What it means</h3><ul>
+<li><b>The 1-hour signal is a coin flip by itself.</b> Away from any main zone it made +0.004R over 10,046 trades.</li>
+<li><b>Main zones didn't improve it.</b> Those trades did 0.08R worse, a gap that luck can explain.</li>
+<li><b>His published numbers didn't repeat</b> on his own pairs and years, with or without zones.</li>
+<li><b>It can't speak for his own judgement.</b> The rules in his documents don't make money on their own. Whether he does better by eye isn't known.</li></ul></div>
+<div class="card"><h3>What's next: the rules v1 left out</h3><ul>
+<li><b>Two defaults of his robot were missing.</b> It also trades rejection bars. After the first target it moves the stop to break-even and trails it behind turning points.</li>
+<li><b>His documents allow more than v1 used:</b> 4-hour and daily candles, other candle patterns, trades only with the main trend, and a second strategy called First Pullback.</li>
+<li><b>Where his three documents disagree, v1 took the strictest rule.</b> Each document gets its own test, as written.</li>
+<li><b>Each change is tested on its own,</b> and every result gets listed here, good or bad.</li></ul></div>
 </div>
+<h2>Your rule check</h2>
+<div class="card"><ol class="rules"><li><a href="check/bbr-main-r1.html">BBR: reversal at a main daily zone</a>: 50 charts. <span class="chip none long">19 of 19 marked Right, 31 not marked. You accepted the rules for testing</span></li><li><a href="check/bbr-trend-r1.html">BBR: pullback in a daily trend</a>: 50 charts. <span class="chip none long">Not marked. You accepted the rules for testing</span></li></ol>
+<p class="small">You marked 19 main-zone charts, all Right, then asked for the test. So the rules are accepted by you, not passed: the usual bar is 45 of 50.</p></div>
 <h2>The strategy in pictures (our own diagrams)</h2>
 <div class="gallery big tall"><button class="thumb" data-full="charts/bbr/zones.png" data-cap="Step 1 and 2: main support and resistance on the daily chart"><img loading="lazy" src="charts/bbr/zones.png" alt="Step 1 and 2: main support and resistance on the daily chart"><span>Step 1 and 2: main support and resistance on the daily chart</span></button><button class="thumb" data-full="charts/bbr/trend.png" data-cap="Step 2, the trend version: a pullback to the broken level"><img loading="lazy" src="charts/bbr/trend.png" alt="Step 2, the trend version: a pullback to the broken level"><span>Step 2, the trend version: a pullback to the broken level</span></button><button class="thumb" data-full="charts/bbr/signal.png" data-cap="Steps 3 and 4: the 1-hour signal and its orders"><img loading="lazy" src="charts/bbr/signal.png" alt="Steps 3 and 4: the 1-hour signal and its orders"><span>Steps 3 and 4: the 1-hour signal and its orders</span></button></div>
 <h2>The rules, and where each one comes from</h2>
@@ -114,50 +126,52 @@ structure, place, trigger and exits. <b>The test is running now.</b></p>
 <tr><td>Main zone, with the daily trend</td><td>49</td><td>32</td><td>2 or 3</td></tr>
 <tr><td>Pullback in a daily trend</td><td>112</td><td>65</td><td>5</td></tr>
 <tr><td><b>All</b></td><td><b>640</b></td><td><b>385</b></td><td><b>30</b></td></tr></tbody></table></div>
-<div class="card" style="margin-top:12px"><p style="margin-top:0">Counted on 28 pairs from 2011 to October 2023, without looking at any result.</p><ul>
+<div class="card" style="margin-top:12px"><p style="margin-top:0">Counted on 28 pairs from the end of 2010 to October 2023, before the test. It scored 369 trades: overlapping trades and January to July 2023 were left out.</p><ul>
 <li><b>It's rare.</b> About 30 trades a year across all 28 pairs, or roughly one per pair. The minimum set at the start of this project for a strategy worth running is 50 a year.</li>
-<li><b>What that means for income.</b> If it made +0.10R a trade, the least we accept as a pass, 30 trades at 1% risk would add about 3% a year. That is an illustration, not a forecast.</li>
-<li><b>His robot trades far more.</b> His published backtest took about 139 trades a year on what looks like 6 charts, around 23 per chart. So his zones must be much looser than "main only", and this version shouldn't be
-expected to reproduce his numbers. The test will include a looser version, built the way his robot draws its zones.</li></ul></div>
+<li><b>His robot trades far more.</b> His published backtest took about 139 trades a year on what looks like 6 charts, around 23 per chart. The looser robot version gave about 10 per chart.</li></ul></div>
 <h2>What the coach claims, and what is known</h2>
 <div class="scroll"><table><thead><tr><th>What</th><th>Numbers</th><th>How far to trust it</th></tr></thead><tbody>
 <tr><td><a href="https://www.desiretotrade.com/214-swing-trading-algorithm-how-we-built-made-it-profitable-etienne-crete-alejandro-perez/">His published backtest</a>, 2019</td>
 <td>1,320 trades in 9.5 years. 50.6% wins, profit factor 1.62, deepest drawdown 11.6%</td>
 <td><span class="chip run">His claim</span><br><span class="small">No trade list, costs or later period shown. It appears to use a chosen set of pairs with their own settings, which usually flatters a backtest.</span></td></tr>
+<tr><td><a href="tests/bbr-v1.html">Our test, on his 4 pairs and years</a></td><td>No zone: 989 trades, 27.7% wins, profit factor 0.99. His robot's zones: 358 trades, 24.6% wins, profit factor 0.90</td>
+<td><span class="chip bad">Tested</span><br><span class="small">No costs, both take profits. His robot only got automatic zones in 2021, so the no-zone figure is the fairer comparison. A win rate depends on how it's counted: with the stop moved to break-even after the first target, our main zones show 47.6% wins and still lose.</span></td></tr>
 <tr><td><a href="https://www.desiretotrade.com/one-of-my-trading-experiments-failed/">His own live try on 30-minute charts</a></td><td>130 trades, about 20% wins, a loss</td>
 <td><span class="chip run">His claim</span><br><span class="small">Published by him as a failed experiment. The same rules didn't carry over to a faster chart.</span></td></tr>
 <tr><td>An independent track record</td><td>None found</td><td><span class="chip none">Unknown</span><br><span class="small">A good reputation isn't evidence that a strategy pays.</span></td></tr>
 <tr><td>Your older BBR robot in MetaTrader</td><td>27 trades in 12 years on 2 pairs, about -0.11R each</td><td><span class="chip none">Too few</span><br><span class="small">Different rules, and far too few trades to judge.</span></td></tr>
 <tr><td><a href="tests/sr-daily.html">Our daily zones on their own</a></td><td>47.8% reversals, against 49.8% at random levels</td>
-<td><span class="chip bad">Tested</span><br><span class="small">A zone alone wasn't enough. The band and the candle have to add the edge, if there is one.</span></td></tr>
+<td><span class="chip bad">Tested</span><br><span class="small">A zone alone wasn't enough, and adding the band and the candle didn't change that.</span></td></tr>
 </tbody></table></div>
 <h2>Left out of version 1</h2>
 <div class="card"><ul>
-<li><b>Pin bars and other rejection candles.</b> His cheat sheet uses engulfing only. They can come in later as a separate test.</li>
-<li><b>Moving the stop to break-even after 1R.</b> He calls it optional. It's coded, to be fixed in the test plan before any result.</li>
-<li><b>"No build-up into the zone" and "no big opposite move recently".</b> He gives no numbers, so your notes decide whether they become rules.</li>
+<li><b>Pin bars and other rejection candles.</b> His cheat sheet uses engulfing only.</li>
+<li><b>"No build-up into the zone" and "no big opposite move recently".</b> He gives no numbers for them.</li>
 <li><b>4-hour signals and weekly zones.</b></li></ul></div>
-<h2>Six of the charts</h2>
+<h2>Six of the rule-check charts</h2>
 <div class="gallery big"><button class="thumb" data-full="charts/check-bbr-main-r1/001.png" data-cap="Main zone round, chart 1"><img loading="lazy" src="charts/check-bbr-main-r1/001.png" alt="Main zone round, chart 1"><span>Main zone round, chart 1</span></button><button class="thumb" data-full="charts/check-bbr-main-r1/002.png" data-cap="Main zone round, chart 2"><img loading="lazy" src="charts/check-bbr-main-r1/002.png" alt="Main zone round, chart 2"><span>Main zone round, chart 2</span></button><button class="thumb" data-full="charts/check-bbr-main-r1/003.png" data-cap="Main zone round, chart 3"><img loading="lazy" src="charts/check-bbr-main-r1/003.png" alt="Main zone round, chart 3"><span>Main zone round, chart 3</span></button><button class="thumb" data-full="charts/check-bbr-trend-r1/001.png" data-cap="Trend pullback round, chart 1"><img loading="lazy" src="charts/check-bbr-trend-r1/001.png" alt="Trend pullback round, chart 1"><span>Trend pullback round, chart 1</span></button><button class="thumb" data-full="charts/check-bbr-trend-r1/002.png" data-cap="Trend pullback round, chart 2"><img loading="lazy" src="charts/check-bbr-trend-r1/002.png" alt="Trend pullback round, chart 2"><span>Trend pullback round, chart 2</span></button><button class="thumb" data-full="charts/check-bbr-trend-r1/003.png" data-cap="Trend pullback round, chart 3"><img loading="lazy" src="charts/check-bbr-trend-r1/003.png" alt="Trend pullback round, chart 3"><span>Trend pullback round, chart 3</span></button></div>
 <h2>The code</h2>
 <div class="card"><p style="margin-top:0">Everything is in <code>code/bbr_bot/</code> in the private repo, with its own README. The full rules are in <code>knowledge-base/method/bbr-rules-v1.md</code>.</p><ul>
 <li><code>daily_zones.py</code>: daily structure and zones</li><li><code>bbr_setup.py</code>: the 1-hour signal and its orders</li>
-<li><code>backtest.py</code>: the trades on 1-minute bid and ask prices. It refuses to show results until the test plan is pushed</li>
-<li>32 unit tests on made-up prices, all passing. One checks that nothing after the signal is ever used</li></ul></div>
+<li><code>robot_zones.py</code>: the looser zones the coach's robot draws</li>
+<li><code>backtest.py</code>: the trades on 1-minute prices, with no costs or real costs, and the random entries</li>
+<li><code>run_v1.py</code>: the test itself, its pass marks and the play account</li><li><code>trade_charts.py</code>: the trade charts and tables on the results page</li>
+<li>48 unit tests on made-up prices, all passing. One checks that nothing after the signal is ever used</li></ul></div>
 
 <dialog id="box"><div class="pic"><img id="boximg" alt=""></div><div class="bar"><span id="boxcap" class="small"></span><span>
 <button id="boxprev" aria-label="Previous chart">&#8592;</button> <button id="boxnext" aria-label="Next chart">&#8594;</button> <button id="boxclose">Close</button></span></div></dialog>
 <script>
-const items=[...document.querySelectorAll(".thumb")];let at=0;
-function visible(){return items.filter(i=>!i.hidden)}
+const items=[...document.querySelectorAll(".thumb")];let at=0,group=null;
+const own=t=>t.closest("[data-own]");
+function visible(){return items.filter(i=>!i.hidden&&own(i)===group)}
 function show(i){const v=visible();if(!v.length)return;at=(i+v.length)%v.length;const t=v[at];const img=document.getElementById("boximg");img.onload=()=>document.getElementById("box").classList.toggle("wide",img.naturalWidth>2.2*img.naturalHeight);img.src=t.dataset.full;
 img.alt=t.dataset.cap;document.getElementById("boxcap").textContent=`${at+1} of ${v.length}: ${t.dataset.cap}`;const d=document.getElementById("box");if(!d.open)d.showModal()}
-items.forEach(t=>t.addEventListener("click",()=>show(visible().indexOf(t))));
+items.forEach(t=>t.addEventListener("click",()=>{group=own(t);show(visible().indexOf(t))}));
 document.getElementById("boxclose").onclick=()=>document.getElementById("box").close();
 document.getElementById("boxprev").onclick=()=>show(at-1);document.getElementById("boxnext").onclick=()=>show(at+1);
 document.addEventListener("keydown",e=>{if(!document.getElementById("box").open)return;if(e.key==="ArrowRight")show(at+1);if(e.key==="ArrowLeft")show(at-1)});
 document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
+const f=b.dataset.f;items.filter(i=>!own(i)).forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-26 22:27. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-26 23:02. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
