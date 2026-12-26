@@ -42,6 +42,11 @@ th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
 tr:last-child td{border-bottom:0}
 table.data th,table.data td{padding:6px 10px;font-size:14px;white-space:nowrap}
 table.data td:first-child{font-weight:600}
+table.list td{white-space:nowrap}table.list td.what:first-child{white-space:normal;min-width:240px;max-width:420px}
+@media (max-width:760px){table.cards thead{display:none}table.cards,table.cards tbody{display:block}table.cards{border:0;background:none;border-radius:0}
+table.cards tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+table.cards td,table.cards td.what{display:block;border:0;padding:0;min-width:0;max-width:none;white-space:normal}table.cards td.what{grid-column:1/-1}
+table.cards td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:12px;font-weight:400}}
 details{margin:18px 0}
 summary{cursor:pointer;padding:10px 0}
 ul.tasks{list-style:none;padding:0;margin:0}
@@ -106,6 +111,7 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 
 
 
+
 <h2>Chart library</h2>
 <p class="small">EURUSD, 2022, real detector output. 1 chart. Click one to enlarge, then use the arrows or arrow keys to step through.</p>
 <div class="gallery"><button class="thumb" data-full="../charts/sr-daily/default.png" data-cap="Swing clusters, default" data-o="all"><img loading="lazy" src="../charts/sr-daily/default.png" alt="Swing clusters, default"><span class="">Swing clusters, default</span></button></div>
@@ -127,4 +133,4 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 const f=b.dataset.f;items.filter(i=>!own(i)).forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-27 00:07. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-27 01:54. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
