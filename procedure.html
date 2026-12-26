@@ -68,6 +68,10 @@ figcaption{color:var(--muted);font-size:14px;margin-top:6px}
 dialog{border:0;border-radius:12px;padding:0;width:min(1100px,96vw);background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog img{width:100%;display:block;background:#fff}
+@media (max-width:600px){dialog.wide .pic{overflow-x:auto}dialog.wide .pic img{width:auto;max-width:none;height:58vh}}
+.marks.wide{grid-template-columns:minmax(0,1fr)}
+.gallery.big{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));align-items:start}
+.gallery.tall .thumb:first-child{grid-row:span 2}
 dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
 dialog button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
 .stage{margin-top:30px}
@@ -87,7 +91,7 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 .sendbar .main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .meter{flex:1 1 160px;height:8px;background:var(--none-soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);width:0}
 @media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
-</style></head><body><header class="hero"><div class="wrap"><h1>Your procedure</h1><p>What&#x27;s approved so far, with the rules, examples, code and tests behind it.</p></div></header><nav><div class="wrap"><a href="index.html">Overview</a><a href="tests.html">Tests</a><a href="checks.html">Rule checks</a><a href="procedure.html" aria-current=page>Your procedure</a><a href="method.html">Method</a><a href="data.html">Data</a></div></nav><main><div class="wrap">
+</style></head><body><header class="hero"><div class="wrap"><h1>Your procedure</h1><p>What&#x27;s approved so far, with the rules, examples, code and tests behind it.</p></div></header><nav><div class="wrap"><a href="index.html">Overview</a><a href="tests.html">Tests</a><a href="checks.html">Rule checks</a><a href="bbr.html">BBR strategy</a><a href="procedure.html" aria-current=page>Your procedure</a><a href="method.html">Method</a><a href="data.html">Data</a></div></nav><main><div class="wrap">
 <p class="lead">Your top-down procedure, one step at a time. A step is approved only when you have marked a fresh round of charts at 90% Right or better.
 Approved rules are frozen: they change only through a new rule check round.</p>
 <div class="card"><ol class="rules">
@@ -128,12 +132,12 @@ Approved rules are frozen: they change only through a new rule check round.</p>
 <h3>Real examples you marked Right</h3><div class="gallery"><button class="thumb" data-full="charts/check-pullback-zone-r4/001.png" data-cap="Chart 1 of pullback-zone-r4: marked Right by you"><img loading="lazy" src="charts/check-pullback-zone-r4/001.png" alt="Chart 1 of pullback-zone-r4: marked Right by you"><span>Chart 1 of pullback-zone-r4: marked Right by you</span></button><button class="thumb" data-full="charts/check-pullback-zone-r4/002.png" data-cap="Chart 2 of pullback-zone-r4: marked Right by you"><img loading="lazy" src="charts/check-pullback-zone-r4/002.png" alt="Chart 2 of pullback-zone-r4: marked Right by you"><span>Chart 2 of pullback-zone-r4: marked Right by you</span></button><button class="thumb" data-full="charts/check-pullback-zone-r4/003.png" data-cap="Chart 3 of pullback-zone-r4: marked Right by you"><img loading="lazy" src="charts/check-pullback-zone-r4/003.png" alt="Chart 3 of pullback-zone-r4: marked Right by you"><span>Chart 3 of pullback-zone-r4: marked Right by you</span></button><button class="thumb" data-full="charts/check-pullback-zone-r4/010.png" data-cap="Chart 10 of pullback-zone-r4: marked Right by you"><img loading="lazy" src="charts/check-pullback-zone-r4/010.png" alt="Chart 10 of pullback-zone-r4: marked Right by you"><span>Chart 10 of pullback-zone-r4: marked Right by you</span></button><button class="thumb" data-full="charts/check-pullback-zone-r4/020.png" data-cap="Chart 20 of pullback-zone-r4: marked Right by you"><img loading="lazy" src="charts/check-pullback-zone-r4/020.png" alt="Chart 20 of pullback-zone-r4: marked Right by you"><span>Chart 20 of pullback-zone-r4: marked Right by you</span></button><button class="thumb" data-full="charts/check-pullback-zone-r4/034.png" data-cap="Chart 34 of pullback-zone-r4: marked Right by you"><img loading="lazy" src="charts/check-pullback-zone-r4/034.png" alt="Chart 34 of pullback-zone-r4: marked Right by you"><span>Chart 34 of pullback-zone-r4: marked Right by you</span></button><button class="thumb" data-full="charts/check-pullback-zone-r4/040.png" data-cap="Chart 40 of pullback-zone-r4: marked Right by you"><img loading="lazy" src="charts/check-pullback-zone-r4/040.png" alt="Chart 40 of pullback-zone-r4: marked Right by you"><span>Chart 40 of pullback-zone-r4: marked Right by you</span></button><button class="thumb" data-full="charts/check-pullback-zone-r4/050.png" data-cap="Chart 50 of pullback-zone-r4: marked Right by you"><img loading="lazy" src="charts/check-pullback-zone-r4/050.png" alt="Chart 50 of pullback-zone-r4: marked Right by you"><span>Chart 50 of pullback-zone-r4: marked Right by you</span></button></div>
 <p class="small">Every chart of every round, with your marks and notes, is on its rule check page above.</p>
 
-<dialog id="box"><img id="boximg" alt=""><div class="bar"><span id="boxcap" class="small"></span><span>
+<dialog id="box"><div class="pic"><img id="boximg" alt=""></div><div class="bar"><span id="boxcap" class="small"></span><span>
 <button id="boxprev" aria-label="Previous chart">&#8592;</button> <button id="boxnext" aria-label="Next chart">&#8594;</button> <button id="boxclose">Close</button></span></div></dialog>
 <script>
 const items=[...document.querySelectorAll(".thumb")];let at=0;
 function visible(){return items.filter(i=>!i.hidden)}
-function show(i){const v=visible();if(!v.length)return;at=(i+v.length)%v.length;const t=v[at];const img=document.getElementById("boximg");img.src=t.dataset.full;
+function show(i){const v=visible();if(!v.length)return;at=(i+v.length)%v.length;const t=v[at];const img=document.getElementById("boximg");img.onload=()=>document.getElementById("box").classList.toggle("wide",img.naturalWidth>2.2*img.naturalHeight);img.src=t.dataset.full;
 img.alt=t.dataset.cap;document.getElementById("boxcap").textContent=`${at+1} of ${v.length}: ${t.dataset.cap}`;const d=document.getElementById("box");if(!d.open)d.showModal()}
 items.forEach(t=>t.addEventListener("click",()=>show(visible().indexOf(t))));
 document.getElementById("boxclose").onclick=()=>document.getElementById("box").close();
@@ -143,4 +147,4 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-26 19:05. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-26 21:43. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>

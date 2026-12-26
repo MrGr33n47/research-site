@@ -68,6 +68,10 @@ figcaption{color:var(--muted);font-size:14px;margin-top:6px}
 dialog{border:0;border-radius:12px;padding:0;width:min(1100px,96vw);background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog img{width:100%;display:block;background:#fff}
+@media (max-width:600px){dialog.wide .pic{overflow-x:auto}dialog.wide .pic img{width:auto;max-width:none;height:58vh}}
+.marks.wide{grid-template-columns:minmax(0,1fr)}
+.gallery.big{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));align-items:start}
+.gallery.tall .thumb:first-child{grid-row:span 2}
 dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
 dialog button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
 .stage{margin-top:30px}
@@ -87,9 +91,9 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 .sendbar .main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .meter{flex:1 1 160px;height:8px;background:var(--none-soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);width:0}
 @media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
-</style></head><body><header class="hero"><div class="wrap"><h1>Rule check: Procedure v3: do the new rules from your trade review find what you meant?</h1><p>Your trade review notes became five rule changes (v3). On 30 fresh setups you haven&#x27;t marked before, does the code now take the trades you&#x27;d take, where you&#x27;d take them?</p></div></header><nav><div class="wrap"><a href="../index.html">Overview</a><a href="../tests.html">Tests</a><a href="../checks.html" aria-current=page>Rule checks</a><a href="../procedure.html">Your procedure</a><a href="../method.html">Method</a><a href="../data.html">Data</a></div></nav><main><div class="wrap">
+</style></head><body><header class="hero"><div class="wrap"><h1>Rule check: Procedure v3: do the new rules from your trade review find what you meant?</h1><p>Your trade review notes became five rule changes (v3). On 30 fresh setups you haven&#x27;t marked before, does the code now take the trades you&#x27;d take, where you&#x27;d take them?</p></div></header><nav><div class="wrap"><a href="../index.html">Overview</a><a href="../tests.html">Tests</a><a href="../checks.html" aria-current=page>Rule checks</a><a href="../bbr.html">BBR strategy</a><a href="../procedure.html">Your procedure</a><a href="../method.html">Method</a><a href="../data.html">Data</a></div></nav><main><div class="wrap">
 <p class="small"><a href="../checks.html">All rule checks</a> &middot; 2026-12-24 &middot; round 1</p>
-<p><span class="chip run">Waiting for your marks</span></p>
+<p><span class="chip none">Parked: set aside with v3 at your request</span></p>
 <div class="two">
 <div class="card"><h3>The v3 rules (D076), changes from v2 in bold</h3><ol class="rules"><li>Steps 1 and 2 as approved: the trend, then the pullback into the broken swing (light purple, +- 1 ATR).</li><li><b>The pullback that made the strong point, before the break, is at least 3 ATR deep and at most 45 candles long</b> (purple arrow; from your notes on trades 12, 16 and 30).</li><li><b>Price must come within 0.25 ATR of the level itself</b> (dark band; the diamond marks the first candle in it). From trade 18: 'min 0.25 ATR away from the support/BOS resistance', read as within 0.25 ATR.</li><li><b>Trigger: from that candle on, within 10 candles, the first candle that closes above the previous candle's high (buys), or below its low (sells)</b>, at least 0.5 ATR tall. This replaces the four patterns, from your notes on trades 4, 7, 8, 13, 15, 17 and 19. The title says if it's also a classic pattern.</li><li><b>No trade if the target is under 0.5 times the stop distance</b> (trades 10 and 11), judged at the trigger close.</li><li>Entry shown at the trigger close (in the test, the first minute after it). Stop: the 10-candle extreme plus 1 ATR (red dashed). Target: the pullback's start less 0.5 ATR (green dashed). As v2.</li><li>None of these 30 setups were among the 31 trades you marked. The result is hidden. You asked for the full test to run at the same time; if this round shows the code is wrong, that result is void.</li></ol></div>
 <div class="card"><h3>How to mark</h3><ul>
@@ -150,12 +154,12 @@ paint();
 </script>
 
 
-<dialog id="box"><img id="boximg" alt=""><div class="bar"><span id="boxcap" class="small"></span><span>
+<dialog id="box"><div class="pic"><img id="boximg" alt=""></div><div class="bar"><span id="boxcap" class="small"></span><span>
 <button id="boxprev" aria-label="Previous chart">&#8592;</button> <button id="boxnext" aria-label="Next chart">&#8594;</button> <button id="boxclose">Close</button></span></div></dialog>
 <script>
 const items=[...document.querySelectorAll(".thumb")];let at=0;
 function visible(){return items.filter(i=>!i.hidden)}
-function show(i){const v=visible();if(!v.length)return;at=(i+v.length)%v.length;const t=v[at];const img=document.getElementById("boximg");img.src=t.dataset.full;
+function show(i){const v=visible();if(!v.length)return;at=(i+v.length)%v.length;const t=v[at];const img=document.getElementById("boximg");img.onload=()=>document.getElementById("box").classList.toggle("wide",img.naturalWidth>2.2*img.naturalHeight);img.src=t.dataset.full;
 img.alt=t.dataset.cap;document.getElementById("boxcap").textContent=`${at+1} of ${v.length}: ${t.dataset.cap}`;const d=document.getElementById("box");if(!d.open)d.showModal()}
 items.forEach(t=>t.addEventListener("click",()=>show(visible().indexOf(t))));
 document.getElementById("boxclose").onclick=()=>document.getElementById("box").close();
@@ -165,4 +169,4 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-26 19:05. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-26 21:43. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>

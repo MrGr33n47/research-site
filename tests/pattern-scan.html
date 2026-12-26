@@ -68,6 +68,10 @@ figcaption{color:var(--muted);font-size:14px;margin-top:6px}
 dialog{border:0;border-radius:12px;padding:0;width:min(1100px,96vw);background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog img{width:100%;display:block;background:#fff}
+@media (max-width:600px){dialog.wide .pic{overflow-x:auto}dialog.wide .pic img{width:auto;max-width:none;height:58vh}}
+.marks.wide{grid-template-columns:minmax(0,1fr)}
+.gallery.big{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));align-items:start}
+.gallery.tall .thumb:first-child{grid-row:span 2}
 dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
 dialog button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
 .stage{margin-top:30px}
@@ -87,7 +91,7 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 .sendbar .main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .meter{flex:1 1 160px;height:8px;background:var(--none-soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);width:0}
 @media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
-</style></head><body><header class="hero"><div class="wrap"><h1>Price-pattern scan: what moves one way more often than chance?</h1><p>Across 33 price-action patterns, 4 timeframes and 15 pairs, is any pattern followed by a move in one direction more often than chance, and does it hold on later years?</p></div></header><nav><div class="wrap"><a href="../index.html">Overview</a><a href="../tests.html">Tests</a><a href="../checks.html">Rule checks</a><a href="../procedure.html">Your procedure</a><a href="../method.html">Method</a><a href="../data.html">Data</a></div></nav><main><div class="wrap">
+</style></head><body><header class="hero"><div class="wrap"><h1>Price-pattern scan: what moves one way more often than chance?</h1><p>Across 33 price-action patterns, 4 timeframes and 15 pairs, is any pattern followed by a move in one direction more often than chance, and does it hold on later years?</p></div></header><nav><div class="wrap"><a href="../index.html">Overview</a><a href="../tests.html">Tests</a><a href="../checks.html">Rule checks</a><a href="../bbr.html">BBR strategy</a><a href="../procedure.html">Your procedure</a><a href="../method.html">Method</a><a href="../data.html">Data</a></div></nav><main><div class="wrap">
 <p class="small"><a href="../tests.html">All tests</a> &middot; 2026-12-20 &middot; 15 pairs, 2010 to Oct 2023</p>
 <p><span class="chip bad">Failed</span> <b>No tradable pattern: the only confirmed edges are small reversals that costs swamp.</b></p>
 
@@ -114,12 +118,12 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 <p class="small">Summary charts, drawn from the saved results only. 3 charts. Click one to enlarge, then use the arrows or arrow keys to step through.</p>
 <div class="gallery"><button class="thumb" data-full="../charts/pattern-scan/scan-v1-edge-vs-cost.png" data-cap="The size of each confirmed edge against what one trade costs." data-o="all"><img loading="lazy" src="../charts/pattern-scan/scan-v1-edge-vs-cost.png" alt="The size of each confirmed edge against what one trade costs."><span class="">The size of each confirmed edge against what one trade costs.</span></button><button class="thumb" data-full="../charts/pattern-scan/scan-v1-heatmap-1atr.png" data-cap="Discovery z-scores, 1 ATR barriers. Blue reverses, red continues; * passed the luck correction." data-o="all"><img loading="lazy" src="../charts/pattern-scan/scan-v1-heatmap-1atr.png" alt="Discovery z-scores, 1 ATR barriers. Blue reverses, red continues; * passed the luck correction."><span class="">Discovery z-scores, 1 ATR barriers. Blue reverses, red continues; * passed the luck correction.</span></button><button class="thumb" data-full="../charts/pattern-scan/scan-v1-heatmap-3atr.png" data-cap="Discovery z-scores, 3 ATR barriers." data-o="all"><img loading="lazy" src="../charts/pattern-scan/scan-v1-heatmap-3atr.png" alt="Discovery z-scores, 3 ATR barriers."><span class="">Discovery z-scores, 3 ATR barriers.</span></button></div>
 
-<dialog id="box"><img id="boximg" alt=""><div class="bar"><span id="boxcap" class="small"></span><span>
+<dialog id="box"><div class="pic"><img id="boximg" alt=""></div><div class="bar"><span id="boxcap" class="small"></span><span>
 <button id="boxprev" aria-label="Previous chart">&#8592;</button> <button id="boxnext" aria-label="Next chart">&#8594;</button> <button id="boxclose">Close</button></span></div></dialog>
 <script>
 const items=[...document.querySelectorAll(".thumb")];let at=0;
 function visible(){return items.filter(i=>!i.hidden)}
-function show(i){const v=visible();if(!v.length)return;at=(i+v.length)%v.length;const t=v[at];const img=document.getElementById("boximg");img.src=t.dataset.full;
+function show(i){const v=visible();if(!v.length)return;at=(i+v.length)%v.length;const t=v[at];const img=document.getElementById("boximg");img.onload=()=>document.getElementById("box").classList.toggle("wide",img.naturalWidth>2.2*img.naturalHeight);img.src=t.dataset.full;
 img.alt=t.dataset.cap;document.getElementById("boxcap").textContent=`${at+1} of ${v.length}: ${t.dataset.cap}`;const d=document.getElementById("box");if(!d.open)d.showModal()}
 items.forEach(t=>t.addEventListener("click",()=>show(visible().indexOf(t))));
 document.getElementById("boxclose").onclick=()=>document.getElementById("box").close();
@@ -129,4 +133,4 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 const f=b.dataset.f;items.forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-26 19:05. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-26 21:43. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
