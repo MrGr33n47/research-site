@@ -1,21 +1,19 @@
 {
- "sent": "2026-12-27T15:28:42Z",
+ "sent": "2026-12-27T15:32:34Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "All the older prices are in. Now checking their hours, clock and agreement between pairs. Then the trades are counted, and each lead runs once.",
+ "automatic": false,
+ "say": "The old prices are checked. They cover July 2002 to December 2009 well; 2000 and 2001 miss too many hours. Three faults in them are fixed, and the 2010 to 2023 prices behind the earlier tests passed the same check. Next: count the trades, then run each lead once.",
  "now": [
   {
    "id": "early-years",
    "name": "Older prices, 2000 to 2009, and November 2026",
    "why": "You approved this download. It gives the leads years nobody has used, and 28 pairs from HistData for free.",
    "link": null,
-   "percent": 65,
-   "doing": "Check the clock and the quality",
-   "left": [
-    "Add them to the test prices"
-   ],
+   "percent": 85,
+   "doing": "Add them to the test prices",
+   "left": [],
    "started": "2026-12-27T09:53:28Z",
-   "moved": "2026-12-27T15:14:33Z",
+   "moved": "2026-12-27T15:32:34Z",
    "paused": false
   }
  ],
