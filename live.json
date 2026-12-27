@@ -1,23 +1,22 @@
 {
- "sent": "2026-12-27T15:43:51Z",
+ "sent": "2026-12-27T15:43:59Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The older prices are ready: 28 pairs, July 2002 to December 2009. I'm counting the trades now, without looking at any result. Then every lead runs once.",
+ "automatic": false,
+ "say": "Every lead is running once on July 2002 to December 2009. The rules, the pass marks and the order counts were pushed first.",
  "now": [
   {
    "id": "leads-early",
    "name": "Every lead on July 2002 to 2009, each once",
    "why": "Years no rule was picked on. One run covers all four queued tests: the 4-hour lead and the night orders, the opposite of BBR late in the New York day, your v2 and v3, and BBR's six worst hours.",
    "link": "tests/leads-early.html",
-   "percent": 0,
-   "doing": "Count the trades",
+   "percent": 5,
+   "doing": "Run each strategy once, 0 of 28 pairs",
    "left": [
-    "Run each strategy once",
     "Draw every trade",
     "Results page"
    ],
    "started": "2026-12-27T15:41:45Z",
-   "moved": "2026-12-27T15:41:46Z",
+   "moved": "2026-12-27T15:43:59Z",
    "paused": false
   }
  ],
