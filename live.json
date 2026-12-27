@@ -1,39 +1,23 @@
 {
- "sent": "2026-12-27T10:08:52Z",
+ "sent": "2026-12-27T10:20:34Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Downloading prices from 2000 to 2009, drawing the zone test's trades, and building the test with 4-hour and 1-hour zones.",
+ "automatic": false,
+ "say": "The zone and hour results are on the site. Now checking the 4-hour and 1-hour zones on charts before that test runs. Older prices keep downloading.",
  "now": [
-  {
-   "id": "bbr-zones",
-   "name": "BBR with your zone ideas",
-   "why": "Only zones that never flipped, only the outermost ones, the coach's PDFs to the letter, and which hours lose.",
-   "link": null,
-   "percent": 73,
-   "doing": "Draw every trade's chart, 536 of 590 charts",
-   "left": [
-    "Results page",
-    "Notes and records"
-   ],
-   "started": "2026-12-27T08:56:00Z",
-   "moved": "2026-12-27T10:08:52Z",
-   "paused": false
-  },
   {
    "id": "bbr-lower",
    "name": "BBR with 4-hour and 1-hour zones",
    "why": "Your idea of 27 December: zones from the 4-hour and 1-hour charts, entries down to 5-minute candles, and a day-trading version that closes every evening.",
    "link": null,
-   "percent": 5,
-   "doing": "Code and unit tests",
+   "percent": 20,
+   "doing": "Count setups and look at charts by eye",
    "left": [
-    "Count setups and look at charts by eye",
     "Run on 28 pairs",
     "Draw trade charts",
     "Results page and notes"
    ],
    "started": "2026-12-27T09:49:22Z",
-   "moved": "2026-12-27T09:49:39Z",
+   "moved": "2026-12-27T10:20:34Z",
    "paused": false
   },
   {
@@ -41,14 +25,14 @@
    "name": "Older prices, 2000 to 2009, and November 2026",
    "why": "You approved this download. It gives the leads years nobody has used, and 28 pairs from HistData for free.",
    "link": null,
-   "percent": 1,
-   "doing": "Download 1,831 monthly files, 48 of 1,831 monthly files",
+   "percent": 2,
+   "doing": "Download 1,831 monthly files, 77 of 1,831 monthly files",
    "left": [
     "Check the clock and the quality",
     "Add them to the test prices"
    ],
    "started": "2026-12-27T09:53:28Z",
-   "moved": "2026-12-27T10:08:52Z",
+   "moved": "2026-12-27T10:20:34Z",
    "paused": false
   }
  ],
