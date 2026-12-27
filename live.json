@@ -1,30 +1,40 @@
 {
- "sent": "2026-12-27T20:57:31Z",
+ "sent": "2026-12-27T21:02:09Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Late-day rule, July 2002 to November 2026 at Exness's spread: +0.088R a trade over 1,599 trades. Drawing every trade now, then its page and the data page.",
+ "automatic": false,
+ "say": "Your v3 with the 6 ATR trail is running once on November 2023 to November 2026. The late-day rule's last charts are being drawn next to it.",
  "now": [
   {
    "id": "late-day-final",
    "name": "The late-day rule up to November 2026",
    "why": "The last check, on years nobody has looked at, then every year since 2002 in one account at Exness's costs.",
    "link": null,
-   "percent": 69,
-   "doing": "Draw the charts, 1,228 of 1,599 charts",
+   "percent": 70,
+   "doing": "Draw the charts, 1,301 of 1,599 charts",
    "left": [
     "Results page"
    ],
    "started": "2026-12-27T19:25:43Z",
-   "moved": "2026-12-27T20:57:31Z",
+   "moved": "2026-12-27T21:02:09Z",
+   "paused": false
+  },
+  {
+   "id": "v3-all-years",
+   "name": "Your v3 with the 6 ATR trail, 2002 to November 2026",
+   "why": "One result over all years at Exness's costs, with every trade, as you asked",
+   "link": null,
+   "percent": 25,
+   "doing": "Run it once",
+   "left": [
+    "Draw every trade",
+    "Results page"
+   ],
+   "started": "2026-12-27T21:02:05Z",
+   "moved": "2026-12-27T21:02:09Z",
    "paused": false
   }
  ],
  "queue": [
-  {
-   "name": "Your v3 with the 6 ATR trail, 2002 to November 2026",
-   "why": "One result over all years at Exness's costs, with every trade, as you asked",
-   "link": null
-  },
   {
    "name": "Your v3 from the top down: trend and zone on the daily chart, entries on 1-hour",
    "why": "v3 has only run with everything on one chart. 4-hour trends come next if the daily chart gives too few",
