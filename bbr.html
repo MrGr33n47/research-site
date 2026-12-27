@@ -105,12 +105,13 @@ structure, place, trigger and exits. <b>Tested on 28 pairs, then changed in 96 w
 <li><b>Flipped zones weren't the problem.</b> You were right that the coach never mentions them, but zones that never flipped lost as much: -0.124R a trade against -0.103R. Only trading the outermost highs and lows didn't pay either.
 <a href="tests/bbr-zone-ideas.html">See the zone test</a>.</li>
 <li><b>4-hour and 1-hour zones don't fix it.</b> All eight versions failed, and entries on 5-minute candles did worst. <a href="tests/bbr-lower-frames.html">See the lower charts</a>.</li>
-<li><b>Some hours really are bad for the 1-hour signal:</b> 11:00, 12:00 and 15:00 to 18:59 New York. Leaving them out held up on later years, but it only takes BBR from a loss to about zero.</li></ul></div>
-<h2>After 96 changes <span class="chip run">One lead, nothing passed</span></h2>
+<li><b>Some hours look bad for the 1-hour signal:</b> 11:00, 12:00 and 15:00 to 18:59 New York. Leaving them out held up on 2019 to 2023, but not clearly on 2002 to 2009, and BBR still doesn't make money without them.</li>
+<li><b>Doing the opposite in the last of those hours is the one idea that held up.</b> From 15:00 to 19:00 New York, buying where BBR sells and selling where it buys made money on years it had never seen. <a href="leads/late.html">See that lead</a>.</li></ul></div>
+<h2>After 96 changes <span class="chip bad">Nothing passed</span></h2>
 <div class="card"><ul style="margin-top:0">
 <li><b>The rules version 1 missed don't fix it.</b> Rejection bars, his robot's trailing stop, its trading hours and its Friday close all left the result at about zero or below.</li>
 <li><b>His documents and robots exactly as written lose too,</b> in both periods, even with no costs.</li>
-<li><b>One mix is a small lead:</b> 4-hour signals against the 100-day average. On years it had never seen it made +0.109R a trade with no costs, and +0.034R with real costs.</li>
+<li><b>One mix looked like a small lead:</b> 4-hour signals against the 100-day average made +0.109R a trade with no costs on 2019 to 2023. On 2002 to 2009 it made nothing, so it's off the list.</li>
 <li><b>One effect is real but too small for our data's spread:</b> orders at the band at night on five pairs that move together. <a href="tests/night-orders.html">Filling only at a small spread</a> helps, but not enough.</li></ul>
 <p><a href="tests/bbr-adjust.html"><b>Open every change with its result and charts</b></a></p></div>
 <h2>Version 1 <span class="chip bad">Failed</span></h2>
@@ -170,7 +171,7 @@ structure, place, trigger and exits. <b>Tested on 28 pairs, then changed in 96 w
 <li><code>backtest.py</code>: the trades on 1-minute prices, with no costs or real costs, and the random entries</li>
 <li><code>run_v1.py</code>: the test itself, its pass marks and the play account</li><li><code>trade_charts.py</code>: the trade charts and tables on the results page</li>
 <li><code>adjustments.py</code> and <code>run_adjust.py</code>: every change since, the searches, the proof and the checks on it</li>
-<li>128 unit tests on made-up prices, all passing. One checks that nothing after the signal is ever used</li></ul></div>
+<li>151 unit tests on made-up prices, all passing. One checks that nothing after the signal is ever used</li></ul></div>
 
 <dialog id="box"><div class="pic"><img id="boximg" alt=""></div><div class="bar"><span id="boxcap" class="small"></span><span>
 <button id="boxprev" aria-label="Previous chart">&#8592;</button> <button id="boxnext" aria-label="Next chart">&#8594;</button> <button id="boxclose">Close</button></span></div></dialog>
@@ -189,4 +190,4 @@ row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{row.qu
 items.filter(i=>!own(i)).forEach(i=>i.hidden=!Object.entries(picks).every(([k,v])=>v==="all"||i.dataset[k]===v))}))});
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-27 14:46. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-27 19:48. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
