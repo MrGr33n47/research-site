@@ -1,21 +1,21 @@
 {
- "sent": "2026-12-27T21:12:47Z",
+ "sent": "2026-12-27T21:13:45Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Your v3 with the 6 ATR trail is running once on November 2023 to November 2026. The late-day rule's last charts are being drawn next to it.",
+ "automatic": false,
+ "say": "Your v3 with the 6 ATR trail has run on every year since 2002. It lost on the newest three. Every trade is being drawn for its results page.",
  "now": [
   {
    "id": "late-day-final",
    "name": "The late-day rule up to November 2026",
    "why": "The last check, on years nobody has looked at, then every year since 2002 in one account at Exness's costs.",
    "link": null,
-   "percent": 73,
-   "doing": "Draw the charts, 1,519 of 1,599 charts",
+   "percent": 74,
+   "doing": "Draw the charts, 1,541 of 1,599 charts",
    "left": [
     "Results page"
    ],
    "started": "2026-12-27T19:25:43Z",
-   "moved": "2026-12-27T21:12:47Z",
+   "moved": "2026-12-27T21:13:45Z",
    "paused": false
   },
   {
@@ -35,8 +35,8 @@
  ],
  "queue": [
   {
-   "name": "Your v3 from the top down: trend and zone on the daily chart, entries on 1-hour",
-   "why": "v3 has only run with everything on one chart. 4-hour trends come next if the daily chart gives too few",
+   "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
+   "why": "Your idea. The daily chart gave 7 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
    "link": null
   }
  ]
