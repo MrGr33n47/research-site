@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-27T19:37:03Z",
+ "sent": "2026-12-27T19:46:08Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "The prices up to 13 November 2026 are ready. Checking that the rule still gives every known trade before it runs once on the new years.",
+ "say": "Checking that the late-day rule still gives every known trade before it runs once on November 2023 to November 2026. Two v3 tests are next.",
  "now": [
   {
    "id": "late-day-final",
@@ -21,5 +21,16 @@
    "paused": false
   }
  ],
- "queue": []
+ "queue": [
+  {
+   "name": "Your v3 with the 6 ATR trail, 2002 to November 2026",
+   "why": "One result over all years at Exness's costs, with every trade, as you asked",
+   "link": null
+  },
+  {
+   "name": "Your v3 from the top down: trend and zone on the daily chart, entries on 1-hour",
+   "why": "v3 has only run with everything on one chart. 4-hour trends come next if the daily chart gives too few",
+   "link": null
+  }
+ ]
 }
