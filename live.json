@@ -1,42 +1,25 @@
 {
- "sent": "2026-12-27T15:32:34Z",
+ "sent": "2026-12-27T15:41:46Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "The old prices are checked. They cover July 2002 to December 2009 well; 2000 and 2001 miss too many hours. Three faults in them are fixed, and the 2010 to 2023 prices behind the earlier tests passed the same check. Next: count the trades, then run each lead once.",
+ "say": "The older prices are ready: 28 pairs, July 2002 to December 2009. I'm counting the trades now, without looking at any result. Then every lead runs once.",
  "now": [
   {
-   "id": "early-years",
-   "name": "Older prices, 2000 to 2009, and November 2026",
-   "why": "You approved this download. It gives the leads years nobody has used, and 28 pairs from HistData for free.",
-   "link": null,
-   "percent": 85,
-   "doing": "Add them to the test prices",
-   "left": [],
-   "started": "2026-12-27T09:53:28Z",
-   "moved": "2026-12-27T15:32:34Z",
+   "id": "leads-early",
+   "name": "Every lead on July 2002 to 2009, each once",
+   "why": "Years no rule was picked on. One run covers all four queued tests: the 4-hour lead and the night orders, the opposite of BBR late in the New York day, your v2 and v3, and BBR's six worst hours.",
+   "link": "tests/leads-early.html",
+   "percent": 0,
+   "doing": "Count the trades",
+   "left": [
+    "Run each strategy once",
+    "Draw every trade",
+    "Results page"
+   ],
+   "started": "2026-12-27T15:41:45Z",
+   "moved": "2026-12-27T15:41:46Z",
    "paused": false
   }
  ],
- "queue": [
-  {
-   "name": "The 4-hour lead and the night orders on 2000 to 2009",
-   "why": "The fairest test left: ten years no rule was ever picked on. Each runs once, with no costs, and with Exness's costs beside it.",
-   "link": "tests/leads-early.html"
-  },
-  {
-   "name": "The opposite of BBR, late in the New York day",
-   "why": "BBR loses steadily from 15:00 to 18:59 New York. On the years where I spotted that, the opposite trade keeps +0.047R at Exness's costs, which isn't proof of anything. So it gets one try on 2000 to 2009.",
-   "link": "tests/leads-early.html"
-  },
-  {
-   "name": "Your v2 and v3 on 2000 to 2009",
-   "why": "Your own procedure on years nobody has used. Each version runs once. v3 may only give about 55 trades there (estimated), too few to settle it.",
-   "link": "tests/leads-early.html"
-  },
-  {
-   "name": "BBR's six worst hours on 2000 to 2009",
-   "why": "Leaving out 11:00, 12:00 and 15:00 to 18:59 New York held up on later years. If it holds on these years too, it's a real rule.",
-   "link": "tests/leads-early.html"
-  }
- ]
+ "queue": []
 }
