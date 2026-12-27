@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-27T21:02:09Z",
+ "sent": "2026-12-27T21:12:47Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "Your v3 with the 6 ATR trail is running once on November 2023 to November 2026. The late-day rule's last charts are being drawn next to it.",
  "now": [
   {
@@ -9,13 +9,13 @@
    "name": "The late-day rule up to November 2026",
    "why": "The last check, on years nobody has looked at, then every year since 2002 in one account at Exness's costs.",
    "link": null,
-   "percent": 70,
-   "doing": "Draw the charts, 1,301 of 1,599 charts",
+   "percent": 73,
+   "doing": "Draw the charts, 1,519 of 1,599 charts",
    "left": [
     "Results page"
    ],
    "started": "2026-12-27T19:25:43Z",
-   "moved": "2026-12-27T21:02:09Z",
+   "moved": "2026-12-27T21:12:47Z",
    "paused": false
   },
   {
@@ -23,14 +23,13 @@
    "name": "Your v3 with the 6 ATR trail, 2002 to November 2026",
    "why": "One result over all years at Exness's costs, with every trade, as you asked",
    "link": null,
-   "percent": 25,
-   "doing": "Run it once",
+   "percent": 53,
+   "doing": "Draw every trade, 32 of 203 charts",
    "left": [
-    "Draw every trade",
     "Results page"
    ],
    "started": "2026-12-27T21:02:05Z",
-   "moved": "2026-12-27T21:02:09Z",
+   "moved": "2026-12-27T21:12:47Z",
    "paused": false
   }
  ],
