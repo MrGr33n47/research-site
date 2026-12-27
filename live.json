@@ -1,40 +1,22 @@
 {
- "sent": "2026-12-27T09:38:21Z",
+ "sent": "2026-12-27T09:45:38Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Testing BBR with your zone ideas, and building this progress area. After that come the 4-hour and 1-hour zones.",
+ "automatic": false,
+ "say": "Drawing every trade of the zone test. Next: the rules for BBR with 4-hour and 1-hour zones.",
  "now": [
   {
    "id": "bbr-zones",
    "name": "BBR with your zone ideas",
    "why": "Only zones that never flipped, only the outermost ones, the coach's PDFs to the letter, and which hours lose.",
    "link": null,
-   "percent": 45,
-   "doing": "Run 18 versions on 28 pairs, 56 of 56 pair runs",
+   "percent": 56,
+   "doing": "Draw every trade's chart, 30 of 590 charts",
    "left": [
-    "Look back at the losing trades",
-    "Hour-by-hour test",
-    "Draw every trade's chart",
     "Results page",
     "Notes and records"
    ],
    "started": "2026-12-27T08:56:00Z",
-   "moved": "2026-12-27T09:38:04Z",
-   "paused": false
-  },
-  {
-   "id": "live-area",
-   "name": "This live progress area",
-   "why": "You asked for running tests with a progress bar, the queue, and who sent the last update.",
-   "link": null,
-   "percent": 50,
-   "doing": "Check it on phone and desktop",
-   "left": [
-    "Write the skill that keeps it updated",
-    "Publish"
-   ],
-   "started": "2026-12-27T09:35:00Z",
-   "moved": "2026-12-27T09:38:04Z",
+   "moved": "2026-12-27T09:45:38Z",
    "paused": false
   }
  ],
