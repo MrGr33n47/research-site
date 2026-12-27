@@ -1,8 +1,26 @@
 {
- "sent": "2026-12-27T18:00:24Z",
+ "sent": "2026-12-27T19:25:44Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The fair test on 2002 to 2009 is done and online. One idea held up: BBR's signal the other way round, late in the New York day. Next it needs the overnight charges from your own Exness account.",
- "now": [],
+ "automatic": false,
+ "say": "Writing down the rules for the late-day rule's last check, on November 2023 to November 2026. After that every year goes into one account.",
+ "now": [
+  {
+   "id": "late-day-final",
+   "name": "The late-day rule up to November 2026",
+   "why": "The last check, on years nobody has looked at, then every year since 2002 in one account at Exness's costs.",
+   "link": null,
+   "percent": 0,
+   "doing": "Write the rules",
+   "left": [
+    "Prepare the prices",
+    "Run it once",
+    "Draw the charts",
+    "Results page"
+   ],
+   "started": "2026-12-27T19:25:43Z",
+   "moved": "2026-12-27T19:25:44Z",
+   "paused": false
+  }
+ ],
  "queue": []
 }
