@@ -1,22 +1,21 @@
 {
- "sent": "2026-12-27T20:00:33Z",
+ "sent": "2026-12-27T20:11:54Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "The one run on November 2023 to November 2026 is done and all years are joined. Now trying to break the result before the charts and the page.",
+ "say": "Late-day rule, July 2002 to November 2026 at Exness's spread: +0.088R a trade over 1,599 trades. Drawing every trade now, then its page and the data page.",
  "now": [
   {
    "id": "late-day-final",
    "name": "The late-day rule up to November 2026",
    "why": "The last check, on years nobody has looked at, then every year since 2002 in one account at Exness's costs.",
    "link": null,
-   "percent": 30,
-   "doing": "Run it once",
+   "percent": 50,
+   "doing": "Draw the charts, 0 of 1,599 charts",
    "left": [
-    "Draw the charts",
     "Results page"
    ],
    "started": "2026-12-27T19:25:43Z",
-   "moved": "2026-12-27T19:55:40Z",
+   "moved": "2026-12-27T20:11:54Z",
    "paused": false
   }
  ],
