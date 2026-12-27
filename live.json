@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-27T09:53:56Z",
+ "sent": "2026-12-27T10:08:52Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "Downloading prices from 2000 to 2009, drawing the zone test's trades, and building the test with 4-hour and 1-hour zones.",
  "now": [
   {
@@ -9,14 +9,14 @@
    "name": "BBR with your zone ideas",
    "why": "Only zones that never flipped, only the outermost ones, the coach's PDFs to the letter, and which hours lose.",
    "link": null,
-   "percent": 63,
-   "doing": "Draw every trade's chart, 261 of 590 charts",
+   "percent": 73,
+   "doing": "Draw every trade's chart, 536 of 590 charts",
    "left": [
     "Results page",
     "Notes and records"
    ],
    "started": "2026-12-27T08:56:00Z",
-   "moved": "2026-12-27T09:53:56Z",
+   "moved": "2026-12-27T10:08:52Z",
    "paused": false
   },
   {
@@ -41,14 +41,14 @@
    "name": "Older prices, 2000 to 2009, and November 2026",
    "why": "You approved this download. It gives the leads years nobody has used, and 28 pairs from HistData for free.",
    "link": null,
-   "percent": 0,
-   "doing": "Download 1,831 monthly files, 3 of 1,831 monthly files",
+   "percent": 1,
+   "doing": "Download 1,831 monthly files, 48 of 1,831 monthly files",
    "left": [
     "Check the clock and the quality",
     "Add them to the test prices"
    ],
    "started": "2026-12-27T09:53:28Z",
-   "moved": "2026-12-27T09:53:56Z",
+   "moved": "2026-12-27T10:08:52Z",
    "paused": false
   }
  ],
