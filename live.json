@@ -1,21 +1,21 @@
 {
- "sent": "2026-12-27T16:29:10Z",
+ "sent": "2026-12-27T16:35:50Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Separate code played all 371 late-day trades and all 401 trades of the 4-hour idea again, and every one matches. Now drawing the trade charts.",
+ "automatic": false,
+ "say": "The checks are done: separate code gives the same trades, and nothing changes without the odd weekend prices. The trade charts are being drawn, then the full results go up.",
  "now": [
   {
    "id": "leads-early",
    "name": "Every lead on July 2002 to 2009, each once",
    "why": "Years no rule was picked on. One run covers all four queued tests: the 4-hour lead and the night orders, the opposite of BBR late in the New York day, your v2 and v3, and BBR's six worst hours.",
    "link": "tests/leads-early.html",
-   "percent": 51,
-   "doing": "Draw every trade, 89 of 1,220 charts",
+   "percent": 54,
+   "doing": "Draw every trade, 227 of 1,220 charts",
    "left": [
     "Results page"
    ],
    "started": "2026-12-27T15:41:45Z",
-   "moved": "2026-12-27T16:29:10Z",
+   "moved": "2026-12-27T16:35:50Z",
    "paused": false
   }
  ],
