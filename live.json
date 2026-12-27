@@ -1,23 +1,9 @@
 {
- "sent": "2026-12-27T11:55:58Z",
+ "sent": "2026-12-27T11:59:05Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The 4-hour and 1-hour zone test is finished: all 8 versions failed, even with no costs. I'm drawing its trade charts, then the results page goes up.",
+ "automatic": false,
+ "say": "BBR with 4-hour and 1-hour zones is finished and on the Tests page: all 8 versions failed, even with no costs. Next: proving that the test of your leads on 2000 to 2009 works, while those prices download.",
  "now": [
-  {
-   "id": "bbr-lower",
-   "name": "BBR with 4-hour and 1-hour zones",
-   "why": "Your idea of 27 December: zones from the 4-hour and 1-hour charts, entries down to 5-minute candles, and a day-trading version that closes every evening.",
-   "link": null,
-   "percent": 80,
-   "doing": "Draw trade charts, 670 of 670 charts",
-   "left": [
-    "Results page and notes"
-   ],
-   "started": "2026-12-27T09:49:22Z",
-   "moved": "2026-12-27T11:55:58Z",
-   "paused": false
-  },
   {
    "id": "early-years",
    "name": "Older prices, 2000 to 2009, and November 2026",
