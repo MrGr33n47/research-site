@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-27T09:49:39Z",
+ "sent": "2026-12-27T09:53:27Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "Rules for the 4-hour and 1-hour zones are fixed. Writing the code, while the zone test's trade charts are being drawn.",
  "now": [
   {
@@ -9,14 +9,14 @@
    "name": "BBR with your zone ideas",
    "why": "Only zones that never flipped, only the outermost ones, the coach's PDFs to the letter, and which hours lose.",
    "link": null,
-   "percent": 60,
-   "doing": "Draw every trade's chart, 163 of 590 charts",
+   "percent": 63,
+   "doing": "Draw every trade's chart, 253 of 590 charts",
    "left": [
     "Results page",
     "Notes and records"
    ],
    "started": "2026-12-27T08:56:00Z",
-   "moved": "2026-12-27T09:49:39Z",
+   "moved": "2026-12-27T09:53:27Z",
    "paused": false
   },
   {
