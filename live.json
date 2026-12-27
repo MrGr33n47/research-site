@@ -1,5 +1,5 @@
 {
- "sent": "2026-12-27T14:13:10Z",
+ "sent": "2026-12-27T14:28:16Z",
  "by": "Claude Opus 5.6",
  "automatic": true,
  "say": "The rules and marks for your leads on 2000 to 2009 are fixed and on the Tests page, before any result. Those prices are downloading now. Next: check their quality, then run each lead once.",
@@ -9,14 +9,14 @@
    "name": "Older prices, 2000 to 2009, and November 2026",
    "why": "You approved this download. It gives the leads years nobody has used, and 28 pairs from HistData for free.",
    "link": null,
-   "percent": 48,
-   "doing": "Download 1,831 monthly files, 1,362 of 1,831 monthly files",
+   "percent": 54,
+   "doing": "Download 1,831 monthly files, 1,528 of 1,831 monthly files",
    "left": [
     "Check the clock and the quality",
     "Add them to the test prices"
    ],
    "started": "2026-12-27T09:53:28Z",
-   "moved": "2026-12-27T14:13:10Z",
+   "moved": "2026-12-27T14:28:16Z",
    "paused": false
   }
  ],
