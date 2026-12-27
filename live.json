@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-27T11:43:25Z",
+ "sent": "2026-12-27T11:55:58Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "The 4-hour and 1-hour zone test is finished: all 8 versions failed, even with no costs. I'm drawing its trade charts, then the results page goes up.",
  "now": [
   {
@@ -9,13 +9,13 @@
    "name": "BBR with 4-hour and 1-hour zones",
    "why": "Your idea of 27 December: zones from the 4-hour and 1-hour charts, entries down to 5-minute candles, and a day-trading version that closes every evening.",
    "link": null,
-   "percent": 73,
-   "doing": "Draw trade charts, 468 of 670 charts",
+   "percent": 80,
+   "doing": "Draw trade charts, 670 of 670 charts",
    "left": [
     "Results page and notes"
    ],
    "started": "2026-12-27T09:49:22Z",
-   "moved": "2026-12-27T11:43:25Z",
+   "moved": "2026-12-27T11:55:58Z",
    "paused": false
   },
   {
@@ -24,13 +24,13 @@
    "why": "You approved this download. It gives the leads years nobody has used, and 28 pairs from HistData for free.",
    "link": null,
    "percent": 4,
-   "doing": "Download 1,831 monthly files, 119 of 1,831 monthly files",
+   "doing": "Download 1,831 monthly files, 126 of 1,831 monthly files",
    "left": [
     "Check the clock and the quality",
     "Add them to the test prices"
    ],
    "started": "2026-12-27T09:53:28Z",
-   "moved": "2026-12-27T11:40:40Z",
+   "moved": "2026-12-27T11:55:58Z",
    "paused": false
   }
  ],
