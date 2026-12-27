@@ -100,6 +100,12 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 </style></head><body><header class="hero"><div class="wrap"><h1>BBR: Bollinger Band Reversal</h1><p>Main daily support and resistance, then a 1-hour reversal candle outside the band.</p></div></header><nav><div class="wrap"><a href="index.html">Overview</a><a href="leads.html">Leads</a><a href="tests.html">Tests</a><a href="checks.html">Rule checks</a><a href="bbr.html" aria-current=page>BBR strategy</a><a href="procedure.html">Your procedure</a><a href="method.html">Method</a><a href="data.html">Data</a></div></nav><main><div class="wrap">
 <p class="lead">The Bollinger Band Reversal from the three Desire To Trade PDFs you sent, rebuilt as exact rules. It trades reversals: the opposite of v3, but in the same order of
 structure, place, trigger and exits. <b>Tested on 28 pairs, then changed in 96 ways and tested again: as he teaches it, it has no edge, even with no costs.</b></p>
+<h2>Your zone ideas, lower charts and bad hours <span class="chip bad">Failed</span></h2>
+<div class="card"><ul style="margin-top:0">
+<li><b>Flipped zones weren't the problem.</b> You were right that the coach never mentions them, but zones that never flipped lost as much: -0.124R a trade against -0.103R. Only trading the outermost highs and lows didn't pay either.
+<a href="tests/bbr-zone-ideas.html">See the zone test</a>.</li>
+<li><b>4-hour and 1-hour zones don't fix it.</b> All eight versions failed, and entries on 5-minute candles did worst. <a href="tests/bbr-lower-frames.html">See the lower charts</a>.</li>
+<li><b>Some hours really are bad for the 1-hour signal:</b> 11:00, 12:00 and 15:00 to 18:59 New York. Leaving them out held up on later years, but it only takes BBR from a loss to about zero.</li></ul></div>
 <h2>After 96 changes <span class="chip run">One lead, nothing passed</span></h2>
 <div class="card"><ul style="margin-top:0">
 <li><b>The rules version 1 missed don't fix it.</b> Rejection bars, his robot's trailing stop, its trading hours and its Friday close all left the result at about zero or below.</li>
@@ -183,4 +189,4 @@ row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{row.qu
 items.filter(i=>!own(i)).forEach(i=>i.hidden=!Object.entries(picks).every(([k,v])=>v==="all"||i.dataset[k]===v))}))});
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-27 12:19. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-27 13:52. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
