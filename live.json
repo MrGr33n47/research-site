@@ -1,22 +1,22 @@
 {
- "sent": "2026-12-27T11:10:03Z",
+ "sent": "2026-12-27T11:16:21Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The zone and hour results are on the site. Now checking the 4-hour and 1-hour zones on charts before that test runs. Older prices keep downloading.",
+ "automatic": false,
+ "say": "The 4-hour and 1-hour zone test is running on all 28 pairs. I'm writing the rules for the test on 2000 to 2009 while those prices download.",
  "now": [
   {
    "id": "bbr-lower",
    "name": "BBR with 4-hour and 1-hour zones",
    "why": "Your idea of 27 December: zones from the 4-hour and 1-hour charts, entries down to 5-minute candles, and a day-trading version that closes every evening.",
    "link": null,
-   "percent": 42,
-   "doing": "Run on 28 pairs, 12 of 28 pairs",
+   "percent": 52,
+   "doing": "Run on 28 pairs, 21 of 28 pairs",
    "left": [
     "Draw trade charts",
     "Results page and notes"
    ],
    "started": "2026-12-27T09:49:22Z",
-   "moved": "2026-12-27T11:10:03Z",
+   "moved": "2026-12-27T11:16:21Z",
    "paused": false
   },
   {
@@ -25,13 +25,13 @@
    "why": "You approved this download. It gives the leads years nobody has used, and 28 pairs from HistData for free.",
    "link": null,
    "percent": 3,
-   "doing": "Download 1,831 monthly files, 103 of 1,831 monthly files",
+   "doing": "Download 1,831 monthly files, 104 of 1,831 monthly files",
    "left": [
     "Check the clock and the quality",
     "Add them to the test prices"
    ],
    "started": "2026-12-27T09:53:28Z",
-   "moved": "2026-12-27T11:10:03Z",
+   "moved": "2026-12-27T11:16:21Z",
    "paused": false
   }
  ],
@@ -44,6 +44,16 @@
   {
    "name": "BBR's worst hours on 2000 to 2009",
    "why": "Leaving out 11:00, 12:00 and 15:00 to 18:59 New York held up on later years. If it holds on these years too, it's a real rule.",
+   "link": null
+  },
+  {
+   "name": "The opposite of BBR, late in the New York day",
+   "why": "BBR loses steadily from 15:00 to 18:59 New York, so the opposite trade would have paid on paper. It was spotted after looking at all 24 hours, so only unused years can prove it: one try on 2000 to 2009.",
+   "link": null
+  },
+  {
+   "name": "Your v2 and v3 on 2000 to 2009",
+   "why": "Your own procedure on years nobody has used. Each version runs once. v3 may only give about 55 trades there (estimated), too few to settle it.",
    "link": null
   }
  ]
