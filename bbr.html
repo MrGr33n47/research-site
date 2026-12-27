@@ -99,8 +99,15 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 @media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
 </style></head><body><header class="hero"><div class="wrap"><h1>BBR: Bollinger Band Reversal</h1><p>Main daily support and resistance, then a 1-hour reversal candle outside the band.</p></div></header><nav><div class="wrap"><a href="index.html">Overview</a><a href="tests.html">Tests</a><a href="checks.html">Rule checks</a><a href="bbr.html" aria-current=page>BBR strategy</a><a href="procedure.html">Your procedure</a><a href="method.html">Method</a><a href="data.html">Data</a></div></nav><main><div class="wrap">
 <p class="lead">The Bollinger Band Reversal from the three Desire To Trade PDFs you sent, rebuilt as exact rules. It trades reversals: the opposite of v3, but in the same order of
-structure, place, trigger and exits. <b>Tested on 28 pairs: no edge, even with no costs.</b></p>
-<h2>The result <span class="chip bad">Failed</span></h2>
+structure, place, trigger and exits. <b>Tested on 28 pairs, then changed in 96 ways and tested again: as he teaches it, it has no edge, even with no costs.</b></p>
+<h2>After 96 changes <span class="chip run">One lead, nothing passed</span></h2>
+<div class="card"><ul style="margin-top:0">
+<li><b>The rules version 1 missed don't fix it.</b> Rejection bars, his robot's trailing stop, its trading hours and its Friday close all left the result at about zero or below.</li>
+<li><b>His documents and robots exactly as written lose too,</b> in both periods, even with no costs.</li>
+<li><b>One mix is a small lead:</b> 4-hour signals against the 100-day average. On years it had never seen it made +0.109R a trade with no costs, and +0.034R with real costs.</li>
+<li><b>One effect is real but too small for our data's spread:</b> orders at the band at night on five pairs that move together. <a href="tests/night-orders.html">Filling only at a small spread</a> helps, but not enough.</li></ul>
+<p><a href="tests/bbr-adjust.html"><b>Open every change with its result and charts</b></a></p></div>
+<h2>Version 1 <span class="chip bad">Failed</span></h2>
 <div class="scroll"><table><thead><tr><th>Version</th><th>Trades</th><th>Average a trade</th><th>Made money</th><th>Random entries</th><th>$10,000 became</th></tr></thead><tbody><tr><td>Main zones, no costs: the test</td><td>369</td><td><b>-0.078R</b></td><td>22.5%</td><td>0.000R</td><td>$7,283</td></tr><tr><td>Main zones, real costs</td><td>424</td><td><b>-0.214R</b></td><td>19.8%</td><td>-0.152R</td><td>$3,908</td></tr><tr><td>Coach&#x27;s robot zones, no costs</td><td>3,748</td><td><b>-0.028R</b></td><td>24.5%</td><td>-0.017R</td><td>-</td></tr><tr><td>Coach&#x27;s robot zones, real costs</td><td>4,301</td><td><b>-0.189R</b></td><td>21.4%</td><td>-</td><td>-</td></tr><tr><td>Same 1-hour signal away from main zones, no costs</td><td>10,046</td><td><b>+0.004R</b></td><td>28.4%</td><td>-</td><td>-</td></tr></tbody></table></div>
 <p class="small">R is the amount risked on a trade. Both of his take profits were used: half closed at 1R, half at 3R. So a trade ends at -1R, 0R or +2R, and about 25% making money is what chance gives.</p>
 <p><a href="tests/bbr-v1.html"><b>Open the full results</b></a>: all 369 main-zone trades on charts, the trade list, the account, every split and the eight pass marks.</p>
@@ -111,11 +118,11 @@ structure, place, trigger and exits. <b>Tested on 28 pairs: no edge, even with n
 <li><b>Main zones didn't improve it.</b> Those trades did 0.08R worse, a gap that luck can explain.</li>
 <li><b>His published numbers didn't repeat</b> on his own pairs and years, with or without zones.</li>
 <li><b>It can't speak for his own judgement.</b> The rules in his documents don't make money on their own. Whether he does better by eye isn't known.</li></ul></div>
-<div class="card"><h3>What's next: the rules v1 left out</h3><ul>
-<li><b>Two defaults of his robot were missing.</b> It also trades rejection bars. After the first target it moves the stop to break-even and trails it behind turning points.</li>
+<div class="card"><h3>What version 1 got wrong</h3><ul>
+<li><b>Four defaults of his robots were missing.</b> They also trade rejection bars. After the first target they move the stop to break-even and trail it. They skip the first two hours of the trading day, and they close everything on Friday.</li>
 <li><b>His documents allow more than v1 used:</b> 4-hour and daily candles, other candle patterns, trades only with the main trend, and a second strategy called First Pullback.</li>
-<li><b>Where his three documents disagree, v1 took the strictest rule.</b> Each document gets its own test, as written.</li>
-<li><b>Each change is tested on its own,</b> and every result gets listed here, good or bad.</li></ul></div>
+<li><b>Where his three documents disagree, v1 took the strictest rule.</b></li>
+<li><b>All of it has been tested since,</b> each on its own and as his documents combine it.</li></ul></div>
 </div>
 <h2>Your rule check</h2>
 <div class="card"><ol class="rules"><li><a href="check/bbr-main-r1.html">BBR: reversal at a main daily zone</a>: 50 charts. <span class="chip none long">19 of 19 marked Right, 31 not marked. You accepted the rules for testing</span></li><li><a href="check/bbr-trend-r1.html">BBR: pullback in a daily trend</a>: 50 charts. <span class="chip none long">Not marked. You accepted the rules for testing</span></li></ol>
@@ -148,11 +155,6 @@ structure, place, trigger and exits. <b>Tested on 28 pairs: no edge, even with n
 <tr><td><a href="tests/sr-daily.html">Our daily zones on their own</a></td><td>47.8% reversals, against 49.8% at random levels</td>
 <td><span class="chip bad">Tested</span><br><span class="small">A zone alone wasn't enough, and adding the band and the candle didn't change that.</span></td></tr>
 </tbody></table></div>
-<h2>Left out of version 1</h2>
-<div class="card"><ul>
-<li><b>Pin bars and other rejection candles.</b> His cheat sheet uses engulfing only.</li>
-<li><b>"No build-up into the zone" and "no big opposite move recently".</b> He gives no numbers for them.</li>
-<li><b>4-hour signals and weekly zones.</b></li></ul></div>
 <h2>Six of the rule-check charts</h2>
 <div class="gallery big"><button class="thumb" data-full="charts/check-bbr-main-r1/001.png" data-cap="Main zone round, chart 1"><img loading="lazy" src="charts/check-bbr-main-r1/001.png" alt="Main zone round, chart 1"><span>Main zone round, chart 1</span></button><button class="thumb" data-full="charts/check-bbr-main-r1/002.png" data-cap="Main zone round, chart 2"><img loading="lazy" src="charts/check-bbr-main-r1/002.png" alt="Main zone round, chart 2"><span>Main zone round, chart 2</span></button><button class="thumb" data-full="charts/check-bbr-main-r1/003.png" data-cap="Main zone round, chart 3"><img loading="lazy" src="charts/check-bbr-main-r1/003.png" alt="Main zone round, chart 3"><span>Main zone round, chart 3</span></button><button class="thumb" data-full="charts/check-bbr-trend-r1/001.png" data-cap="Trend pullback round, chart 1"><img loading="lazy" src="charts/check-bbr-trend-r1/001.png" alt="Trend pullback round, chart 1"><span>Trend pullback round, chart 1</span></button><button class="thumb" data-full="charts/check-bbr-trend-r1/002.png" data-cap="Trend pullback round, chart 2"><img loading="lazy" src="charts/check-bbr-trend-r1/002.png" alt="Trend pullback round, chart 2"><span>Trend pullback round, chart 2</span></button><button class="thumb" data-full="charts/check-bbr-trend-r1/003.png" data-cap="Trend pullback round, chart 3"><img loading="lazy" src="charts/check-bbr-trend-r1/003.png" alt="Trend pullback round, chart 3"><span>Trend pullback round, chart 3</span></button></div>
 <h2>The code</h2>
@@ -161,7 +163,8 @@ structure, place, trigger and exits. <b>Tested on 28 pairs: no edge, even with n
 <li><code>robot_zones.py</code>: the looser zones the coach's robot draws</li>
 <li><code>backtest.py</code>: the trades on 1-minute prices, with no costs or real costs, and the random entries</li>
 <li><code>run_v1.py</code>: the test itself, its pass marks and the play account</li><li><code>trade_charts.py</code>: the trade charts and tables on the results page</li>
-<li>48 unit tests on made-up prices, all passing. One checks that nothing after the signal is ever used</li></ul></div>
+<li><code>adjustments.py</code> and <code>run_adjust.py</code>: every change since, the searches, the proof and the checks on it</li>
+<li>128 unit tests on made-up prices, all passing. One checks that nothing after the signal is ever used</li></ul></div>
 
 <dialog id="box"><div class="pic"><img id="boximg" alt=""></div><div class="bar"><span id="boxcap" class="small"></span><span>
 <button id="boxprev" aria-label="Previous chart">&#8592;</button> <button id="boxnext" aria-label="Next chart">&#8594;</button> <button id="boxclose">Close</button></span></div></dialog>
@@ -175,8 +178,9 @@ items.forEach(t=>t.addEventListener("click",()=>{group=own(t);show(visible().ind
 document.getElementById("boxclose").onclick=()=>document.getElementById("box").close();
 document.getElementById("boxprev").onclick=()=>show(at-1);document.getElementById("boxnext").onclick=()=>show(at+1);
 document.addEventListener("keydown",e=>{if(!document.getElementById("box").open)return;if(e.key==="ArrowRight")show(at+1);if(e.key==="ArrowLeft")show(at-1)});
-document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-const f=b.dataset.f;items.filter(i=>!own(i)).forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
+const picks={};document.querySelectorAll(".filters").forEach(row=>{const by=row.dataset.by||"o";picks[by]="all";
+row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));picks[by]=b.dataset.f;
+items.filter(i=>!own(i)).forEach(i=>i.hidden=!Object.entries(picks).every(([k,v])=>v==="all"||i.dataset[k]===v))}))});
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-27 05:07. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-27 07:07. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>

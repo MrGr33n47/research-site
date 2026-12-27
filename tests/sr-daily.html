@@ -114,7 +114,7 @@ display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px r
 
 <h2>Chart library</h2>
 <p class="small">EURUSD, 2022, real detector output. 1 chart. Click one to enlarge, then use the arrows or arrow keys to step through.</p>
-<div class="gallery"><button class="thumb" data-full="../charts/sr-daily/default.png" data-cap="Swing clusters, default" data-o="all"><img loading="lazy" src="../charts/sr-daily/default.png" alt="Swing clusters, default"><span class="">Swing clusters, default</span></button></div>
+<div class="gallery"><button class="thumb" data-full="../charts/sr-daily/default.png" data-cap="Swing clusters, default" data-o="all" data-v=""><img loading="lazy" src="../charts/sr-daily/default.png" alt="Swing clusters, default"><span class="">Swing clusters, default</span></button></div>
 
 
 <dialog id="box"><div class="pic"><img id="boximg" alt=""></div><div class="bar"><span id="boxcap" class="small"></span><span>
@@ -129,8 +129,9 @@ items.forEach(t=>t.addEventListener("click",()=>{group=own(t);show(visible().ind
 document.getElementById("boxclose").onclick=()=>document.getElementById("box").close();
 document.getElementById("boxprev").onclick=()=>show(at-1);document.getElementById("boxnext").onclick=()=>show(at+1);
 document.addEventListener("keydown",e=>{if(!document.getElementById("box").open)return;if(e.key==="ArrowRight")show(at+1);if(e.key==="ArrowLeft")show(at-1)});
-document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-const f=b.dataset.f;items.filter(i=>!own(i)).forEach(i=>i.hidden=!(f==="all"||i.dataset.o===f))}));
+const picks={};document.querySelectorAll(".filters").forEach(row=>{const by=row.dataset.by||"o";picks[by]="all";
+row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));picks[by]=b.dataset.f;
+items.filter(i=>!own(i)).forEach(i=>i.hidden=!Object.entries(picks).every(([k,v])=>v==="all"||i.dataset[k]===v))}))});
 </script>
 
-</div></main><footer><div class="wrap">Updated 2026-12-27 05:07. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</div></main><footer><div class="wrap">Updated 2026-12-27 07:07. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
