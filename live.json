@@ -1,22 +1,21 @@
 {
- "sent": "2026-12-27T15:13:36Z",
+ "sent": "2026-12-27T15:14:33Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The older prices are almost all in. I found about 40 minutes with impossible prices in them, and one AUDJPY month mixed up with other pairs, and fixed both before any test runs. Next: the last quality check, then each lead runs once.",
+ "automatic": false,
+ "say": "All the older prices are in. Now checking their hours, clock and agreement between pairs. Then the trades are counted, and each lead runs once.",
  "now": [
   {
    "id": "early-years",
    "name": "Older prices, 2000 to 2009, and November 2026",
    "why": "You approved this download. It gives the leads years nobody has used, and 28 pairs from HistData for free.",
    "link": null,
-   "percent": 64,
-   "doing": "Download 1,831 monthly files, 1,822 of 1,831 monthly files",
+   "percent": 65,
+   "doing": "Check the clock and the quality",
    "left": [
-    "Check the clock and the quality",
     "Add them to the test prices"
    ],
    "started": "2026-12-27T09:53:28Z",
-   "moved": "2026-12-27T15:13:36Z",
+   "moved": "2026-12-27T15:14:33Z",
    "paused": false
   }
  ],
