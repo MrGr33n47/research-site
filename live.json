@@ -1,19 +1,19 @@
 {
- "sent": "2026-12-28T22:02:12Z",
+ "sent": "2026-12-28T22:05:40Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The take-profit test is running on 1-hour candles. Its rules went online before any result. Beside it, separate code is still replaying every timeframe trade.",
+ "automatic": false,
+ "say": "The take-profit test has run. The edge survives a target of 1:1.5 and the split, weakens at 1:2, and nothing beats 1:1. Every trade is being drawn, then the pages go up.",
  "now": [
   {
    "id": "late-replay",
    "name": "A second check of every trade on the four timeframes",
    "why": "Separate code cuts the candles, finds the signals and plays every trade again. Then I know the results aren't a mistake in my code",
    "link": null,
-   "percent": 54,
-   "doing": "2010 to October 2023, 5 of 28 pairs",
+   "percent": 58,
+   "doing": "2010 to October 2023, 7 of 28 pairs",
    "left": [],
    "started": "2026-12-28T21:21:13Z",
-   "moved": "2026-12-28T22:02:12Z",
+   "moved": "2026-12-28T22:05:40Z",
    "paused": false
   },
   {
@@ -21,15 +21,14 @@
    "name": "The late-day rule with other take-profits, on 1-hour candles",
    "why": "You asked: targets of 1.5 and 2 times the risk, and one trade split into 1:1 and 1:3. With no costs and at Exness's spread",
    "link": null,
-   "percent": 45,
-   "doing": "The same on 2010 to October 2023, 24 of 28 pairs",
+   "percent": 50,
+   "doing": "A chart of every trade, 0 of 4,237 charts",
    "left": [
-    "A chart of every trade",
     "Pages on the site",
     "Separate code replays every trade"
    ],
    "started": "2026-12-28T21:46:32Z",
-   "moved": "2026-12-28T22:02:12Z",
+   "moved": "2026-12-28T22:05:40Z",
    "paused": false
   }
  ],
