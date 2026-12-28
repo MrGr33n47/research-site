@@ -1,0 +1,284 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Results</title><style>
+:root{--bg:#f4f6f9;--surface:#fff;--raised:#f8f9fb;--ink:#16191d;--muted:#5b6470;--line:#e1e5ea;--accent:#2f6fb5;
+--good:#157a49;--good-soft:#e5f4ec;--bad:#b23a2c;--bad-soft:#fbeae7;--warn:#9a6400;--warn-soft:#fbf1dd;--none:#5f6773;--none-soft:#eef0f3;--hero:linear-gradient(135deg,#1d3557,#2f6fb5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1013;--surface:#161a1f;--raised:#1b2026;--ink:#e7e9ec;--muted:#a0a8b2;--line:#2b3138;
+--accent:#7fb2e5;--good:#43b97d;--good-soft:#16281f;--bad:#e8705f;--bad-soft:#2e1a17;--warn:#e3a640;--warn-soft:#2c2414;--none:#a3aab4;--none-soft:#22272d;--hero:linear-gradient(135deg,#13233a,#24507f)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+header.hero{background:var(--hero);color:#fff}
+header.hero .wrap{padding:28px 16px 24px}
+header.hero h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+header.hero p{margin:0;max-width:800px;opacity:.92}
+nav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:22px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;padding:13px 0;white-space:nowrap;border-bottom:2px solid transparent;font-size:15px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--accent);font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+main{padding:24px 0 56px}
+h2{font-size:21px;margin:34px 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{color:var(--muted);font-size:17px;max-width:800px}
+.small{color:var(--muted);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-size:26px;line-height:1.2}
+.tile span{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.card ul{margin:6px 0 0;padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+.testcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.testcard:hover{box-shadow:0 6px 20px rgba(0,0,0,.12);transform:translateY(-1px)}
+.testcard img{width:100%;aspect-ratio:880/418;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+.testcard .body{padding:14px 16px}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.chip.long{white-space:normal;border-radius:12px}
+.chip.good{color:var(--good);background:var(--good-soft)}.chip.bad{color:var(--bad);background:var(--bad-soft)}
+.chip.run{color:var(--warn);background:var(--warn-soft)}.chip.none{color:var(--none);background:var(--none-soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
+tr:last-child td{border-bottom:0}
+table.data th,table.data td{padding:6px 10px;font-size:14px;white-space:nowrap}
+table.data td:first-child{font-weight:600}
+table.list td{white-space:nowrap}table.list td.what:first-child{white-space:normal;min-width:240px;max-width:420px}
+@media (max-width:760px){table.cards thead{display:none}table.cards,table.cards tbody{display:block}table.cards{border:0;background:none;border-radius:0}
+table.cards tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+table.cards td,table.cards td.what{display:block;border:0;padding:0;min-width:0;max-width:none;white-space:normal}table.cards td.what{grid-column:1/-1}
+table.cards td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:12px;font-weight:400}}
+details{margin:18px 0}
+summary{cursor:pointer;padding:10px 0}
+ul.tasks{list-style:none;padding:0;margin:0}
+ul.tasks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.tasks li:last-child{border-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.two>*,.grid>*{min-width:0}
+img{max-width:100%}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.rules{margin:0;padding-left:20px}
+ol.rules li{margin:4px 0}
+figure{margin:0}.two+figure,figure+figure{margin-top:20px}figure+h3,.scroll+h3{margin-top:28px}
+.chart{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}.board h3{margin:0 0 8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
+.thumb{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit;color:inherit}
+.thumb[hidden]{display:none}
+.thumb img{width:100%;display:block;background:#fff}
+.thumb span{display:block;padding:8px 10px;font-size:13px}
+.thumb .win{color:var(--good);font-weight:600}.thumb .loss{color:var(--bad);font-weight:600}
+dialog{border:0;border-radius:12px;padding:0;width:min(1100px,96vw);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog img{width:100%;display:block;background:#fff}
+@media (max-width:600px){dialog.wide .pic{overflow-x:auto}dialog.wide .pic img{width:auto;max-width:none;height:58vh}}
+.marks.wide{grid-template-columns:minmax(0,1fr)}
+.gallery.big{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));align-items:start}
+.gallery.tall .thumb:first-child{grid-row:span 2}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+dialog button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.stage{margin-top:30px}
+footer{color:var(--muted);font-size:13px;padding:0 0 32px}
+.marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px}
+.mark{background:var(--surface);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.mark[data-m=y]{border-color:var(--good)}.mark[data-m=n]{border-color:var(--bad)}
+.mark .thumb{border:0;border-radius:0;width:100%}
+.mark .do{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.mark .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pick{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 16px;cursor:pointer}
+.pick.y[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#fff}
+.pick.n[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.mark textarea{font:inherit;font-size:14px;width:100%;min-height:54px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--raised);color:var(--ink);resize:vertical}
+.sendbar{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:18px;
+display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.sendbar .main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.meter{flex:1 1 160px;height:8px;background:var(--none-soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);width:0}
+@media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
+
+:root{--up:#2f6fb5;--down:#d9722a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up:#5b9bdc;--down:#e08a4a}}
+[data-version][hidden]{display:none}
+.jump{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;margin:14px 0}
+.switch{position:sticky;top:50px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.switch button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.switch span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.switch{flex-wrap:nowrap;overflow-x:auto}.switch button,.switch span{flex:none;white-space:nowrap}}
+h2[id]{scroll-margin-top:110px}
+.leadcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}
+.leadcard svg{display:block;width:100%;height:120px;border-bottom:1px solid var(--line)}
+.leadcard .body{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.leadcard p{margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts b{display:block;font-size:18px;line-height:1.25}.facts span{color:var(--muted);font-size:13px}
+.how{border-radius:12px}.how td:first-child{width:150px;font-weight:600}
+@media (max-width:600px){.how,.how tbody,.how tr,.how td{display:block}.how td{border:0;padding:0 14px 12px}.how td:first-child{width:auto;padding:12px 14px 2px;color:var(--muted);font-size:14px}.how tr{border-bottom:1px solid var(--line)}.how tr:last-child{border-bottom:0}}
+.plot{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px;touch-action:pan-y}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.plot text{fill:var(--muted);font-size:12px}
+.plot .gl{stroke:var(--line);stroke-width:1}.plot .base{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}
+.plot .main{fill:none;stroke:var(--up);stroke-width:2;stroke-linejoin:round}.plot .other{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4}
+.plot .fall{fill:var(--down);opacity:.5}.plot .at{stroke:var(--ink);stroke-width:1}.plot .dot{fill:var(--up);stroke:var(--surface);stroke-width:2}
+.read{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 8px;min-height:22px}
+.read b{font-variant-numeric:tabular-nums}.read i{display:inline-block;width:22px;height:0;border-top:2px solid var(--up);vertical-align:middle;margin-right:6px}.read .p i{border-top:2px dashed var(--muted)}.read .d{color:var(--muted)}
+table.heat{overflow:visible;border-radius:0;font-variant-numeric:tabular-nums}
+table.heat th,table.heat td{padding:4px 6px;font-size:13px;text-align:center;white-space:nowrap;border:1px solid var(--line);line-height:1.25;vertical-align:middle}
+table.heat th:first-child,table.heat td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);text-align:left;font-weight:600}
+table.heat th:first-child{background:var(--raised)}
+table.heat td b{display:block;font-weight:600}table.heat td i{display:block;font-style:normal;font-size:11px;opacity:.75}
+table.heat td.u{background:color-mix(in srgb,var(--up) calc(var(--v)*1%),var(--surface))}table.heat td.d{background:color-mix(in srgb,var(--down) calc(var(--v)*1%),var(--surface))}
+table.heat td.none{color:var(--muted)}table.heat tr.sum td{border-bottom:2px solid var(--muted)}table.heat .tot{border-left:2px solid var(--muted)}
+.bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:6px 12px;align-items:center;font-size:14px}
+.bars .b{height:14px;border-radius:3px;min-width:2px}.bars .u{background:var(--up)}.bars .d{background:var(--down);}
+.bars small{color:var(--muted);font-size:13px}
+.hours{display:flex;align-items:flex-end;gap:2px;height:170px;padding-top:4px}
+.hours div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--muted)}
+.hours u{display:block;width:100%;max-width:34px;background:var(--up);border-radius:3px 3px 0 0;text-decoration:none}
+.hours em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+table.pairs{overflow:visible;border-radius:0;font-variant-numeric:tabular-nums}
+table.pairs th,table.pairs td{padding:6px 10px;font-size:14px;white-space:nowrap;text-align:right}
+table.pairs th:first-child,table.pairs td:first-child{position:sticky;left:0;background:var(--surface);text-align:left;font-weight:600;z-index:2}
+table.pairs th:first-child{background:var(--raised)}
+.net{display:inline-grid;grid-template-columns:44px 44px 56px;align-items:center;gap:0}
+.net s{display:block;height:12px;text-decoration:none}.net .l{justify-self:end;background:var(--down);border-radius:3px 0 0 3px}.net .r{justify-self:start;background:var(--up);border-radius:0 3px 3px 0}
+.pickers{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0;font-size:14px}
+.pickers select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+
+html{scroll-padding-top:116px}
+main{padding:4px 0 48px}
+.proto{background:var(--warn-soft);font-size:14px;line-height:1.4;padding:8px 16px;text-align:center}
+nav .wrap{gap:0 28px}
+nav .brand{font-weight:700;color:var(--ink);padding:13px 12px 13px 0;font-size:15px;white-space:nowrap}
+.count{display:inline-block;min-width:19px;padding:0 5px;margin-left:5px;border-radius:10px;background:var(--accent);color:var(--surface);font-size:12px;font-weight:700;line-height:19px;text-align:center}
+h1{font-size:28px;line-height:1.2;margin:20px 0 6px}
+h2{font-size:20px;margin:30px 0 10px}
+.sub{color:var(--muted);margin:0 0 10px;max-width:760px}
+.crumbs{font-size:14px;margin:16px 0 -10px}
+.verdict{font-size:17px;max-width:800px;margin:12px 0 14px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:30px 0 10px}.head h2{margin:0}.head a{font-size:15px;white-space:nowrap}
+.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:start}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px}
+.gallery.big>figure{max-width:620px}
+.live{margin:14px 0 0;padding:14px 16px 4px}.live .head{margin:0}.live p.sent{margin:0}.live li b,.live li a{font-size:15px}.job p{font-size:14px}.live h2{font-size:18px}.live .say{margin:4px 0 10px}.live .sent{font-size:13px}.job{padding:10px 0}.job .name{font-size:16px}.live .queue{padding:10px 0 4px}
+
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template:"name v1 v2 v3 chip" auto "about v1 v2 v3 chip" auto/minmax(0,1fr) 92px 126px 128px 136px;gap:0 16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.row:last-child{border-bottom:0}a.row:hover{background:var(--raised)}
+.row[hidden],.group[hidden]{display:none}
+.row b{grid-area:name;font-weight:600}.row small{grid-area:about;color:var(--muted);font-size:14px;line-height:1.4}
+.row .v{font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}.row .v i{display:none}.row .v em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.v1{grid-area:v1}.v2{grid-area:v2}.v3{grid-area:v3}.row .w{grid-area:v1/v1/v1/v3;font-size:14px;line-height:1.4;color:var(--muted)}.row .o{grid-area:chip;justify-self:end}
+.row.names{padding-top:8px;padding-bottom:8px;background:var(--raised);color:var(--muted);font-size:13px}.row.names span{font-weight:600}
+.link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.link:last-child{border-bottom:0}a.link:hover{background:var(--raised)}
+.link b{font-weight:600}.link small{color:var(--muted);font-size:14px;line-height:1.4;grid-column:1}.link .chip,.link .go{grid-column:2;grid-row:1/span 2}
+.short small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.leadcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.leadcard .top h3{margin:0}.leadcard svg{height:100px}
+.mark .row{padding:0;border:0}
+.one{margin:0 0 8px}.one:last-child{margin:0}
+.go{font-size:14px;font-weight:600;border-radius:999px;padding:6px 14px;background:var(--accent);color:var(--surface);white-space:nowrap}
+
+.find{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.find input,.find select,.pickers select{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+.find input{flex:1 1 200px}
+.filters{margin:0 0 6px}.filters button[aria-pressed=true]{color:var(--surface)}
+.group>summary{padding:0;list-style-position:inside}.group>summary h2{display:inline}details.group{margin:30px 0 10px}details.group[open]>summary{margin-bottom:10px}
+
+.parts{position:sticky;top:50px;z-index:4;display:flex;gap:6px;background:var(--bg);padding:8px 0;margin:8px 0 6px;max-width:560px}
+.parts button{flex:1 1 0;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 2px;cursor:pointer}
+.parts button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.part[hidden]{display:none}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.fold>summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:0 12px;align-items:center;padding:13px 16px;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary b{font-size:17px}details.fold>summary span{grid-column:1;color:var(--muted);font-size:14px;line-height:1.4}
+details.fold>summary::after{content:"+";grid-column:2;grid-row:1/span 2;font-size:22px;line-height:1;color:var(--muted);text-align:center}details.fold[open]>summary::after{content:"\2212"}
+.in{padding:2px 16px 16px}.in>:first-child{margin-top:0}
+
+.pickers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.pickers select{font-size:15px;padding:7px 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:7px 14px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.trades output{display:block;color:var(--muted);font-size:14px;margin:0 0 10px}
+.trades .scroll{border:1px solid var(--line);border-radius:12px}.trades table{border:0}.trades td button{font:inherit;font-weight:600;border:0;background:none;color:var(--accent);text-decoration:underline;padding:0;cursor:pointer}
+.more{display:block;margin:14px auto 0;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 20px;cursor:pointer}.more[hidden]{display:none}
+.plain{margin:0;padding-left:20px}.plain li{margin:6px 0}.card details{margin:4px 0 0}.card summary{padding:6px 0 0;color:var(--accent)}
+@media (max-width:820px){.halves{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+nav .brand{display:none}nav .wrap{justify-content:space-between;gap:0}nav a{padding:13px 1px}
+h1{font-size:25px}.tiles{gap:8px;margin:12px 0}.tile{padding:10px 12px}.tile b{font-size:22px}
+.row{grid-template:"name name chip" auto "about about about" auto "v1 v2 v3" auto/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0 10px;padding:12px 14px}
+.row.names{display:none}.row .v,.row .w{margin-top:7px}.row .v i{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}.row .o,.row .v{align-self:start}
+.parts{max-width:none}.in{padding:2px 12px 14px}
+}
+</style></head><body><div class="proto">Prototype of the new site. Nothing on <a href="../index.html">the current site</a> has changed.</div><nav aria-label="Main"><div class="wrap"><span class="brand">Trading research</span><a href="index.html">Home</a><a href="results.html" aria-current=page>Results</a><a href="strategies.html">Strategies</a><a href="review.html">Review<span class="count">3</span></a><a href="more.html">More</a></div></nav><main><div class="wrap"><h1>Results</h1><p class=sub>Every test so far, newest first. Tap one for its account, numbers, charts and rules. </p><div class="find"><input type="search" placeholder="Search, for example v3 or 2002" aria-label="Search the results"><select aria-label="Outcome"><option value="">Any outcome</option><option value="held">Worked on new years</option><option value="open">Not proven</option><option value="failed">Failed</option><option value="few">Too few trades</option><option value="study">Studies</option></select></div>
+<div class="filters" data-by="s"><button data-f="all" aria-pressed="true">All 44</button><button data-f="late" aria-pressed="false">Late-day rule 4</button><button data-f="trend" aria-pressed="false">Your trend rules 15</button><button data-f="night" aria-pressed="false">Night orders 3</button><button data-f="bbr" aria-pressed="false">BBR 4</button><button data-f="average" aria-pressed="false">4-hour reversals 2</button><button data-f="older" aria-pressed="false">Older ideas 14</button><button data-f="checks" aria-pressed="false">Checks on the work 2</button></div><p id="found" class="small" style="margin:0"></p>
+<section class="group"><div class="head"><h2>Late-day rule</h2><a href="late.html">How it trades</a></div><div class="rows"><div class="row names"><span>Test</span><span class="v1">No costs</span><span class="v2">Exness's spread</span><span class="v3">$10,000 became</span></div><a class="row" href="late-all.html" data-s="late" data-o="held" data-q="late-day rule bbr other way round reverse all years july 2002 to november 2026 small edge  "><b>All years</b><small>July 2002 to November 2026 &middot; 1,599 trades</small><span class="v v1"><i>No costs</i>+0.140R</span><span class="v v2"><i>Exness's spread</i>+0.088R</span><span class="v v3"><i>$10,000 became</i>$36,848</span><span class="o"><span class="chip run">Small edge</span></span></a><a class="row" href="late-final.html" data-s="late" data-o="held" data-q="late-day rule bbr other way round reverse newest years november 2023 to november 2026 held up, thin  last check"><b>Newest years</b><small>November 2023 to November 2026 &middot; 180 trades</small><span class="v v1"><i>No costs</i>+0.123R</span><span class="v v2"><i>Exness's spread</i>+0.063R</span><span class="v v3"><i>$10,000 became</i>$11,074</span><span class="o"><span class="chip run">Held up, thin</span></span></a><a class="row" href="late-early.html" data-s="late" data-o="held" data-q="late-day rule bbr other way round reverse oldest years july 2002 to 2009 held up  fair test"><b>Oldest years</b><small>July 2002 to 2009 &middot; 390 trades</small><span class="v v1"><i>No costs</i>+0.158R</span><span class="v v2"><i>Exness's spread</i>+0.115R</span><span class="v v3"><i>$10,000 became</i>$15,346</span><span class="o"><span class="chip good">Held up</span></span></a><a class="row" href="late-known.html" data-s="late" data-o="open" data-q="late-day rule bbr other way round reverse years it was found on 2011 to october 2023 not proven  "><b>Years it was found on</b><small>2011 to October 2023 &middot; 953 trades</small><span class="v v1"><i>No costs</i>+0.146R</span><span class="v v2"><i>Exness's spread</i>+0.089R</span><span class="v v3"><i>$10,000 became</i>$21,839</span><span class="o"><span class="chip run">Not proven</span></span></a></div></section><section class="group"><div class="head"><h2>Your trend rules</h2><a href="trend.html">How it trades</a></div><div class="rows"><div class="row names"><span>Test</span><span class="v1">No costs</span><span class="v2">Exness's spread</span><span class="v3">$10,000 became</span></div><a class="row" href="v3-all.html" data-s="trend" data-o="failed" data-q="your trend rules procedure pullback v3 with a 6 atr trail, all years july 2002 to november 2026 no edge  "><b>v3 with a 6 ATR trail, all years</b><small>July 2002 to November 2026 &middot; 203 trades</small><span class="v v1"><i>No costs</i>+0.104R</span><span class="v v2"><i>Exness's spread</i>+0.098R</span><span class="v v3"><i>$10,000 became</i>$11,545</span><span class="o"><span class="chip bad">No edge</span></span></a><a class="row" href="v3-final.html" data-s="trend" data-o="failed" data-q="your trend rules procedure pullback v3 with a 6 atr trail, newest years november 2023 to november 2026 lost  last check"><b>v3 with a 6 ATR trail, newest years</b><small>November 2023 to November 2026 &middot; 34 trades</small><span class="v v1"><i>No costs</i>-0.179R</span><span class="v v2"><i>Exness's spread</i>-0.189R</span><span class="v v3"><i>$10,000 became</i>$9,338</span><span class="o"><span class="chip bad">Lost</span></span></a><a class="row" href="v3-early.html" data-s="trend" data-o="few" data-q="your trend rules procedure pullback v3 with a 6 atr trail, oldest years july 2002 to 2009 too few trades  fair test"><b>v3 with a 6 ATR trail, oldest years</b><small>July 2002 to 2009 &middot; 32 trades</small><span class="v v1"><i>No costs</i>-0.363R</span><span class="v v2"><i>Exness's spread</i>-0.368R</span><span class="v v3"><i>$10,000 became</i>$8,872</span><span class="o"><span class="chip none">Too few trades</span></span></a><a class="row" href="v3-known.html" data-s="trend" data-o="open" data-q="your trend rules procedure pullback v3 with a 6 atr trail, years it was built on 2010 to october 2023 not proven  "><b>v3 with a 6 ATR trail, years it was built on</b><small>2010 to October 2023 &middot; 137 trades</small><span class="v v1"><i>No costs</i>+0.284R</span><span class="v v2"><i>Exness's spread</i>+0.278R</span><span class="v v3"><i>$10,000 became</i>$13,935</span><span class="o"><span class="chip run">Not proven</span></span></a><a class="row" href="v3-target.html" data-s="trend" data-o="open" data-q="your trend rules procedure pullback v3 with a 3r target 2010 to october 2023 not proven  "><b>v3 with a 3R target</b><small>2010 to October 2023 &middot; 137 trades</small><span class="v v1"><i>No costs</i>+0.168R</span><span class="v v2"><i>Exness's spread</i>+0.163R</span><span class="v v3"><i>$10,000 became</i>$12,209</span><span class="o"><span class="chip run">Not proven</span></span></a><a class="row" href="trail-study-v1.html" data-s="trend" data-o="study" data-q="your trend rules procedure pullback v3, trailing stops compared 28 pairs, 2010 to october 2023 study 6 atr did best: +0.284r a trade with no costs. 4 atr made +0.020r and 3 atr -0.025r. "><b>v3, trailing stops compared</b><small>28 pairs, 2010 to October 2023</small><span class="w">6 ATR did best: +0.284R a trade with no costs. 4 ATR made +0.020R and 3 ATR -0.025R.</span><span class="o"><span class="chip none">Study</span></span></a><a class="row" href="edge-study-v1.html" data-s="trend" data-o="study" data-q="your trend rules procedure pullback v3, exits and filters compared 28 pairs, 2010 to october 2023 study a 3r target did best: +0.168r a trade with no costs. but every version has lost since 2013. "><b>v3, exits and filters compared</b><small>28 pairs, 2010 to October 2023</small><span class="w">A 3R target did best: +0.168R a trade with no costs. But every version has lost since 2013.</span><span class="o"><span class="chip none">Study</span></span></a><a class="row" href="v3-own.html" data-s="trend" data-o="failed" data-q="your trend rules procedure pullback v3 with your target, 28 pairs 2010 to october 2023 failed  "><b>v3 with your target, 28 pairs</b><small>2010 to October 2023 &middot; 137 trades</small><span class="v v1"><i>No costs</i>+0.093R</span><span class="v v2"><i>Exness's spread</i>+0.086R</span><span class="v v3"><i>$10,000 became</i>$11,070</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="procedure-test-v3-28-pairs.html" data-s="trend" data-o="failed" data-q="your trend rules procedure pullback v3 with your target, older run 28 pairs, 2010 to october 2023 failed the same 137 trades at our data&#x27;s own spread, which was far too wide: +0.021r each. "><b>v3 with your target, older run</b><small>28 pairs, 2010 to October 2023</small><span class="w">The same 137 trades at our data&#x27;s own spread, which was far too wide: +0.021R each.</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="procedure-test-v3-5m-day-hours.html" data-s="trend" data-o="failed" data-q="your trend rules procedure pullback v3 on 5-minute, your trading hours 15 pairs, 2010 to october 2023 failed  "><b>v3 on 5-minute, your trading hours</b><small>15 pairs, 2010 to October 2023 &middot; 367 trades</small><span class="v v1"><i>No costs</i>-0.059R</span><span class="v v2"><i>Exness's spread</i>-0.072R</span><span class="v v3"><i>$10,000 became</i>$7,838<em>no costs</em></span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="procedure-test-v3-5m.html" data-s="trend" data-o="failed" data-q="your trend rules procedure pullback v3 on 5-minute, all hours 15 pairs, 2010 to october 2023 failed  "><b>v3 on 5-minute, all hours</b><small>15 pairs, 2010 to October 2023 &middot; 524 trades</small><span class="v v1"><i>No costs</i>-0.048R</span><span class="v v2"><i>Exness's spread</i>-0.071R</span><span class="v v3"><i>$10,000 became</i>$7,440<em>no costs</em></span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="procedure-test-v3.html" data-s="trend" data-o="few" data-q="your trend rules procedure pullback v3 with your target, 15 pairs 2010 to october 2023 too few trades  "><b>v3 with your target, 15 pairs</b><small>2010 to October 2023 &middot; 77 trades</small><span class="v v1"><i>No costs</i>+0.181R</span><span class="v v2"><i>Exness's spread</i>+0.174R</span><span class="v v3"><i>$10,000 became</i>$10,814<em>older costs</em></span><span class="o"><span class="chip none">Too few trades</span></span></a><a class="row" href="v2-early.html" data-s="trend" data-o="few" data-q="your trend rules procedure pullback v2, oldest years july 2002 to 2009 too few trades  fair test"><b>v2, oldest years</b><small>July 2002 to 2009 &middot; 60 trades</small><span class="v v1"><i>No costs</i>+0.012R</span><span class="v v2"><i>Exness's spread</i>+0.009R</span><span class="v v3"><i>$10,000 became</i>$9,995</span><span class="o"><span class="chip none">Too few trades</span></span></a><a class="row" href="v2.html" data-s="trend" data-o="open" data-q="your trend rules procedure pullback v2, 15 pairs 2010 to october 2023 not proven  "><b>v2, 15 pairs</b><small>2010 to October 2023 &middot; 153 trades</small><span class="v v1"><i>No costs</i>+0.152R</span><span class="v v2"><i>Exness's spread</i>+0.146R</span><span class="v v3"><i>$10,000 became</i>$12,277</span><span class="o"><span class="chip run">Not proven</span></span></a><a class="row" href="procedure-test-v1.html" data-s="trend" data-o="failed" data-q="your trend rules procedure pullback v1, 15 pairs 2010 to october 2023 failed  "><b>v1, 15 pairs</b><small>2010 to October 2023 &middot; 153 trades</small><span class="v v1"><i>No costs</i>+0.066R</span><span class="v v2"><i>Exness's spread</i>+0.057R</span><span class="v v3"><i>$10,000 became</i>$9,689<em>older costs</em></span><span class="o"><span class="chip bad">Failed</span></span></a></div></section><section class="group"><div class="head"><h2>Night orders</h2><a href="night.html">How it trades</a></div><div class="rows"><div class="row names"><span>Test</span><span class="v1">No costs</span><span class="v2">Exness's spread</span><span class="v3">$10,000 became</span></div><a class="row" href="night-early.html" data-s="night" data-o="held" data-q="night orders bollinger band spread oldest years, any spread july 2002 to 2009 held up on paper  fair test"><b>Oldest years, any spread</b><small>July 2002 to 2009 &middot; 707 trades</small><span class="v v1"><i>No costs</i>+0.174R</span><span class="v v2"><i>Exness's spread</i>+0.100R</span><span class="v v3"><i>$10,000 became</i>$17,663</span><span class="o"><span class="chip run">Held up on paper</span></span></a><a class="row" href="night-small.html" data-s="night" data-o="open" data-q="night orders bollinger band spread spread of 3 pips or less 2011 to october 2023 not proven  "><b>Spread of 3 pips or less</b><small>2011 to October 2023 &middot; 1,026 trades</small><span class="v v1"><i>No costs</i>+0.168R</span><span class="v v2"><i>Exness's spread</i>+0.079R</span><span class="v v3"><i>$10,000 became</i>$17,980</span><span class="o"><span class="chip run">Not proven</span></span></a><a class="row" href="night-orders.html" data-s="night" data-o="failed" data-q="night orders bollinger band spread eight ways to fill them 2011 to october 2023 failed the best of the eight kept +0.036r a trade at our data&#x27;s own wide spread. "><b>Eight ways to fill them</b><small>2011 to October 2023</small><span class="w">The best of the eight kept +0.036R a trade at our data&#x27;s own wide spread.</span><span class="o"><span class="chip bad">Failed</span></span></a></div></section><section class="group"><div class="head"><h2>BBR, the coach's strategy</h2><a href="bbr.html">How it trades</a></div><div class="rows"><div class="row names"><span>Test</span><span class="v1">No costs</span><span class="v2">Exness's spread</span><span class="v3">$10,000 became</span></div><a class="row" href="bbr-lower-frames.html" data-s="bbr" data-o="failed" data-q="bbr, the coach&#x27;s strategy bollinger band reversal zones support resistance 4-hour and 1-hour zones, entries down to 5 minutes 28 pairs, 2010 to october 2023 failed  "><b>4-hour and 1-hour zones, entries down to 5 minutes</b><small>28 pairs, 2010 to October 2023 &middot; 584 trades, best of 8</small><span class="v v1"><i>No costs</i>+0.026R</span><span class="v v2"><i>Exness's spread</i>-0.014R</span><span class="v v3"><i>$10,000 became</i>&ndash;</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="bbr-zone-ideas.html" data-s="bbr" data-o="failed" data-q="bbr, the coach&#x27;s strategy bollinger band reversal zones support resistance your zone ideas and the worst hours 28 pairs, 2010 to october 2023 failed  "><b>Your zone ideas and the worst hours</b><small>28 pairs, 2010 to October 2023 &middot; 572 trades, best of 18</small><span class="v v1"><i>No costs</i>+0.012R</span><span class="v v2"><i>Exness's spread</i>-0.028R</span><span class="v v3"><i>$10,000 became</i>&ndash;</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="bbr-adjust.html" data-s="bbr" data-o="failed" data-q="bbr, the coach&#x27;s strategy bollinger band reversal zones support resistance 96 changes to make it pay 28 pairs, 2010 to october 2023 failed 96 changes and 2,080 combinations. none makes the coach&#x27;s strategy pay. "><b>96 changes to make it pay</b><small>28 pairs, 2010 to October 2023</small><span class="w">96 changes and 2,080 combinations. None makes the coach&#x27;s strategy pay.</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="bbr-v1.html" data-s="bbr" data-o="failed" data-q="bbr, the coach&#x27;s strategy bollinger band reversal zones support resistance as the coach teaches it 28 pairs, 2010 to october 2023 failed  "><b>As the coach teaches it</b><small>28 pairs, 2010 to October 2023 &middot; 369 trades</small><span class="v v1"><i>No costs</i>-0.078R</span><span class="v v2"><i>Exness's spread</i>-0.087R</span><span class="v v3"><i>$10,000 became</i>$7,283<em>no costs</em></span><span class="o"><span class="chip bad">Failed</span></span></a></div></section><section class="group"><div class="head"><h2>4-hour reversals</h2><a href="average.html">How it trades</a></div><div class="rows"><div class="row names"><span>Test</span><span class="v1">No costs</span><span class="v2">Exness's spread</span><span class="v3">$10,000 became</span></div><a class="row" href="average-early.html" data-s="average" data-o="failed" data-q="4-hour reversals bbr bollinger 100-day average oldest years july 2002 to 2009 failed  fair test"><b>Oldest years</b><small>July 2002 to 2009 &middot; 401 trades</small><span class="v v1"><i>No costs</i>-0.018R</span><span class="v v2"><i>Exness's spread</i>-0.021R</span><span class="v v3"><i>$10,000 became</i>$8,378</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="average-fresh.html" data-s="average" data-o="failed" data-q="4-hour reversals bbr bollinger 100-day average years after it was picked 2019 to october 2023 didn&#x27;t last  "><b>Years after it was picked</b><small>2019 to October 2023 &middot; 516 trades</small><span class="v v1"><i>No costs</i>+0.109R</span><span class="v v2"><i>Exness's spread</i>+0.103R</span><span class="v v3"><i>$10,000 became</i>$14,834</span><span class="o"><span class="chip bad">Didn&#x27;t last</span></span></a></div></section><details class="group"><summary><h2>Older ideas (14)</h2></summary><div class="rows"><div class="row names"><span>Test</span><span class="v1">No costs</span><span class="v2">Exness's spread</span><span class="v3">$10,000 became</span></div><a class="row" href="pattern-scan.html" data-s="older" data-o="failed" data-q="older ideas  256 price patterns 15 pairs, 2010 to oct 2023 failed 256 patterns checked. 44 came back on later years, all too small to pay their costs. "><b>256 price patterns</b><small>15 pairs, 2010 to Oct 2023</small><span class="w">256 patterns checked. 44 came back on later years, all too small to pay their costs.</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="pullback-entry.html" data-s="older" data-o="failed" data-q="older ideas  pullback with a rejection candle 15 pairs, 2010 to oct 2023 failed  "><b>Pullback with a rejection candle</b><small>15 pairs, 2010 to Oct 2023 &middot; 72 trades</small><span class="v v1"><i>No costs</i>-0.088R</span><span class="v v2"><i>Exness's spread</i>-0.102R</span><span class="v v3"><i>$10,000 became</i>$8,389<em>older costs</em></span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="structure-trade.html" data-s="older" data-o="failed" data-q="older ideas  trend structure, target at 1.5r 15 pairs, 2010 to oct 2023 failed  "><b>Trend structure, target at 1.5R</b><small>15 pairs, 2010 to Oct 2023 &middot; 125 trades</small><span class="v v1"><i>No costs</i>+0.024R</span><span class="v v2"><i>Exness's spread</i>+0.017R</span><span class="v v3"><i>$10,000 became</i>$9,037<em>older costs</em></span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="structure-v3.html" data-s="older" data-o="failed" data-q="older ideas  do trends go on? 15 pairs, 2010 to oct 2023 failed 56.9% made a new high. chance alone gives 58.8%. "><b>Do trends go on?</b><small>15 pairs, 2010 to Oct 2023</small><span class="w">56.9% made a new high. Chance alone gives 58.8%.</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="structure-v2.html" data-s="older" data-o="few" data-q="older ideas  trend structure without retests 15 pairs, 2010 to oct 2023 too few trades only 9 of them in 14 years, too few to test. "><b>Trend structure without retests</b><small>15 pairs, 2010 to Oct 2023</small><span class="w">Only 9 of them in 14 years, too few to test.</span><span class="o"><span class="chip none">Too few trades</span></span></a><a class="row" href="structure-v1.html" data-s="older" data-o="few" data-q="older ideas  trend structure with retests 15 pairs, 2010 to oct 2023 too few trades only 10 setups in 14 years, too few to test. "><b>Trend structure with retests</b><small>15 pairs, 2010 to Oct 2023</small><span class="w">Only 10 setups in 14 years, too few to test.</span><span class="o"><span class="chip none">Too few trades</span></span></a><a class="row" href="range-v3.html" data-s="older" data-o="failed" data-q="older ideas  1-hour ranges, last test on 8 new pairs 8 crosses (fresh data), 2010 to oct 2023 failed price turned back 52.3% of the time. at random levels it was 51.4%. "><b>1-hour ranges, last test on 8 new pairs</b><small>8 crosses (fresh data), 2010 to Oct 2023</small><span class="w">Price turned back 52.3% of the time. At random levels it was 51.4%.</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="range-v2.html" data-s="older" data-o="failed" data-q="older ideas  1-hour ranges from your marks 7 majors, 2010 to oct 2023 failed price turned back 48.2% of the time. at random levels it was 47.2%. "><b>1-hour ranges from your marks</b><small>7 majors, 2010 to Oct 2023</small><span class="w">Price turned back 48.2% of the time. At random levels it was 47.2%.</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="marks.html" data-s="older" data-o="study" data-q="older ideas  your eye on 1-hour ranges eurusd and 6 other majors study the rules came closer to your eye each round. the edge didn&#x27;t improve. "><b>Your eye on 1-hour ranges</b><small>EURUSD and 6 other majors</small><span class="w">The rules came closer to your eye each round. The edge didn&#x27;t improve.</span><span class="o"><span class="chip none">Study</span></span></a><a class="row" href="range-v1.html" data-s="older" data-o="failed" data-q="older ideas  1-hour ranges 7 majors, 2010 to oct 2023 failed price turned back 47.7% of the time. at random levels it was 48.5%. "><b>1-hour ranges</b><small>7 majors, 2010 to Oct 2023</small><span class="w">Price turned back 47.7% of the time. At random levels it was 48.5%.</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="trend-zones.html" data-s="older" data-o="failed" data-q="older ideas  pullbacks into trend zones 7 majors, 2010 to oct 2023 failed price turned with the trend 48.0% of the time. at random levels it was 50.1%. "><b>Pullbacks into trend zones</b><small>7 majors, 2010 to Oct 2023</small><span class="w">Price turned with the trend 48.0% of the time. At random levels it was 50.1%.</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="rayner.html" data-s="older" data-o="failed" data-q="older ideas  rayner teo&#x27;s 50 ema pullback 7 majors, 2010 to oct 2023 failed  "><b>Rayner Teo&#x27;s 50 EMA pullback</b><small>7 majors, 2010 to Oct 2023 &middot; 14,340 trades</small><span class="v v1"><i>No costs</i>-0.014R</span><span class="v v2"><i>Exness's spread</i>-0.020R</span><span class="v v3"><i>$10,000 became</i>&ndash;</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="sr-robust.html" data-s="older" data-o="failed" data-q="older ideas  daily zones, other settings 7 majors, 2010 to oct 2023 failed four other settings and two simpler kinds of level. none did better than chance. "><b>Daily zones, other settings</b><small>7 majors, 2010 to Oct 2023</small><span class="w">Four other settings and two simpler kinds of level. None did better than chance.</span><span class="o"><span class="chip bad">Failed</span></span></a><a class="row" href="sr-daily.html" data-s="older" data-o="failed" data-q="older ideas  daily support and resistance zones 7 majors, 2010 to oct 2023 failed price turned back 47.8% of the time. at random levels it was 49.8%. "><b>Daily support and resistance zones</b><small>7 majors, 2010 to Oct 2023</small><span class="w">Price turned back 47.8% of the time. At random levels it was 49.8%.</span><span class="o"><span class="chip bad">Failed</span></span></a></div></details><section class="group"><div class="head"><h2>Checks on the work</h2></div><div class="rows"><div class="row names"><span>Test</span><span class="v1">No costs</span><span class="v2">Exness's spread</span><span class="v3">$10,000 became</span></div><a class="row" href="leads-early.html" data-s="checks" data-o="study" data-q="checks on the work  every lead on the oldest years, 2002 to 2009 28 pairs, july 2002 to 2009 study the late-day rule and the night orders held up. the 4-hour reversals failed. v2 and v3 had too few trades. "><b>Every lead on the oldest years, 2002 to 2009</b><small>28 pairs, July 2002 to 2009</small><span class="w">The late-day rule and the night orders held up. The 4-hour reversals failed. v2 and v3 had too few trades.</span><span class="o"><span class="chip none">Study</span></span></a><a class="row" href="cost-check.html" data-s="checks" data-o="study" data-q="checks on the work  are our costs realistic? 28 pairs, against exness&#x27;s own prices study our prices are right, but our tests charged 2 to 5 times what a trade costs at exness today. "><b>Are our costs realistic?</b><small>28 pairs, against Exness&#x27;s own prices</small><span class="w">Our prices are right, but our tests charged 2 to 5 times what a trade costs at Exness today.</span><span class="o"><span class="chip none">Study</span></span></a></div></section>
+<p class="small" style="margin-top:18px">The first two numbers are the average result of a trade in R, the amount risked on it. "Older costs" means our data's own spread, which turned out far too wide. <a href="method.html">How to read the numbers</a>.</p>
+<script>
+(()=>{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+
+// one chart at a time over the page: arrows, keys or a swipe
+const box=$("#box"),img=$("#boximg");let list=[],at=0,from=null;
+const show=(rows,i)=>{list=rows;at=(i+list.length)%list.length;const [src,text]=list[at];img.onload=()=>box.classList.toggle("wide",img.naturalWidth>2.2*img.naturalHeight);
+ img.src=src;img.alt=text;$("#boxcap").textContent=`${at+1} of ${list.length.toLocaleString("en-US")}: ${text}`;if(!box.open)box.showModal()};
+if(box){
+ $("#boxclose").onclick=()=>box.close();$("#boxprev").onclick=()=>show(list,at-1);$("#boxnext").onclick=()=>show(list,at+1);
+ addEventListener("keydown",e=>{if(!box.open)return;if(e.key==="ArrowRight")show(list,at+1);if(e.key==="ArrowLeft")show(list,at-1)});
+ img.addEventListener("touchstart",e=>{from=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+ img.addEventListener("touchend",e=>{if(from===null||box.classList.contains("wide"))return;const d=e.changedTouches[0].clientX-from;from=null;if(Math.abs(d)>45)show(list,at+(d<0?1:-1))});
+ document.addEventListener("click",e=>{const t=e.target.closest(".thumb[data-full]");if(!t)return;const all=$$(".thumb[data-full]",t.closest(".gallery")||document);show(all.map(b=>[b.dataset.full,b.dataset.cap]),all.indexOf(t))});
+}
+
+// the parts of a result's page: Summary, Numbers, Trades, Rules
+const tabs=$$(".parts button"),parts=$$(".part");
+const open=id=>{const e=id?document.getElementById(id):null,part=e?.closest(".part")||parts[0];
+ parts.forEach(p=>p.hidden=p!==part);tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.part===part.id));for(let d=e?.closest("details");d;d=d.parentElement.closest("details"))d.open=true;return e};
+if(tabs.length){
+ const top=()=>$("#partstop").getBoundingClientRect().top+scrollY-50,go=()=>{const e=open(location.hash.slice(1));if(e)e.classList.contains("part")?scrollTo(0,Math.min(scrollY,top())):e.scrollIntoView()};
+ tabs.forEach(b=>b.onclick=()=>{history.replaceState(null,"","#"+b.dataset.part);open(b.dataset.part);if(scrollY>top())scrollTo(0,top())});
+ go();addEventListener("hashchange",go);
+}
+
+// the list of results: words, strategy and outcome together
+const find=$(".find");
+if(find){
+ const word=$("input",find),outcome=$("select",find),chips=$$(".filters button"),rows=$$(".row[data-s]"),groups=$$(".group"),said=$("#found");let pick="all";
+ const wasOpen=groups.map(g=>g.open);
+ const apply=()=>{const words=word.value.toLowerCase().split(/\s+/),any=word.value.trim()||outcome.value||pick!=="all";let n=0;
+  rows.forEach(r=>{const ok=(pick==="all"||r.dataset.s===pick)&&(!outcome.value||r.dataset.o===outcome.value)&&words.every(w=>r.dataset.q.includes(w));r.hidden=!ok;n+=ok});
+  groups.forEach((g,i)=>{g.hidden=!$(".row[data-s]:not([hidden])",g);if(g.tagName==="DETAILS")g.open=any?true:wasOpen[i]});
+  chips.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===pick));said.textContent=any?`${n} of ${rows.length} results`:""};
+ chips.forEach(b=>b.onclick=()=>{pick=b.dataset.f;history.replaceState(null,"",pick==="all"?location.pathname:"#"+pick);apply()});
+ word.oninput=outcome.onchange=apply;
+ const want=location.hash.slice(1);if(chips.some(b=>b.dataset.f===want))pick=want;apply();
+}
+
+// every trade of a result, as charts or as a list
+const day=t=>new Date(t.replace(" ","T")+"Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const sign=(x,n)=>(x>0?"+":"")+x.toFixed(n),usd=x=>"$"+Math.round(Math.abs(x)).toLocaleString("en-US");
+$$(".trades").forEach(t=>{
+ const d=JSON.parse(document.getElementById(t.dataset.for).textContent),real=d.kind==="trades",of=k=>$(`select[data-k=${k}]`,t);
+ const rows=d.rows.map(r=>real?{cap:`${r[1]} ${r[2].toLowerCase()}, ${day(r[3])}. ${sign(r[8],2)}R`,won:r[8]>0,group:r[1],file:r[11],r:r[8],cells:r}:{cap:r[0],won:r[1]==="all"?null:r[1]==="win",group:r[2],file:r[3]});
+ const gallery=$(".gallery",t),table=$(".scroll",t),more=$(".more",t),said=$("output",t),order=of("order");let view="charts",shown=0,found=[];
+ [...new Set(rows.map(r=>r.group))].filter(Boolean).sort().forEach(g=>of("group")?.append(new Option(g,g)));
+ const chart=r=>[d.folder+r.file,r.cap],openAt=r=>{const have=found.filter(x=>x.file);show(have.map(chart),have.indexOf(r))};
+ const thumb=r=>{const b=make("button","thumb"),i=make("img");i.loading="lazy";i.src=d.folder+r.file;i.alt=r.cap;b.append(i,make("span",r.won===null?"":r.won?"win":"loss",r.cap));b.onclick=()=>openAt(r);return b};
+ const line=r=>{const c=r.cells,tr=make("tr"),first=make("td");if(r.file){const b=make("button","",c[0]);b.onclick=()=>openAt(r);first.append(b)}else first.textContent=c[0];
+  tr.append(first,...[c[1],c[2],c[3],c[4],c[5],c[6],c[7],sign(c[8],2)+"R",(c[9]<0?"-":"+")+usd(c[9]),usd(c[10])].map((x,i)=>make("td",i===7?(r.won?"win":"loss"):"",x)));return tr};
+ const add=()=>{const these=view==="charts"?found.filter(r=>r.file):found,size=view==="charts"?24:100,next=these.slice(shown,shown+size);
+  (view==="charts"?gallery:$("tbody",t)).append(...next.map(view==="charts"?thumb:line));shown+=next.length;const left=these.length-shown;more.hidden=!left;more.textContent=`Show ${Math.min(size,left)} more of ${left.toLocaleString("en-US")}`};
+ const fill=()=>{const g=of("group")?.value,w=of("won")?.value;found=rows.filter(r=>(!g||r.group===g)&&(!w||r.won===(w==="won")));
+  if(order){const o=order.value;if(o==="new")found.reverse();if(o==="best")found.sort((a,b)=>b.r-a.r);if(o==="worst")found.sort((a,b)=>a.r-b.r)}
+  const drawn=found.filter(r=>r.file).length,sum=found.length===rows.length&&d.total!==undefined?d.total:found.reduce((a,r)=>a+(r.r||0),0),n=found.length.toLocaleString("en-US");
+  said.textContent=real?`${n} trades, ${sign(sum,1)}R in total.`+(drawn<found.length?` ${drawn.toLocaleString("en-US")} of them have a chart, spread evenly over all.`:""):`${n} ${found.length===1?"chart":"charts"}.`;
+  gallery.replaceChildren();$("tbody",t)?.replaceChildren();gallery.hidden=view!=="charts";if(table)table.hidden=view==="charts";shown=0;add()};
+ $$("select",t).forEach(s=>s.onchange=fill);more.onclick=add;
+ $$(".seg button",t).forEach(b=>b.onclick=()=>{view=b.dataset.view;$$(".seg button",t).forEach(x=>x.setAttribute("aria-pressed",x===b));fill()});
+ fill();
+});
+})();
+</script></div></main><footer><div class="wrap">Updated 2026-12-28 07:19. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>

@@ -1,0 +1,308 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BBR strategy</title><style>
+:root{--bg:#f4f6f9;--surface:#fff;--raised:#f8f9fb;--ink:#16191d;--muted:#5b6470;--line:#e1e5ea;--accent:#2f6fb5;
+--good:#157a49;--good-soft:#e5f4ec;--bad:#b23a2c;--bad-soft:#fbeae7;--warn:#9a6400;--warn-soft:#fbf1dd;--none:#5f6773;--none-soft:#eef0f3;--hero:linear-gradient(135deg,#1d3557,#2f6fb5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1013;--surface:#161a1f;--raised:#1b2026;--ink:#e7e9ec;--muted:#a0a8b2;--line:#2b3138;
+--accent:#7fb2e5;--good:#43b97d;--good-soft:#16281f;--bad:#e8705f;--bad-soft:#2e1a17;--warn:#e3a640;--warn-soft:#2c2414;--none:#a3aab4;--none-soft:#22272d;--hero:linear-gradient(135deg,#13233a,#24507f)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+header.hero{background:var(--hero);color:#fff}
+header.hero .wrap{padding:28px 16px 24px}
+header.hero h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+header.hero p{margin:0;max-width:800px;opacity:.92}
+nav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:22px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;padding:13px 0;white-space:nowrap;border-bottom:2px solid transparent;font-size:15px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--accent);font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+main{padding:24px 0 56px}
+h2{font-size:21px;margin:34px 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{color:var(--muted);font-size:17px;max-width:800px}
+.small{color:var(--muted);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-size:26px;line-height:1.2}
+.tile span{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.card ul{margin:6px 0 0;padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+.testcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.testcard:hover{box-shadow:0 6px 20px rgba(0,0,0,.12);transform:translateY(-1px)}
+.testcard img{width:100%;aspect-ratio:880/418;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+.testcard .body{padding:14px 16px}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.chip.long{white-space:normal;border-radius:12px}
+.chip.good{color:var(--good);background:var(--good-soft)}.chip.bad{color:var(--bad);background:var(--bad-soft)}
+.chip.run{color:var(--warn);background:var(--warn-soft)}.chip.none{color:var(--none);background:var(--none-soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
+tr:last-child td{border-bottom:0}
+table.data th,table.data td{padding:6px 10px;font-size:14px;white-space:nowrap}
+table.data td:first-child{font-weight:600}
+table.list td{white-space:nowrap}table.list td.what:first-child{white-space:normal;min-width:240px;max-width:420px}
+@media (max-width:760px){table.cards thead{display:none}table.cards,table.cards tbody{display:block}table.cards{border:0;background:none;border-radius:0}
+table.cards tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+table.cards td,table.cards td.what{display:block;border:0;padding:0;min-width:0;max-width:none;white-space:normal}table.cards td.what{grid-column:1/-1}
+table.cards td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:12px;font-weight:400}}
+details{margin:18px 0}
+summary{cursor:pointer;padding:10px 0}
+ul.tasks{list-style:none;padding:0;margin:0}
+ul.tasks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.tasks li:last-child{border-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.two>*,.grid>*{min-width:0}
+img{max-width:100%}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.rules{margin:0;padding-left:20px}
+ol.rules li{margin:4px 0}
+figure{margin:0}.two+figure,figure+figure{margin-top:20px}figure+h3,.scroll+h3{margin-top:28px}
+.chart{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}.board h3{margin:0 0 8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
+.thumb{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit;color:inherit}
+.thumb[hidden]{display:none}
+.thumb img{width:100%;display:block;background:#fff}
+.thumb span{display:block;padding:8px 10px;font-size:13px}
+.thumb .win{color:var(--good);font-weight:600}.thumb .loss{color:var(--bad);font-weight:600}
+dialog{border:0;border-radius:12px;padding:0;width:min(1100px,96vw);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog img{width:100%;display:block;background:#fff}
+@media (max-width:600px){dialog.wide .pic{overflow-x:auto}dialog.wide .pic img{width:auto;max-width:none;height:58vh}}
+.marks.wide{grid-template-columns:minmax(0,1fr)}
+.gallery.big{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));align-items:start}
+.gallery.tall .thumb:first-child{grid-row:span 2}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+dialog button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.stage{margin-top:30px}
+footer{color:var(--muted);font-size:13px;padding:0 0 32px}
+.marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px}
+.mark{background:var(--surface);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.mark[data-m=y]{border-color:var(--good)}.mark[data-m=n]{border-color:var(--bad)}
+.mark .thumb{border:0;border-radius:0;width:100%}
+.mark .do{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.mark .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pick{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 16px;cursor:pointer}
+.pick.y[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#fff}
+.pick.n[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.mark textarea{font:inherit;font-size:14px;width:100%;min-height:54px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--raised);color:var(--ink);resize:vertical}
+.sendbar{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:18px;
+display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.sendbar .main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.meter{flex:1 1 160px;height:8px;background:var(--none-soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);width:0}
+@media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
+
+:root{--up:#2f6fb5;--down:#d9722a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up:#5b9bdc;--down:#e08a4a}}
+[data-version][hidden]{display:none}
+.jump{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;margin:14px 0}
+.switch{position:sticky;top:50px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.switch button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.switch span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.switch{flex-wrap:nowrap;overflow-x:auto}.switch button,.switch span{flex:none;white-space:nowrap}}
+h2[id]{scroll-margin-top:110px}
+.leadcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}
+.leadcard svg{display:block;width:100%;height:120px;border-bottom:1px solid var(--line)}
+.leadcard .body{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.leadcard p{margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts b{display:block;font-size:18px;line-height:1.25}.facts span{color:var(--muted);font-size:13px}
+.how{border-radius:12px}.how td:first-child{width:150px;font-weight:600}
+@media (max-width:600px){.how,.how tbody,.how tr,.how td{display:block}.how td{border:0;padding:0 14px 12px}.how td:first-child{width:auto;padding:12px 14px 2px;color:var(--muted);font-size:14px}.how tr{border-bottom:1px solid var(--line)}.how tr:last-child{border-bottom:0}}
+.plot{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px;touch-action:pan-y}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.plot text{fill:var(--muted);font-size:12px}
+.plot .gl{stroke:var(--line);stroke-width:1}.plot .base{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}
+.plot .main{fill:none;stroke:var(--up);stroke-width:2;stroke-linejoin:round}.plot .other{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4}
+.plot .fall{fill:var(--down);opacity:.5}.plot .at{stroke:var(--ink);stroke-width:1}.plot .dot{fill:var(--up);stroke:var(--surface);stroke-width:2}
+.read{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 8px;min-height:22px}
+.read b{font-variant-numeric:tabular-nums}.read i{display:inline-block;width:22px;height:0;border-top:2px solid var(--up);vertical-align:middle;margin-right:6px}.read .p i{border-top:2px dashed var(--muted)}.read .d{color:var(--muted)}
+table.heat{overflow:visible;border-radius:0;font-variant-numeric:tabular-nums}
+table.heat th,table.heat td{padding:4px 6px;font-size:13px;text-align:center;white-space:nowrap;border:1px solid var(--line);line-height:1.25;vertical-align:middle}
+table.heat th:first-child,table.heat td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);text-align:left;font-weight:600}
+table.heat th:first-child{background:var(--raised)}
+table.heat td b{display:block;font-weight:600}table.heat td i{display:block;font-style:normal;font-size:11px;opacity:.75}
+table.heat td.u{background:color-mix(in srgb,var(--up) calc(var(--v)*1%),var(--surface))}table.heat td.d{background:color-mix(in srgb,var(--down) calc(var(--v)*1%),var(--surface))}
+table.heat td.none{color:var(--muted)}table.heat tr.sum td{border-bottom:2px solid var(--muted)}table.heat .tot{border-left:2px solid var(--muted)}
+.bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:6px 12px;align-items:center;font-size:14px}
+.bars .b{height:14px;border-radius:3px;min-width:2px}.bars .u{background:var(--up)}.bars .d{background:var(--down);}
+.bars small{color:var(--muted);font-size:13px}
+.hours{display:flex;align-items:flex-end;gap:2px;height:170px;padding-top:4px}
+.hours div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--muted)}
+.hours u{display:block;width:100%;max-width:34px;background:var(--up);border-radius:3px 3px 0 0;text-decoration:none}
+.hours em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+table.pairs{overflow:visible;border-radius:0;font-variant-numeric:tabular-nums}
+table.pairs th,table.pairs td{padding:6px 10px;font-size:14px;white-space:nowrap;text-align:right}
+table.pairs th:first-child,table.pairs td:first-child{position:sticky;left:0;background:var(--surface);text-align:left;font-weight:600;z-index:2}
+table.pairs th:first-child{background:var(--raised)}
+.net{display:inline-grid;grid-template-columns:44px 44px 56px;align-items:center;gap:0}
+.net s{display:block;height:12px;text-decoration:none}.net .l{justify-self:end;background:var(--down);border-radius:3px 0 0 3px}.net .r{justify-self:start;background:var(--up);border-radius:0 3px 3px 0}
+.pickers{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0;font-size:14px}
+.pickers select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+
+html{scroll-padding-top:116px}
+main{padding:4px 0 48px}
+.proto{background:var(--warn-soft);font-size:14px;line-height:1.4;padding:8px 16px;text-align:center}
+nav .wrap{gap:0 28px}
+nav .brand{font-weight:700;color:var(--ink);padding:13px 12px 13px 0;font-size:15px;white-space:nowrap}
+.count{display:inline-block;min-width:19px;padding:0 5px;margin-left:5px;border-radius:10px;background:var(--accent);color:var(--surface);font-size:12px;font-weight:700;line-height:19px;text-align:center}
+h1{font-size:28px;line-height:1.2;margin:20px 0 6px}
+h2{font-size:20px;margin:30px 0 10px}
+.sub{color:var(--muted);margin:0 0 10px;max-width:760px}
+.crumbs{font-size:14px;margin:16px 0 -10px}
+.verdict{font-size:17px;max-width:800px;margin:12px 0 14px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:30px 0 10px}.head h2{margin:0}.head a{font-size:15px;white-space:nowrap}
+.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:start}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px}
+.gallery.big>figure{max-width:620px}
+.live{margin:14px 0 0;padding:14px 16px 4px}.live .head{margin:0}.live p.sent{margin:0}.live li b,.live li a{font-size:15px}.job p{font-size:14px}.live h2{font-size:18px}.live .say{margin:4px 0 10px}.live .sent{font-size:13px}.job{padding:10px 0}.job .name{font-size:16px}.live .queue{padding:10px 0 4px}
+
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template:"name v1 v2 v3 chip" auto "about v1 v2 v3 chip" auto/minmax(0,1fr) 92px 126px 128px 136px;gap:0 16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.row:last-child{border-bottom:0}a.row:hover{background:var(--raised)}
+.row[hidden],.group[hidden]{display:none}
+.row b{grid-area:name;font-weight:600}.row small{grid-area:about;color:var(--muted);font-size:14px;line-height:1.4}
+.row .v{font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}.row .v i{display:none}.row .v em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.v1{grid-area:v1}.v2{grid-area:v2}.v3{grid-area:v3}.row .w{grid-area:v1/v1/v1/v3;font-size:14px;line-height:1.4;color:var(--muted)}.row .o{grid-area:chip;justify-self:end}
+.row.names{padding-top:8px;padding-bottom:8px;background:var(--raised);color:var(--muted);font-size:13px}.row.names span{font-weight:600}
+.link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.link:last-child{border-bottom:0}a.link:hover{background:var(--raised)}
+.link b{font-weight:600}.link small{color:var(--muted);font-size:14px;line-height:1.4;grid-column:1}.link .chip,.link .go{grid-column:2;grid-row:1/span 2}
+.short small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.leadcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.leadcard .top h3{margin:0}.leadcard svg{height:100px}
+.mark .row{padding:0;border:0}
+.one{margin:0 0 8px}.one:last-child{margin:0}
+.go{font-size:14px;font-weight:600;border-radius:999px;padding:6px 14px;background:var(--accent);color:var(--surface);white-space:nowrap}
+
+.find{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.find input,.find select,.pickers select{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+.find input{flex:1 1 200px}
+.filters{margin:0 0 6px}.filters button[aria-pressed=true]{color:var(--surface)}
+.group>summary{padding:0;list-style-position:inside}.group>summary h2{display:inline}details.group{margin:30px 0 10px}details.group[open]>summary{margin-bottom:10px}
+
+.parts{position:sticky;top:50px;z-index:4;display:flex;gap:6px;background:var(--bg);padding:8px 0;margin:8px 0 6px;max-width:560px}
+.parts button{flex:1 1 0;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 2px;cursor:pointer}
+.parts button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.part[hidden]{display:none}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.fold>summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:0 12px;align-items:center;padding:13px 16px;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary b{font-size:17px}details.fold>summary span{grid-column:1;color:var(--muted);font-size:14px;line-height:1.4}
+details.fold>summary::after{content:"+";grid-column:2;grid-row:1/span 2;font-size:22px;line-height:1;color:var(--muted);text-align:center}details.fold[open]>summary::after{content:"\2212"}
+.in{padding:2px 16px 16px}.in>:first-child{margin-top:0}
+
+.pickers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.pickers select{font-size:15px;padding:7px 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:7px 14px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.trades output{display:block;color:var(--muted);font-size:14px;margin:0 0 10px}
+.trades .scroll{border:1px solid var(--line);border-radius:12px}.trades table{border:0}.trades td button{font:inherit;font-weight:600;border:0;background:none;color:var(--accent);text-decoration:underline;padding:0;cursor:pointer}
+.more{display:block;margin:14px auto 0;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 20px;cursor:pointer}.more[hidden]{display:none}
+.plain{margin:0;padding-left:20px}.plain li{margin:6px 0}.card details{margin:4px 0 0}.card summary{padding:6px 0 0;color:var(--accent)}
+@media (max-width:820px){.halves{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+nav .brand{display:none}nav .wrap{justify-content:space-between;gap:0}nav a{padding:13px 1px}
+h1{font-size:25px}.tiles{gap:8px;margin:12px 0}.tile{padding:10px 12px}.tile b{font-size:22px}
+.row{grid-template:"name name chip" auto "about about about" auto "v1 v2 v3" auto/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0 10px;padding:12px 14px}
+.row.names{display:none}.row .v,.row .w{margin-top:7px}.row .v i{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}.row .o,.row .v{align-self:start}
+.parts{max-width:none}.in{padding:2px 12px 14px}
+}
+</style></head><body><div class="proto">Prototype of the new site. Nothing on <a href="../index.html">the current site</a> has changed.</div><nav aria-label="Main"><div class="wrap"><span class="brand">Trading research</span><a href="index.html">Home</a><a href="results.html">Results</a><a href="strategies.html" aria-current=page>Strategies</a><a href="review.html">Review<span class="count">3</span></a><a href="more.html">More</a></div></nav><main><div class="wrap"><p class=crumbs><a href="strategies.html">Strategies</a> &rsaquo; <a href="bbr.html">BBR, the coach&#x27;s strategy</a></p><h1>BBR: Bollinger Band Reversal</h1><p class=sub>Main daily support and resistance, then a 1-hour reversal candle outside the band. </p>
+<p class="lead">The Bollinger Band Reversal from the three Desire To Trade PDFs you sent, rebuilt as exact rules. It trades reversals: the opposite of v3, but in the same order of
+structure, place, trigger and exits. <b>Tested on 28 pairs, then changed in 96 ways and tested again: as he teaches it, it has no edge, even with no costs.</b></p>
+<h2>Your zone ideas, lower charts and bad hours <span class="chip bad">Failed</span></h2>
+<div class="card"><ul style="margin-top:0">
+<li><b>Flipped zones weren't the problem.</b> You were right that the coach never mentions them, but zones that never flipped lost as much: -0.124R a trade against -0.103R. Only trading the outermost highs and lows didn't pay either.
+<a href="bbr-zone-ideas.html">See the zone test</a>.</li>
+<li><b>4-hour and 1-hour zones don't fix it.</b> All eight versions failed, and entries on 5-minute candles did worst. <a href="bbr-lower-frames.html">See the lower charts</a>.</li>
+<li><b>Some hours look bad for the 1-hour signal:</b> 11:00, 12:00 and 15:00 to 18:59 New York. Leaving them out held up on 2019 to 2023, but not clearly on 2002 to 2009, and BBR still doesn't make money without them.</li>
+<li><b>Doing the opposite in the last of those hours is the one idea that held up.</b> From 15:00 to 19:00 New York, buying where BBR sells and selling where it buys made money on years it had never seen. <a href="late.html">See that lead</a>.</li></ul></div>
+<h2>After 96 changes <span class="chip bad">Nothing passed</span></h2>
+<div class="card"><ul style="margin-top:0">
+<li><b>The rules version 1 missed don't fix it.</b> Rejection bars, his robot's trailing stop, its trading hours and its Friday close all left the result at about zero or below.</li>
+<li><b>His documents and robots exactly as written lose too,</b> in both periods, even with no costs.</li>
+<li><b>One mix looked like a small lead:</b> 4-hour signals against the 100-day average made +0.109R a trade with no costs on 2019 to 2023. On 2002 to 2009 it made nothing, so it's off the list.</li>
+<li><b>One effect is real but too small for our data's spread:</b> orders at the band at night on five pairs that move together. <a href="night-orders.html">Filling only at a small spread</a> helps, but not enough.</li></ul>
+<p><a href="bbr-adjust.html"><b>Open every change with its result and charts</b></a></p></div>
+<h2>Version 1 <span class="chip bad">Failed</span></h2>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Trades</th><th>Average a trade</th><th>Made money</th><th>Random entries</th><th>$10,000 became</th></tr></thead><tbody><tr><td>Main zones, no costs: the test</td><td>369</td><td><b>-0.078R</b></td><td>22.5%</td><td>0.000R</td><td>$7,283</td></tr><tr><td>Main zones, real costs</td><td>424</td><td><b>-0.214R</b></td><td>19.8%</td><td>-0.152R</td><td>$3,908</td></tr><tr><td>Coach&#x27;s robot zones, no costs</td><td>3,748</td><td><b>-0.028R</b></td><td>24.5%</td><td>-0.017R</td><td>-</td></tr><tr><td>Coach&#x27;s robot zones, real costs</td><td>4,301</td><td><b>-0.189R</b></td><td>21.4%</td><td>-</td><td>-</td></tr><tr><td>Same 1-hour signal away from main zones, no costs</td><td>10,046</td><td><b>+0.004R</b></td><td>28.4%</td><td>-</td><td>-</td></tr></tbody></table></div>
+<p class="small">R is the amount risked on a trade. Both of his take profits were used: half closed at 1R, half at 3R. So a trade ends at -1R, 0R or +2R, and about 25% making money is what chance gives.</p>
+<p><a href="bbr-v1.html"><b>Open the full results</b></a>: all 369 main-zone trades on charts, the trade list, the account, every split and the eight pass marks.</p>
+<figure><img class="chart" src="../charts/bbr/ranges.png" alt="Average result per trade for every version and split"><figcaption>The dot is the average result per trade and the line its 95% range. A pass needed +0.10R or more, the shaded area.</figcaption></figure>
+<div class="two">
+<div class="card"><h3>What it means</h3><ul>
+<li><b>The 1-hour signal is a coin flip by itself.</b> Away from any main zone it made +0.004R over 10,046 trades.</li>
+<li><b>Main zones didn't improve it.</b> Those trades did 0.08R worse, a gap that luck can explain.</li>
+<li><b>His published numbers didn't repeat</b> on his own pairs and years, with or without zones.</li>
+<li><b>It can't speak for his own judgement.</b> The rules in his documents don't make money on their own. Whether he does better by eye isn't known.</li></ul></div>
+<div class="card"><h3>What version 1 got wrong</h3><ul>
+<li><b>Four defaults of his robots were missing.</b> They also trade rejection bars. After the first target they move the stop to break-even and trail it. They skip the first two hours of the trading day, and they close everything on Friday.</li>
+<li><b>His documents allow more than v1 used:</b> 4-hour and daily candles, other candle patterns, trades only with the main trend, and a second strategy called First Pullback.</li>
+<li><b>Where his three documents disagree, v1 took the strictest rule.</b></li>
+<li><b>All of it has been tested since,</b> each on its own and as his documents combine it.</li></ul></div>
+</div>
+<h2>Your rule check</h2>
+<div class="card"><ol class="rules"><li><a href="check-bbr-main-r1.html">BBR: reversal at a main daily zone</a>: 50 charts. <span class="chip none long">19 of 19 marked Right, 31 not marked. You accepted the rules for testing</span></li><li><a href="check-bbr-trend-r1.html">BBR: pullback in a daily trend</a>: 50 charts. <span class="chip none long">Not marked. You accepted the rules for testing</span></li></ol>
+<p class="small">You marked 19 main-zone charts, all Right, then asked for the test. So the rules are accepted by you, not passed: the usual bar is 45 of 50.</p></div>
+<h2>The strategy in pictures (our own diagrams)</h2>
+<div class="gallery big tall"><button class="thumb" data-full="../charts/bbr/zones.png" data-cap="Step 1 and 2: main support and resistance on the daily chart"><img loading="lazy" src="../charts/bbr/zones.png" alt="Step 1 and 2: main support and resistance on the daily chart"><span>Step 1 and 2: main support and resistance on the daily chart</span></button><button class="thumb" data-full="../charts/bbr/trend.png" data-cap="Step 2, the trend version: a pullback to the broken level"><img loading="lazy" src="../charts/bbr/trend.png" alt="Step 2, the trend version: a pullback to the broken level"><span>Step 2, the trend version: a pullback to the broken level</span></button><button class="thumb" data-full="../charts/bbr/signal.png" data-cap="Steps 3 and 4: the 1-hour signal and its orders"><img loading="lazy" src="../charts/bbr/signal.png" alt="Steps 3 and 4: the 1-hour signal and its orders"><span>Steps 3 and 4: the 1-hour signal and its orders</span></button></div>
+<h2>The rules, and where each one comes from</h2>
+<div class="scroll"><table><thead><tr><th>Step</th><th>Rule</th><th>From</th></tr></thead><tbody><tr><td class="small">1. Daily structure</td><td>Uptrend: the last two swing highs and lows are both higher. Downtrend: both lower. Anything else is sideways</td><td><span class="chip good">Coach</span><br><span class=small>his cheat sheet</span></td></tr><tr><td class="small">1. Daily structure</td><td>A swing is a move of at least 3 daily ATR in and out</td><td><span class="chip good">You</span><br><span class=small>the swing size you approved in the trend round</span></td></tr><tr><td class="small">2. The place</td><td>A zone is 2 or more turning points at about the same price, over the last 2 years of daily candles</td><td><span class="chip good">Coach</span><br><span class=small>2+ touches, 1 to 2 years</span></td></tr><tr><td class="small">2. The place</td><td>&#x27;About the same price&#x27; is within 0.6 daily ATR</td><td><span class="chip run">Calibrated</span><br><span class=small>the smallest width that finds all 5 lines he drew on GBPUSD in 2013</span></td></tr><tr><td class="small">2. The place</td><td>Main: price turned there more often than it went straight through</td><td><span class="chip none">Assumption</span><br><span class=small>neither you nor the coach gave a definition</span></td></tr><tr><td class="small">2. The place</td><td>After a break, price must run 3 daily ATR past the zone before it counts as the other side</td><td><span class="chip good">You</span><br><span class=small>your approved pullback rule from v3</span></td></tr><tr><td class="small">2. The place</td><td>The box reaches 0.5 daily ATR past the farthest turning point</td><td><span class="chip none">Assumption</span><br><span class=small>he draws a box, without a size</span></td></tr><tr><td class="small">2. The place</td><td>Buys only in support, sells only in resistance</td><td><span class="chip good">You and coach</span></td></tr><tr><td class="small">3. The trigger</td><td>Bollinger band 20,2 on 1-hour candles. Both candles pierce it, and the second closes back inside</td><td><span class="chip good">Coach</span><br><span class=small>checklist, BBR document and his robot&#x27;s strict setting</span></td></tr><tr><td class="small">3. The trigger</td><td>The second candle engulfs the first: it closes past the first candle&#x27;s high (low for sells)</td><td><span class="chip good">Coach</span><br><span class=small>cheat sheet and robot</span></td></tr><tr><td class="small">3. The trigger</td><td>The second candle is at least 0.5 ATR tall</td><td><span class="chip good">You</span><br><span class=small>v3&#x27;s size rule</span></td></tr><tr><td class="small">4. The orders</td><td>Stop order 10% of the candle past it, for the next candle only. No trade past the middle band</td><td><span class="chip good">Coach</span><br><span class=small>his robot and the cheat sheet</span></td></tr><tr><td class="small">4. The orders</td><td>Stop loss 10% of the candle past the last 3 candles</td><td><span class="chip good">Coach</span><br><span class=small>matches his published EURCAD alert within 0.4 pip</span></td></tr><tr><td class="small">4. The orders</td><td>Half closes at 1R, half at 3R. The stop stays where it is</td><td><span class="chip good">Coach</span><br><span class=small>all three documents</span></td></tr><tr><td class="small">4. The orders</td><td>One trade at a time per pair. An opposite order that fills closes and reverses the trade</td><td><span class="chip good">Coach</span><br><span class=small>BBR document</span></td></tr></tbody></table></div>
+<h2>How often it trades</h2>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Setups found</th><th>Orders that would have filled</th><th>Filled a year</th></tr></thead><tbody>
+<tr><td>Main zone, sideways daily chart</td><td>378</td><td>225</td><td>18</td></tr>
+<tr><td>Main zone, against the daily trend</td><td>101</td><td>63</td><td>5</td></tr>
+<tr><td>Main zone, with the daily trend</td><td>49</td><td>32</td><td>2 or 3</td></tr>
+<tr><td>Pullback in a daily trend</td><td>112</td><td>65</td><td>5</td></tr>
+<tr><td><b>All</b></td><td><b>640</b></td><td><b>385</b></td><td><b>30</b></td></tr></tbody></table></div>
+<div class="card" style="margin-top:12px"><p style="margin-top:0">Counted on 28 pairs from the end of 2010 to October 2023, before the test. It scored 369 trades: overlapping trades and January to July 2023 were left out.</p><ul>
+<li><b>It's rare.</b> About 30 trades a year across all 28 pairs, or roughly one per pair. The minimum set at the start of this project for a strategy worth running is 50 a year.</li>
+<li><b>His robot trades far more.</b> His published backtest took about 139 trades a year on what looks like 6 charts, around 23 per chart. The looser robot version gave about 10 per chart.</li></ul></div>
+<h2>What the coach claims, and what is known</h2>
+<div class="scroll"><table><thead><tr><th>What</th><th>Numbers</th><th>How far to trust it</th></tr></thead><tbody>
+<tr><td><a href="https://www.desiretotrade.com/214-swing-trading-algorithm-how-we-built-made-it-profitable-etienne-crete-alejandro-perez/">His published backtest</a>, 2019</td>
+<td>1,320 trades in 9.5 years. 50.6% wins, profit factor 1.62, deepest drawdown 11.6%</td>
+<td><span class="chip run">His claim</span><br><span class="small">No trade list, costs or later period shown. It appears to use a chosen set of pairs with their own settings, which usually flatters a backtest.</span></td></tr>
+<tr><td><a href="bbr-v1.html">Our test, on his 4 pairs and years</a></td><td>No zone: 989 trades, 27.7% wins, profit factor 0.99. His robot's zones: 358 trades, 24.6% wins, profit factor 0.90</td>
+<td><span class="chip bad">Tested</span><br><span class="small">No costs, both take profits. His robot only got automatic zones in 2021, so the no-zone figure is the fairer comparison. A win rate depends on how it's counted: with the stop moved to break-even after the first target, our main zones show 47.6% wins and still lose.</span></td></tr>
+<tr><td><a href="https://www.desiretotrade.com/one-of-my-trading-experiments-failed/">His own live try on 30-minute charts</a></td><td>130 trades, about 20% wins, a loss</td>
+<td><span class="chip run">His claim</span><br><span class="small">Published by him as a failed experiment. The same rules didn't carry over to a faster chart.</span></td></tr>
+<tr><td>An independent track record</td><td>None found</td><td><span class="chip none">Unknown</span><br><span class="small">A good reputation isn't evidence that a strategy pays.</span></td></tr>
+<tr><td>Your older BBR robot in MetaTrader</td><td>27 trades in 12 years on 2 pairs, about -0.11R each</td><td><span class="chip none">Too few</span><br><span class="small">Different rules, and far too few trades to judge.</span></td></tr>
+<tr><td><a href="sr-daily.html">Our daily zones on their own</a></td><td>47.8% reversals, against 49.8% at random levels</td>
+<td><span class="chip bad">Tested</span><br><span class="small">A zone alone wasn't enough, and adding the band and the candle didn't change that.</span></td></tr>
+</tbody></table></div>
+<h2>Six of the rule-check charts</h2>
+<div class="gallery big"><button class="thumb" data-full="../charts/check-bbr-main-r1/001.png" data-cap="Main zone round, chart 1"><img loading="lazy" src="../charts/check-bbr-main-r1/001.png" alt="Main zone round, chart 1"><span>Main zone round, chart 1</span></button><button class="thumb" data-full="../charts/check-bbr-main-r1/002.png" data-cap="Main zone round, chart 2"><img loading="lazy" src="../charts/check-bbr-main-r1/002.png" alt="Main zone round, chart 2"><span>Main zone round, chart 2</span></button><button class="thumb" data-full="../charts/check-bbr-main-r1/003.png" data-cap="Main zone round, chart 3"><img loading="lazy" src="../charts/check-bbr-main-r1/003.png" alt="Main zone round, chart 3"><span>Main zone round, chart 3</span></button><button class="thumb" data-full="../charts/check-bbr-trend-r1/001.png" data-cap="Trend pullback round, chart 1"><img loading="lazy" src="../charts/check-bbr-trend-r1/001.png" alt="Trend pullback round, chart 1"><span>Trend pullback round, chart 1</span></button><button class="thumb" data-full="../charts/check-bbr-trend-r1/002.png" data-cap="Trend pullback round, chart 2"><img loading="lazy" src="../charts/check-bbr-trend-r1/002.png" alt="Trend pullback round, chart 2"><span>Trend pullback round, chart 2</span></button><button class="thumb" data-full="../charts/check-bbr-trend-r1/003.png" data-cap="Trend pullback round, chart 3"><img loading="lazy" src="../charts/check-bbr-trend-r1/003.png" alt="Trend pullback round, chart 3"><span>Trend pullback round, chart 3</span></button></div>
+<h2>The code</h2>
+<div class="card"><p style="margin-top:0">Everything is in <code>code/bbr_bot/</code> in the private repo, with its own README. The full rules are in <code>knowledge-base/method/bbr-rules-v1.md</code>.</p><ul>
+<li><code>daily_zones.py</code>: daily structure and zones</li><li><code>bbr_setup.py</code>: the 1-hour signal and its orders</li>
+<li><code>robot_zones.py</code>: the looser zones the coach's robot draws</li>
+<li><code>backtest.py</code>: the trades on 1-minute prices, with no costs or real costs, and the random entries</li>
+<li><code>run_v1.py</code>: the test itself, its pass marks and the play account</li><li><code>trade_charts.py</code>: the trade charts and tables on the results page</li>
+<li><code>adjustments.py</code> and <code>run_adjust.py</code>: every change since, the searches, the proof and the checks on it</li>
+<li>151 unit tests on made-up prices, all passing. One checks that nothing after the signal is ever used</li></ul></div>
+
+<dialog id="box"><div class="pic"><img id="boximg" alt=""></div><div class="bar"><span id="boxcap" class="small"></span><span>
+<button id="boxprev" aria-label="Previous chart">&#8592;</button> <button id="boxnext" aria-label="Next chart">&#8594;</button> <button id="boxclose">Close</button></span></div></dialog>
+<script>
+const items=[...document.querySelectorAll(".thumb")];let at=0,group=null;
+const own=t=>t.closest("[data-own]");
+function visible(){return items.filter(i=>!i.hidden&&own(i)===group)}
+function show(i){const v=visible();if(!v.length)return;at=(i+v.length)%v.length;const t=v[at];const img=document.getElementById("boximg");img.onload=()=>document.getElementById("box").classList.toggle("wide",img.naturalWidth>2.2*img.naturalHeight);img.src=t.dataset.full;
+img.alt=t.dataset.cap;document.getElementById("boxcap").textContent=`${at+1} of ${v.length}: ${t.dataset.cap}`;const d=document.getElementById("box");if(!d.open)d.showModal()}
+items.forEach(t=>t.addEventListener("click",()=>{group=own(t);show(visible().indexOf(t))}));
+document.getElementById("boxclose").onclick=()=>document.getElementById("box").close();
+document.getElementById("boxprev").onclick=()=>show(at-1);document.getElementById("boxnext").onclick=()=>show(at+1);
+document.addEventListener("keydown",e=>{if(!document.getElementById("box").open)return;if(e.key==="ArrowRight")show(at+1);if(e.key==="ArrowLeft")show(at-1)});
+const picks={};document.querySelectorAll(".filters").forEach(row=>{const by=row.dataset.by||"o";picks[by]="all";
+row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));picks[by]=b.dataset.f;
+items.filter(i=>!own(i)).forEach(i=>i.hidden=!Object.entries(picks).every(([k,v])=>v==="all"||i.dataset[k]===v))}))});
+</script>
+
+</div></main><footer><div class="wrap">Updated 2026-12-28 07:19. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
