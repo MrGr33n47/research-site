@@ -1,22 +1,38 @@
 {
- "sent": "2026-12-28T21:31:58Z",
+ "sent": "2026-12-28T21:46:33Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "All five timeframes are on the site, and separate code is replaying every trade. Next up: the take-profit test you asked for.",
+ "automatic": false,
+ "say": "The take-profit test is running on 1-hour candles. Its rules went online before any result. Beside it, separate code is still replaying every timeframe trade.",
  "now": [
   {
    "id": "late-replay",
    "name": "A second check of every trade on the four timeframes",
    "why": "Separate code cuts the candles, finds the signals and plays every trade again. Then I know the results aren't a mistake in my code",
    "link": null,
-   "percent": 19,
-   "doing": "1-hour's other hours, 44 of 56 pairs (each on two sets of years)",
+   "percent": 42,
+   "doing": "2002 to 2009, 25 of 28 pairs",
    "left": [
-    "2002 to 2009",
     "2010 to October 2023"
    ],
    "started": "2026-12-28T21:21:13Z",
-   "moved": "2026-12-28T21:31:58Z",
+   "moved": "2026-12-28T21:46:33Z",
+   "paused": false
+  },
+  {
+   "id": "late-targets",
+   "name": "The late-day rule with other take-profits, on 1-hour candles",
+   "why": "You asked: targets of 1.5 and 2 times the risk, and one trade split into 1:1 and 1:3. With no costs and at Exness's spread",
+   "link": null,
+   "percent": 10,
+   "doing": "1:1.5, 1:2 and the split, 2002 to 2009, 0 of 28 pairs",
+   "left": [
+    "The same on 2010 to October 2023",
+    "A chart of every trade",
+    "Pages on the site",
+    "Separate code replays every trade"
+   ],
+   "started": "2026-12-28T21:46:32Z",
+   "moved": "2026-12-28T21:46:33Z",
    "paused": false
   }
  ],
@@ -24,11 +40,6 @@
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
-   "link": null
-  },
-  {
-   "name": "The late-day rule with other take-profits, on 1-hour candles",
-   "why": "You asked: targets of 1.5 and 2 times the risk, and one trade split into 1:1 and 1:3. With no costs and at Exness's spread",
    "link": null
   }
  ]
