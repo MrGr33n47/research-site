@@ -1,9 +1,26 @@
 {
- "sent": "2026-12-28T13:52:39Z",
+ "sent": "2026-12-28T14:49:24Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Both tests are done and on the site. Next is your v3 from the top down, once the 30 charts are marked",
- "now": [],
+ "say": "Building a complete bot for the late-day rule. First check: does it see the same candles as our tests did",
+ "now": [
+  {
+   "id": "late-day-bot",
+   "name": "A complete bot for the late-day rule",
+   "why": "It can trade by itself on a demo account, so new trades can show whether the rule still works",
+   "link": null,
+   "percent": 5,
+   "doing": "Check which candles it must read",
+   "left": [
+    "Write the bot and its tests",
+    "Check it against the tested trades",
+    "Backtest pictures and the guide"
+   ],
+   "started": "2026-12-28T14:49:18Z",
+   "moved": "2026-12-28T14:49:24Z",
+   "paused": false
+  }
+ ],
  "queue": [
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
