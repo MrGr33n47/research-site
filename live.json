@@ -1,23 +1,9 @@
 {
- "sent": "2026-12-28T20:38:19Z",
+ "sent": "2026-12-28T20:38:26Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Drawing the 15-minute trades, 602 charts.",
+ "say": "Every result now says where its edge shows: FULL EDGE, RAW EDGE, MAYBE or NO EDGE. The 2-hour result is on the site. 15-minute is running.",
  "now": [
-  {
-   "id": "late-2h",
-   "name": "The late-day rule on 2-hour candles",
-   "why": "The same stress test",
-   "link": null,
-   "percent": 80,
-   "doing": "Draw its trades, 1,176 of 1,176 charts",
-   "left": [
-    "Its page on the site"
-   ],
-   "started": "2026-12-28T19:05:44Z",
-   "moved": "2026-12-28T20:20:10Z",
-   "paused": false
-  },
   {
    "id": "late-15m",
    "name": "The late-day rule on 15-minute candles",
