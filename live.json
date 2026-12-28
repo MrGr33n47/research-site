@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-28T21:11:48Z",
+ "sent": "2026-12-28T21:16:52Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "4-hour is in: +0.119R a trade with no costs, but 284 trades are too few to be sure. Its charts are being drawn.",
  "now": [
   {
@@ -9,13 +9,13 @@
    "name": "The late-day rule on 4-hour candles",
    "why": "Your stress test. The same rules and Exness's spread, only the candles change",
    "link": null,
-   "percent": 51,
-   "doing": "Draw its trades, 15 of 322 charts",
+   "percent": 64,
+   "doing": "Draw its trades, 156 of 322 charts",
    "left": [
     "Its page on the site"
    ],
    "started": "2026-12-28T20:57:34Z",
-   "moved": "2026-12-28T21:11:48Z",
+   "moved": "2026-12-28T21:16:52Z",
    "paused": false
   }
  ],
