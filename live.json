@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-28T20:02:27Z",
+ "sent": "2026-12-28T20:16:01Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "2-hour is in and it holds up: +0.157R a trade with no costs, +0.116R at Exness's spread. Its trades are being drawn, then its page goes online. 15-minute runs next.",
  "now": [
   {
@@ -9,13 +9,13 @@
    "name": "The late-day rule on 2-hour candles",
    "why": "The same stress test",
    "link": null,
-   "percent": 66,
-   "doing": "Draw its trades, 641 of 1,176 charts",
+   "percent": 77,
+   "doing": "Draw its trades, 1,063 of 1,176 charts",
    "left": [
     "Its page on the site"
    ],
    "started": "2026-12-28T19:05:44Z",
-   "moved": "2026-12-28T20:02:27Z",
+   "moved": "2026-12-28T20:16:01Z",
    "paused": false
   }
  ],
