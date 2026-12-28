@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-28T21:46:33Z",
+ "sent": "2026-12-28T21:47:04Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "The take-profit test is running on 1-hour candles. Its rules went online before any result. Beside it, separate code is still replaying every timeframe trade.",
  "now": [
   {
@@ -9,13 +9,13 @@
    "name": "A second check of every trade on the four timeframes",
    "why": "Separate code cuts the candles, finds the signals and plays every trade again. Then I know the results aren't a mistake in my code",
    "link": null,
-   "percent": 42,
-   "doing": "2002 to 2009, 25 of 28 pairs",
+   "percent": 43,
+   "doing": "2002 to 2009, 26 of 28 pairs",
    "left": [
     "2010 to October 2023"
    ],
    "started": "2026-12-28T21:21:13Z",
-   "moved": "2026-12-28T21:46:33Z",
+   "moved": "2026-12-28T21:47:04Z",
    "paused": false
   },
   {
