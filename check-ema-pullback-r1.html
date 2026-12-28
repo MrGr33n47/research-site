@@ -1,0 +1,324 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>50 EMA pullback, round 1</title><style>
+:root{--bg:#f4f6f9;--surface:#fff;--raised:#f8f9fb;--ink:#16191d;--muted:#5b6470;--line:#e1e5ea;--accent:#2f6fb5;
+--good:#157a49;--good-soft:#e5f4ec;--bad:#b23a2c;--bad-soft:#fbeae7;--warn:#9a6400;--warn-soft:#fbf1dd;--none:#5f6773;--none-soft:#eef0f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1013;--surface:#161a1f;--raised:#1b2026;--ink:#e7e9ec;--muted:#a0a8b2;--line:#2b3138;
+--accent:#7fb2e5;--good:#43b97d;--good-soft:#16281f;--bad:#e8705f;--bad-soft:#2e1a17;--warn:#e3a640;--warn-soft:#2c2414;--none:#a3aab4;--none-soft:#22272d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--accent)}
+nav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:22px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;padding:13px 0;white-space:nowrap;border-bottom:2px solid transparent;font-size:15px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--accent);font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+main{padding:24px 0 56px}
+h2{font-size:21px;margin:34px 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{color:var(--muted);font-size:17px;max-width:800px}
+.small{color:var(--muted);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-size:26px;line-height:1.2}
+.tile span{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.card ul{margin:6px 0 0;padding-left:20px}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.chip.long{white-space:normal;border-radius:12px}
+.chip.good{color:var(--good);background:var(--good-soft)}.chip.bad{color:var(--bad);background:var(--bad-soft)}
+.chip.run{color:var(--warn);background:var(--warn-soft)}.chip.none{color:var(--none);background:var(--none-soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
+tr:last-child td{border-bottom:0}
+table.data th,table.data td{padding:6px 10px;font-size:14px;white-space:nowrap}
+table.data td:first-child{font-weight:600}
+table.list td{white-space:nowrap}table.list td.what:first-child{white-space:normal;min-width:240px;max-width:420px}
+@media (max-width:760px){table.cards thead{display:none}table.cards,table.cards tbody{display:block}table.cards{border:0;background:none;border-radius:0}
+table.cards tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+table.cards td,table.cards td.what{display:block;border:0;padding:0;min-width:0;max-width:none;white-space:normal}table.cards td.what{grid-column:1/-1}
+table.cards td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:12px;font-weight:400}}
+details{margin:18px 0}
+summary{cursor:pointer;padding:10px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.two>*{min-width:0}
+img{max-width:100%}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.rules{margin:0;padding-left:20px}
+ol.rules li{margin:4px 0}
+figure{margin:0}.two+figure,figure+figure{margin-top:20px}figure+h3,.scroll+h3{margin-top:28px}
+.chart{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
+.thumb{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit;color:inherit}
+.thumb[hidden]{display:none}
+.thumb img{width:100%;display:block;background:#fff}
+.thumb span{display:block;padding:8px 10px;font-size:13px}
+.thumb .win{color:var(--good);font-weight:600}.thumb .loss{color:var(--bad);font-weight:600}
+dialog{border:0;border-radius:12px;padding:0;width:min(1100px,96vw);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog img{width:100%;display:block;background:#fff}
+@media (max-width:600px){dialog.wide .pic{overflow-x:auto}dialog.wide .pic img{width:auto;max-width:none;height:58vh}}
+.marks.wide{grid-template-columns:minmax(0,1fr)}
+.gallery.big{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));align-items:start}
+.gallery.tall .thumb:first-child{grid-row:span 2}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+dialog button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+footer{color:var(--muted);font-size:13px;padding:0 0 32px}
+.marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px}
+.mark{background:var(--surface);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.mark[data-m=y]{border-color:var(--good)}.mark[data-m=n]{border-color:var(--bad)}
+.mark .thumb{border:0;border-radius:0;width:100%}
+.mark .do{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.mark .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pick{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 16px;cursor:pointer}
+.pick.y[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#fff}
+.pick.n[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.mark textarea{font:inherit;font-size:14px;width:100%;min-height:54px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--raised);color:var(--ink);resize:vertical}
+.sendbar{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:18px;
+display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.sendbar .main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.meter{flex:1 1 160px;height:8px;background:var(--none-soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);width:0}
+@media (max-width:600px){.sendbar{padding:8px 10px;gap:6px}.sendbar .meter{display:none}.sendbar #count{flex:1 1 100%;font-size:14px}.sendbar .pick{padding:6px 10px;font-size:14px}}
+
+:root{--up:#2f6fb5;--down:#d9722a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up:#5b9bdc;--down:#e08a4a}}
+h2[id]{scroll-margin-top:110px}
+.leadcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}
+.leadcard svg{display:block;width:100%;height:120px;border-bottom:1px solid var(--line)}
+.leadcard .body{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.leadcard p{margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts b{display:block;font-size:18px;line-height:1.25}.facts span{color:var(--muted);font-size:13px}
+.how{border-radius:12px}.how td:first-child{width:150px;font-weight:600}
+@media (max-width:600px){.how,.how tbody,.how tr,.how td{display:block}.how td{border:0;padding:0 14px 12px}.how td:first-child{width:auto;padding:12px 14px 2px;color:var(--muted);font-size:14px}.how tr{border-bottom:1px solid var(--line)}.how tr:last-child{border-bottom:0}}
+.plot{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px;touch-action:pan-y}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.plot text{fill:var(--muted);font-size:12px}
+.plot .gl{stroke:var(--line);stroke-width:1}.plot .base{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}
+.plot .main{fill:none;stroke:var(--up);stroke-width:2;stroke-linejoin:round}.plot .other{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4}
+.plot .fall{fill:var(--down);opacity:.5}.plot .at{stroke:var(--ink);stroke-width:1}.plot .dot{fill:var(--up);stroke:var(--surface);stroke-width:2}
+.read{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 8px;min-height:22px}
+.read b{font-variant-numeric:tabular-nums}.read i{display:inline-block;width:22px;height:0;border-top:2px solid var(--up);vertical-align:middle;margin-right:6px}.read .p i{border-top:2px dashed var(--muted)}.read .d{color:var(--muted)}
+table.heat{overflow:visible;border-radius:0;font-variant-numeric:tabular-nums}
+table.heat th,table.heat td{padding:4px 6px;font-size:13px;text-align:center;white-space:nowrap;border:1px solid var(--line);line-height:1.25;vertical-align:middle}
+table.heat th:first-child,table.heat td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);text-align:left;font-weight:600}
+table.heat th:first-child{background:var(--raised)}
+table.heat td b{display:block;font-weight:600}table.heat td i{display:block;font-style:normal;font-size:11px;opacity:.75}
+table.heat td.u{background:color-mix(in srgb,var(--up) calc(var(--v)*1%),var(--surface))}table.heat td.d{background:color-mix(in srgb,var(--down) calc(var(--v)*1%),var(--surface))}
+table.heat td.none{color:var(--muted)}table.heat tr.sum td{border-bottom:2px solid var(--muted)}table.heat .tot{border-left:2px solid var(--muted)}
+.bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:6px 12px;align-items:center;font-size:14px}
+.bars .b{height:14px;border-radius:3px;min-width:2px}.bars .u{background:var(--up)}.bars .d{background:var(--down);}
+.bars small{color:var(--muted);font-size:13px}
+.hours{display:flex;align-items:flex-end;gap:2px;height:170px;padding-top:4px}
+.hours div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--muted)}
+.hours u{display:block;width:100%;max-width:34px;background:var(--up);border-radius:3px 3px 0 0;text-decoration:none}
+.hours em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+table.pairs{overflow:visible;border-radius:0;font-variant-numeric:tabular-nums}
+table.pairs th,table.pairs td{padding:6px 10px;font-size:14px;white-space:nowrap;text-align:right}
+table.pairs th:first-child,table.pairs td:first-child{position:sticky;left:0;background:var(--surface);text-align:left;font-weight:600;z-index:2}
+table.pairs th:first-child{background:var(--raised)}
+.net{display:inline-grid;grid-template-columns:44px 44px 56px;align-items:center;gap:0}
+.net s{display:block;height:12px;text-decoration:none}.net .l{justify-self:end;background:var(--down);border-radius:3px 0 0 3px}.net .r{justify-self:start;background:var(--up);border-radius:0 3px 3px 0}
+
+html{scroll-padding-top:116px}
+main{padding:4px 0 48px}
+nav .wrap{gap:0 28px}
+nav .brand{font-weight:700;color:var(--ink);padding:13px 12px 13px 0;font-size:15px;white-space:nowrap}
+.count{display:inline-block;min-width:19px;padding:0 5px;margin-left:5px;border-radius:10px;background:var(--accent);color:var(--surface);font-size:12px;font-weight:700;line-height:19px;text-align:center}
+h1{font-size:28px;line-height:1.2;margin:20px 0 6px}
+h2{font-size:20px;margin:30px 0 10px}
+.sub{color:var(--muted);margin:0 0 10px;max-width:760px}
+.crumbs{font-size:14px;margin:16px 0 -10px}
+.verdict{font-size:17px;max-width:800px;margin:12px 0 14px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:30px 0 10px}.head h2{margin:0}.head a{font-size:15px;white-space:nowrap}
+.prices{display:flex;justify-content:space-between;align-items:center;gap:4px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 16px;margin:12px 0 14px;color:inherit;text-decoration:none}
+.prices:hover{background:var(--raised)}.prices span span{color:var(--muted);white-space:nowrap}.prices b{margin-right:6px;white-space:nowrap}.prices u{color:var(--accent);font-size:15px;white-space:nowrap}
+.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:start}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px}
+.gallery.big>figure,.gallery.big>.thumb:only-child{max-width:620px}
+.live{margin:14px 0 0;padding:14px 16px 4px}.live .head{margin:0}.live p.sent{margin:0}.live li b,.live li a{font-size:15px}.job p{font-size:14px}.live h2{font-size:18px}.live .say{margin:4px 0 10px}.live .sent{font-size:13px}.job{padding:10px 0}.job .name{font-size:16px}.live .queue{padding:10px 0 4px}
+
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template:"name v1 v2 v3 chip" auto "about v1 v2 v3 chip" auto/minmax(0,1fr) 92px 126px 128px 136px;gap:0 16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.row:last-child{border-bottom:0}a.row:hover{background:var(--raised)}
+.row[hidden],.group[hidden]{display:none}
+.row b{grid-area:name;font-weight:600}.row small{grid-area:about;color:var(--muted);font-size:14px;line-height:1.4}
+.row .v{font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}.row .v i{display:none}.row .v em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.v1{grid-area:v1}.v2{grid-area:v2}.v3{grid-area:v3}.row .w{grid-area:v1/v1/v1/v3;font-size:14px;line-height:1.4;color:var(--muted)}.row .o{grid-area:chip;justify-self:end}
+.row.names{padding-top:8px;padding-bottom:8px;background:var(--raised);color:var(--muted);font-size:13px}.row.names span{font-weight:600}
+.link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.link:last-child{border-bottom:0}a.link:hover{background:var(--raised)}
+.link b{font-weight:600}.link small{color:var(--muted);font-size:14px;line-height:1.4;grid-column:1}.link .chip,.link .go{grid-column:2;grid-row:1/span 2}
+.short small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.leadcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.leadcard .top h3{margin:0}.leadcard svg{height:100px}
+.mark .row{padding:0;border:0}
+.one{margin:0 0 8px}.one:last-child{margin:0}
+.go{font-size:14px;font-weight:600;border-radius:999px;padding:6px 14px;background:var(--accent);color:var(--surface);white-space:nowrap}
+
+.find{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.find input,.find select,.pickers select{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+.find input{flex:1 1 200px}
+.filters{margin:0 0 6px}.filters button[aria-pressed=true]{color:var(--surface)}
+.group>summary{padding:0;list-style-position:inside}.group>summary h2{display:inline}details.group{margin:30px 0 10px}details.group[open]>summary{margin-bottom:10px}
+
+.parts{position:sticky;top:50px;z-index:4;display:flex;gap:6px;background:var(--bg);padding:8px 0;margin:8px 0 6px;max-width:560px}
+.parts button{flex:1 1 0;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 2px;cursor:pointer}
+.parts button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.part[hidden]{display:none}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.fold>summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:0 12px;align-items:center;padding:13px 16px;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary b{font-size:17px}details.fold>summary span{grid-column:1;color:var(--muted);font-size:14px;line-height:1.4}
+details.fold>summary::after{content:"+";grid-column:2;grid-row:1/span 2;font-size:22px;line-height:1;color:var(--muted);text-align:center}details.fold[open]>summary::after{content:"\2212"}
+.in{padding:2px 16px 16px}.in>:first-child{margin-top:0}
+
+.pickers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.pickers select{font-size:15px;padding:7px 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:7px 14px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.trades output{display:block;color:var(--muted);font-size:14px;margin:0 0 10px}
+.trades .scroll{border:1px solid var(--line);border-radius:12px}.trades table{border:0}.trades td button{font:inherit;font-weight:600;border:0;background:none;color:var(--accent);text-decoration:underline;padding:0;cursor:pointer}
+.more{display:block;margin:14px auto 0;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 20px;cursor:pointer}.more[hidden]{display:none}
+.plain{margin:0;padding-left:20px}.plain li{margin:6px 0}.card details{margin:4px 0 0}.card summary{padding:6px 0 0;color:var(--accent)}
+@media (max-width:820px){.halves{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+nav .brand{display:none}nav .wrap{justify-content:space-between;gap:0}nav a{padding:13px 1px}
+h1{font-size:25px}.tiles{gap:8px;margin:12px 0}.tile{padding:10px 12px}.tile b{font-size:22px}
+.row{grid-template:"name name chip" auto "about about about" auto "v1 v2 v3" auto/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0 10px;padding:12px 14px}
+.row.names{display:none}.row .v,.row .w{margin-top:7px}.row .v i{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}.row .o,.row .v{align-self:start}
+.parts{max-width:none}.in{padding:2px 12px 14px}
+}
+@media (max-width:380px){nav a{font-size:14px}}
+</style></head><body><nav aria-label="Main"><div class="wrap"><span class="brand">Trading research</span><a href="index.html">Home</a><a href="results.html">Results</a><a href="strategies.html">Strategies</a><a href="review.html" aria-current=page>Review<span class="count">3</span></a><a href="data.html">Data</a><a href="more.html">More</a></div></nav><main><div class="wrap"><p class=crumbs><a href="review.html">Review</a></p><h1>50 EMA pullback, round 1</h1><p class=sub>Does the code find the trend, the real-sized swings and the pullback to the 50 EMA that you mean? </p>
+<p class="small">Trend pullback to a 50 EMA zone &middot; 2026-11-05</p>
+<p><span class="chip bad">1 of 20 Right: rules need fixing</span></p>
+<div class="two">
+<div class="card"><h3>Draft rules</h3><ol class="rules"><li>1-hour candles. Trend filter: at least 80 of the last 100 closes above the 200 SMA (blue line) for longs, below it for shorts.</li><li>Structure: the last 4 swings are low A, high B, low C, high D, with D above B and C above A. Swings need 5 candles each side. Shorts mirror this.</li><li>Swing size: each leg (A to B, B to C, C to D) is at least 1.5 ATR, so no swing is tiny.</li><li>The 50 EMA zone is the 50 EMA (orange line) plus and minus 0.5 ATR (orange band). Low C was inside it, so the trend has already pulled back to the EMA once.</li><li>After D, price dips into the zone, then a down candle is followed by an up candle closing at least half the down candle's body above its close.</li><li>Entry at the next candle's open. Stop 1 ATR below the 50 EMA, target 1.5R.</li><li>Cancelled by a close below the stop level, the trend filter failing, the next swing forming, or 100 candles without entry.</li></ol></div>
+<div class="card"><h3>How to mark</h3><ul>
+<li><b>Right:</b> this is the setup you meant, found where you would have found it.</li><li><b>Wrong:</b> it isn't. Say why in the note, for example which swing or candle is off.</li><li>Each chart stops where the setup is known. What happened next is hidden on purpose, so judge the setup, not whether it would have paid.</li>
+<li>Marks save in this browser as you go. When you're done, <b>Send marks</b> opens a GitHub issue in the private repo with them filled in. Press <b>Submit</b> there.</li>
+</ul></div>
+</div>
+
+<h2>Charts</h2>
+<div class="marks"><div class="mark" data-id="1"><button class="thumb" data-full="charts/check-ema-pullback-r1/01.png" data-cap="Chart 1: EURUSD-E11, 25 Oct 2013 17:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/01.png" alt="Chart 1: EURUSD-E11, 25 Oct 2013 17:00 UTC"></button><div class="do"><span class="small">Chart 1: EURUSD-E11, 25 Oct 2013 17:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 1"></textarea></div></div><div class="mark" data-id="2"><button class="thumb" data-full="charts/check-ema-pullback-r1/02.png" data-cap="Chart 2: EURUSD-E19, 02 May 2017 16:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/02.png" alt="Chart 2: EURUSD-E19, 02 May 2017 16:00 UTC"></button><div class="do"><span class="small">Chart 2: EURUSD-E19, 02 May 2017 16:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 2"></textarea></div></div><div class="mark" data-id="3"><button class="thumb" data-full="charts/check-ema-pullback-r1/03.png" data-cap="Chart 3: USDJPY-E34, 12 May 2019 23:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/03.png" alt="Chart 3: USDJPY-E34, 12 May 2019 23:00 UTC"></button><div class="do"><span class="small">Chart 3: USDJPY-E34, 12 May 2019 23:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 3"></textarea></div></div><div class="mark" data-id="4"><button class="thumb" data-full="charts/check-ema-pullback-r1/04.png" data-cap="Chart 4: USDCHF-E31, 07 Jan 2020 08:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/04.png" alt="Chart 4: USDCHF-E31, 07 Jan 2020 08:00 UTC"></button><div class="do"><span class="small">Chart 4: USDCHF-E31, 07 Jan 2020 08:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 4"></textarea></div></div><div class="mark" data-id="5"><button class="thumb" data-full="charts/check-ema-pullback-r1/05.png" data-cap="Chart 5: USDCAD-E7, 22 May 2012 00:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/05.png" alt="Chart 5: USDCAD-E7, 22 May 2012 00:00 UTC"></button><div class="do"><span class="small">Chart 5: USDCAD-E7, 22 May 2012 00:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 5"></textarea></div></div><div class="mark" data-id="6"><button class="thumb" data-full="charts/check-ema-pullback-r1/06.png" data-cap="Chart 6: AUDUSD-E10, 13 Jun 2012 22:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/06.png" alt="Chart 6: AUDUSD-E10, 13 Jun 2012 22:00 UTC"></button><div class="do"><span class="small">Chart 6: AUDUSD-E10, 13 Jun 2012 22:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 6"></textarea></div></div><div class="mark" data-id="7"><button class="thumb" data-full="charts/check-ema-pullback-r1/07.png" data-cap="Chart 7: AUDUSD-E42, 18 Aug 2023 19:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/07.png" alt="Chart 7: AUDUSD-E42, 18 Aug 2023 19:00 UTC"></button><div class="do"><span class="small">Chart 7: AUDUSD-E42, 18 Aug 2023 19:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 7"></textarea></div></div><div class="mark" data-id="8"><button class="thumb" data-full="charts/check-ema-pullback-r1/08.png" data-cap="Chart 8: AUDUSD-E43, 15 Sep 2023 16:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/08.png" alt="Chart 8: AUDUSD-E43, 15 Sep 2023 16:00 UTC"></button><div class="do"><span class="small">Chart 8: AUDUSD-E43, 15 Sep 2023 16:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 8"></textarea></div></div><div class="mark" data-id="9"><button class="thumb" data-full="charts/check-ema-pullback-r1/09.png" data-cap="Chart 9: NZDUSD-E17, 16 Nov 2016 04:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/09.png" alt="Chart 9: NZDUSD-E17, 16 Nov 2016 04:00 UTC"></button><div class="do"><span class="small">Chart 9: NZDUSD-E17, 16 Nov 2016 04:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 9"></textarea></div></div><div class="mark" data-id="10"><button class="thumb" data-full="charts/check-ema-pullback-r1/10.png" data-cap="Chart 10: EURJPY-E13, 03 Dec 2013 00:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/10.png" alt="Chart 10: EURJPY-E13, 03 Dec 2013 00:00 UTC"></button><div class="do"><span class="small">Chart 10: EURJPY-E13, 03 Dec 2013 00:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 10"></textarea></div></div><div class="mark" data-id="11"><button class="thumb" data-full="charts/check-ema-pullback-r1/11.png" data-cap="Chart 11: GBPJPY-E29, 06 Oct 2020 12:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/11.png" alt="Chart 11: GBPJPY-E29, 06 Oct 2020 12:00 UTC"></button><div class="do"><span class="small">Chart 11: GBPJPY-E29, 06 Oct 2020 12:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 11"></textarea></div></div><div class="mark" data-id="12"><button class="thumb" data-full="charts/check-ema-pullback-r1/12.png" data-cap="Chart 12: EURGBP-E27, 17 Apr 2017 09:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/12.png" alt="Chart 12: EURGBP-E27, 17 Apr 2017 09:00 UTC"></button><div class="do"><span class="small">Chart 12: EURGBP-E27, 17 Apr 2017 09:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 12"></textarea></div></div><div class="mark" data-id="13"><button class="thumb" data-full="charts/check-ema-pullback-r1/13.png" data-cap="Chart 13: EURGBP-E35, 11 Mar 2020 14:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/13.png" alt="Chart 13: EURGBP-E35, 11 Mar 2020 14:00 UTC"></button><div class="do"><span class="small">Chart 13: EURGBP-E35, 11 Mar 2020 14:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 13"></textarea></div></div><div class="mark" data-id="14"><button class="thumb" data-full="charts/check-ema-pullback-r1/14.png" data-cap="Chart 14: EURGBP-E36, 01 Apr 2020 22:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/14.png" alt="Chart 14: EURGBP-E36, 01 Apr 2020 22:00 UTC"></button><div class="do"><span class="small">Chart 14: EURGBP-E36, 01 Apr 2020 22:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 14"></textarea></div></div><div class="mark" data-id="15"><button class="thumb" data-full="charts/check-ema-pullback-r1/15.png" data-cap="Chart 15: EURCHF-E14, 10 Nov 2014 07:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/15.png" alt="Chart 15: EURCHF-E14, 10 Nov 2014 07:00 UTC"></button><div class="do"><span class="small">Chart 15: EURCHF-E14, 10 Nov 2014 07:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 15"></textarea></div></div><div class="mark" data-id="16"><button class="thumb" data-full="charts/check-ema-pullback-r1/16.png" data-cap="Chart 16: EURCHF-E18, 20 Apr 2016 12:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/16.png" alt="Chart 16: EURCHF-E18, 20 Apr 2016 12:00 UTC"></button><div class="do"><span class="small">Chart 16: EURCHF-E18, 20 Apr 2016 12:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 16"></textarea></div></div><div class="mark" data-id="17"><button class="thumb" data-full="charts/check-ema-pullback-r1/17.png" data-cap="Chart 17: EURAUD-E5, 28 Aug 2013 17:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/17.png" alt="Chart 17: EURAUD-E5, 28 Aug 2013 17:00 UTC"></button><div class="do"><span class="small">Chart 17: EURAUD-E5, 28 Aug 2013 17:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 17"></textarea></div></div><div class="mark" data-id="18"><button class="thumb" data-full="charts/check-ema-pullback-r1/18.png" data-cap="Chart 18: GBPCHF-E10, 27 Jan 2012 02:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/18.png" alt="Chart 18: GBPCHF-E10, 27 Jan 2012 02:00 UTC"></button><div class="do"><span class="small">Chart 18: GBPCHF-E10, 27 Jan 2012 02:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 18"></textarea></div></div><div class="mark" data-id="19"><button class="thumb" data-full="charts/check-ema-pullback-r1/19.png" data-cap="Chart 19: GBPCHF-E29, 18 Nov 2016 08:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/19.png" alt="Chart 19: GBPCHF-E29, 18 Nov 2016 08:00 UTC"></button><div class="do"><span class="small">Chart 19: GBPCHF-E29, 18 Nov 2016 08:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 19"></textarea></div></div><div class="mark" data-id="20"><button class="thumb" data-full="charts/check-ema-pullback-r1/20.png" data-cap="Chart 20: GBPCHF-E45, 30 Apr 2020 12:00 UTC"><img loading="lazy" src="charts/check-ema-pullback-r1/20.png" alt="Chart 20: GBPCHF-E45, 30 Apr 2020 12:00 UTC"></button><div class="do"><span class="small">Chart 20: GBPCHF-E45, 30 Apr 2020 12:00 UTC</span><div class="row"><button class="pick y" data-v="y" aria-pressed="false">Right</button><button class="pick n" data-v="n" aria-pressed="false">Wrong</button></div><textarea placeholder="What's wrong, or anything to note (optional)" aria-label="Note for chart 20"></textarea></div></div></div>
+
+<div class="sendbar"><span id="count"></span><div class="meter"><i></i></div><span class="small">Marks received 2026-11-05. This round is closed.</span></div>
+<script type="application/json" id="check-data">{"id": "ema-pullback-r1", "slug": "ema-pullback", "round": 1, "repo": "MrGr33n47/trading-strategy-research", "ids": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"], "saved": {"check": "ema-pullback", "round": 1, "charts": 20, "marks": {"1": {"m": "n"}, "2": {"m": "n"}, "3": {"m": "n"}, "4": {"m": "n"}, "5": {"m": "n"}, "6": {"m": "n"}, "7": {"m": "n"}, "8": {"m": "n"}, "9": {"m": "n"}, "10": {"m": "n"}, "11": {"m": "n"}, "12": {"m": "n"}, "13": {"m": "n"}, "14": {"m": "y"}, "15": {"m": "n"}, "16": {"m": "n"}, "17": {"m": "n"}, "18": {"m": "n"}, "19": {"m": "n"}, "20": {"m": "n"}}, "sent": "2026-11-05T17:56:09.995Z", "issue": null, "via": "pasted in chat; the GitHub issue was not submitted"}}</script>
+
+<script>
+const C=JSON.parse(document.getElementById("check-data").textContent);
+const KEY="rulecheck:"+C.id;
+let marks={};
+if(C.saved){marks=C.saved.marks||{}}else{try{marks=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){marks={}}}
+function save(){if(C.saved)return;try{localStorage.setItem(KEY,JSON.stringify(marks))}catch(e){}}
+const cards=[...document.querySelectorAll(".mark")];
+function paint(){
+ let done=0,wrong=0;
+ cards.forEach(card=>{const m=(marks[card.dataset.id]||{}).m||"";card.dataset.m=m;
+  card.querySelectorAll(".pick").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===m));
+  if(m)done++;if(m==="n")wrong++});
+ document.getElementById("count").textContent=`${done} of ${cards.length} marked, ${wrong} Wrong`;
+ document.querySelector(".meter i").style.width=(100*done/cards.length)+"%";
+}
+cards.forEach(card=>{const id=card.dataset.id,note=card.querySelector("textarea");
+ note.value=(marks[id]||{}).note||"";
+ if(C.saved){note.readOnly=true;card.querySelectorAll(".pick").forEach(b=>b.disabled=true)}
+ card.querySelectorAll(".pick").forEach(b=>b.addEventListener("click",()=>{marks[id]=Object.assign(marks[id]||{},{m:b.dataset.v});save();paint()}));
+ note.addEventListener("input",()=>{marks[id]=Object.assign(marks[id]||{},{note:note.value});if(!note.value)delete marks[id].note;save()});
+});
+function body(){
+ const clean={};for(const id of C.ids){if(marks[id]&&(marks[id].m||marks[id].note))clean[id]=marks[id]}
+ const data={check:C.slug,round:C.round,charts:C.ids.length,marks:clean,sent:new Date().toISOString()};
+ return "Marks from the rule-check page. Please don't edit the block below.\n\n```json\n"+JSON.stringify(data)+"\n```\n";
+}
+async function copy(text){try{await navigator.clipboard.writeText(text);return true}catch(e){return false}}
+const send=document.getElementById("send");
+if(send)send.addEventListener("click",async()=>{
+ const done=C.ids.filter(id=>(marks[id]||{}).m).length;
+ if(done<C.ids.length&&!confirm(`Only ${done} of ${C.ids.length} charts are marked. Send anyway?`))return;
+ const title=encodeURIComponent(`Rule check: ${C.slug} round ${C.round}`);
+ let url=`https://github.com/${C.repo}/issues/new?title=${title}&body=${encodeURIComponent(body())}`;
+ if(url.length>7500){const ok=await copy(body());
+  url=`https://github.com/${C.repo}/issues/new?title=${title}&body=${encodeURIComponent("Paste the marks here.")}`;
+  alert(ok?"The marks are too long for a link, so they're on your clipboard. Paste them into the issue, replacing the text there.":"The marks are too long for a link. Use Copy marks, then paste them into the issue.")}
+ window.open(url,"_blank");
+});
+const cp=document.getElementById("copy");
+if(cp)cp.addEventListener("click",async()=>{alert(await copy(body())?"Marks copied.":"Copying was blocked by the browser.")});
+const clr=document.getElementById("clear");
+if(clr)clr.addEventListener("click",()=>{if(confirm("Clear every mark and note on this page?")){marks={};save();cards.forEach(c=>c.querySelector("textarea").value="");paint()}});
+paint();
+</script>
+
+<dialog id="box"><div class="pic"><img id="boximg" alt=""></div><div class="bar"><span id="boxcap" class="small"></span><span>
+<button id="boxprev" aria-label="Previous chart">&#8592;</button> <button id="boxnext" aria-label="Next chart">&#8594;</button> <button id="boxclose">Close</button></span></div></dialog>
+<script>
+(()=>{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+
+// one chart at a time over the page: arrows, keys or a swipe
+const box=$("#box"),img=$("#boximg");let list=[],at=0,from=null;
+const show=(rows,i)=>{list=rows;at=(i+list.length)%list.length;const [src,text]=list[at];img.onload=()=>box.classList.toggle("wide",img.naturalWidth>2.2*img.naturalHeight);
+ img.src=src;img.alt=text;$("#boxcap").textContent=`${at+1} of ${list.length.toLocaleString("en-US")}: ${text}`;if(!box.open)box.showModal()};
+if(box){
+ $("#boxclose").onclick=()=>box.close();$("#boxprev").onclick=()=>show(list,at-1);$("#boxnext").onclick=()=>show(list,at+1);
+ addEventListener("keydown",e=>{if(!box.open)return;if(e.key==="ArrowRight")show(list,at+1);if(e.key==="ArrowLeft")show(list,at-1)});
+ img.addEventListener("touchstart",e=>{from=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+ img.addEventListener("touchend",e=>{if(from===null||box.classList.contains("wide"))return;const d=e.changedTouches[0].clientX-from;from=null;if(Math.abs(d)>45)show(list,at+(d<0?1:-1))});
+ document.addEventListener("click",e=>{const t=e.target.closest(".thumb[data-full]");if(!t)return;const all=$$(".thumb[data-full]",t.closest(".gallery")||document);show(all.map(b=>[b.dataset.full,b.dataset.cap]),all.indexOf(t))});
+}
+
+// the parts of a result's page: Summary, Numbers, Trades, Rules
+const tabs=$$(".parts button"),parts=$$(".part");
+const open=id=>{const e=id?document.getElementById(id):null,part=e?.closest(".part")||parts[0];
+ parts.forEach(p=>p.hidden=p!==part);tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.part===part.id));for(let d=e?.closest("details");d;d=d.parentElement.closest("details"))d.open=true;return e};
+if(tabs.length){
+ const top=()=>$("#partstop").getBoundingClientRect().top+scrollY-50,go=()=>{const e=open(location.hash.slice(1));if(e)e.classList.contains("part")?scrollTo(0,Math.min(scrollY,top())):e.scrollIntoView()};
+ tabs.forEach(b=>b.onclick=()=>{history.replaceState(null,"","#"+b.dataset.part);open(b.dataset.part);if(scrollY>top())scrollTo(0,top())});
+ go();addEventListener("hashchange",go);
+}
+
+// the list of results: words, strategy and outcome together
+const find=$(".find");
+if(find){
+ const word=$("input",find),outcome=$("select",find),chips=$$(".filters button"),rows=$$(".row[data-s]"),groups=$$(".group"),said=$("#found");let pick="all";
+ const wasOpen=groups.map(g=>g.open);
+ const apply=()=>{const words=word.value.toLowerCase().split(/\s+/),any=word.value.trim()||outcome.value||pick!=="all";let n=0;
+  rows.forEach(r=>{const ok=(pick==="all"||r.dataset.s===pick)&&(!outcome.value||r.dataset.o===outcome.value)&&words.every(w=>r.dataset.q.includes(w));r.hidden=!ok;n+=ok});
+  groups.forEach((g,i)=>{g.hidden=!$(".row[data-s]:not([hidden])",g);if(g.tagName==="DETAILS")g.open=any?true:wasOpen[i]});
+  chips.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===pick));said.textContent=any?`${n} of ${rows.length} results`:""};
+ chips.forEach(b=>b.onclick=()=>{pick=b.dataset.f;history.replaceState(null,"",pick==="all"?location.pathname:"#"+pick);apply()});
+ word.oninput=outcome.onchange=apply;
+ const want=location.hash.slice(1);if(chips.some(b=>b.dataset.f===want))pick=want;apply();
+}
+
+// every trade of a result, as charts or as a list
+const day=t=>new Date(t.replace(" ","T")+"Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const sign=(x,n)=>(x>0?"+":"")+x.toFixed(n),usd=x=>"$"+Math.round(Math.abs(x)).toLocaleString("en-US");
+$$(".trades").forEach(t=>{
+ const d=JSON.parse(document.getElementById(t.dataset.for).textContent),real=d.kind==="trades",of=k=>$(`select[data-k=${k}]`,t);
+ const rows=d.rows.map(r=>real?{cap:`${r[1]} ${r[2].toLowerCase()}, ${day(r[3])}. ${sign(r[8],2)}R`,won:r[8]>0,group:r[1],file:r[11],r:r[8],cells:r}:{cap:r[0],won:r[1]==="all"?null:r[1]==="win",group:r[2],file:r[3]});
+ const gallery=$(".gallery",t),table=$(".scroll",t),more=$(".more",t),said=$("output",t),order=of("order");let view="charts",shown=0,found=[];
+ [...new Set(rows.map(r=>r.group))].filter(Boolean).sort().forEach(g=>of("group")?.append(new Option(`${g} (${rows.filter(r=>r.group===g).length.toLocaleString("en-US")})`,g)));
+ const chart=r=>[d.folder+r.file,r.cap],openAt=r=>{const have=found.filter(x=>x.file);show(have.map(chart),have.indexOf(r))};
+ const thumb=r=>{const b=make("button","thumb"),i=make("img");i.loading="lazy";i.src=d.folder+r.file;i.alt=r.cap;b.append(i,make("span",r.won===null?"":r.won?"win":"loss",r.cap));b.onclick=()=>openAt(r);return b};
+ const line=r=>{const c=r.cells,tr=make("tr"),first=make("td");if(r.file){const b=make("button","",c[0]);b.onclick=()=>openAt(r);first.append(b)}else first.textContent=c[0];
+  tr.append(first,...[c[1],c[2],c[3],c[4],c[5],c[6],c[7],sign(c[8],2)+"R",(c[9]<0?"-":"+")+usd(c[9]),usd(c[10])].map((x,i)=>make("td",i===7?(r.won?"win":"loss"):"",x)));return tr};
+ const add=()=>{const these=view==="charts"?found.filter(r=>r.file):found,size=view==="charts"?24:100,next=these.slice(shown,shown+size);
+  (view==="charts"?gallery:$("tbody",t)).append(...next.map(view==="charts"?thumb:line));shown+=next.length;const left=these.length-shown;more.hidden=!left;more.textContent=`Show ${Math.min(size,left)} more of ${left.toLocaleString("en-US")}`};
+ const fill=()=>{const g=of("group")?.value,w=of("won")?.value;found=rows.filter(r=>(!g||r.group===g)&&(!w||r.won===(w==="won")));
+  if(order){const o=order.value;if(o==="new")found.reverse();if(o==="best")found.sort((a,b)=>b.r-a.r);if(o==="worst")found.sort((a,b)=>a.r-b.r)}
+  const drawn=found.filter(r=>r.file).length,sum=found.length===rows.length&&d.total!==undefined?d.total:found.reduce((a,r)=>a+(r.r||0),0),n=found.length.toLocaleString("en-US"),
+   won=found.filter(r=>r.won).length,score=found.some(r=>r.won!==null)&&!w?`, ${won.toLocaleString("en-US")} won and ${(found.length-won).toLocaleString("en-US")} lost`:"";
+  said.textContent=real?`${n} trades${score}, ${sign(sum,1)}R in total.`+(drawn<found.length?` ${drawn.toLocaleString("en-US")} of them have a chart, spread evenly over all.`:""):`${n} ${found.length===1?"chart":"charts"}${score}.`;
+  gallery.replaceChildren();$("tbody",t)?.replaceChildren();gallery.hidden=view!=="charts";if(table)table.hidden=view==="charts";shown=0;add()};
+ $$("select",t).forEach(s=>s.onchange=fill);more.onclick=add;
+ $$(".seg button",t).forEach(b=>b.onclick=()=>{view=b.dataset.view;$$(".seg button",t).forEach(x=>x.setAttribute("aria-pressed",x===b));fill()});
+ fill();
+});
+})();
+</script></div></main><footer><div class="wrap">Updated 2026-12-28 10:42. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
