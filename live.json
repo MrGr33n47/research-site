@@ -1,25 +1,24 @@
 {
- "sent": "2026-12-28T12:04:36Z",
+ "sent": "2026-12-28T12:07:51Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Rayner's market test is read. Now storing his lessons and writing the test's rules",
+ "say": "Rayner's lessons are stored. Now writing the rules of the market test",
  "now": [
   {
    "id": "market-nature",
    "name": "Which pairs trend and which turn back: Rayner Teo's market test on 28 pairs",
    "why": "You asked for it before any pair is left out",
    "link": null,
-   "percent": 0,
-   "doing": "Read and store the lessons",
+   "percent": 10,
+   "doing": "Write the rules",
    "left": [
-    "Write the rules",
     "Code and tests",
     "Run on 28 pairs",
     "Charts",
     "Results page"
    ],
    "started": "2026-12-28T12:04:36Z",
-   "moved": "2026-12-28T12:04:36Z",
+   "moved": "2026-12-28T12:07:51Z",
    "paused": false
   }
  ],
