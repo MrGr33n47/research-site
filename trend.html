@@ -197,7 +197,7 @@ h1{font-size:25px}.tiles{gap:8px;margin:12px 0}.tile{padding:10px 12px}.tile b{f
 (()=>{
 const SVG="http://www.w3.org/2000/svg",$=(q,r=document)=>[...r.querySelectorAll(q)];
 const add=(n,a,p)=>{const e=document.createElementNS(SVG,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
-const usd=v=>"$"+Math.round(v).toLocaleString("en-US"),DAY=864e5;
+const usd=v=>"$"+(Math.round(v)||0).toLocaleString("en-US"),DAY=864e5;
 const dates={day:"numeric",month:"short",year:"numeric",timeZone:"UTC"},show=t=>new Date(t).toLocaleDateString("en-GB",dates);
 const at=(line,t)=>{let a=0,b=line.length-1;while(a<b){const m=(a+b+1)>>1;line[m][0]<=t?a=m:b=m-1}return line[a]};
 const nice=(lo,hi)=>{const raw=(hi-lo)/4,p=10**Math.floor(Math.log10(raw)),s=[1,2,2.5,5,10].find(k=>k*p>=raw)*p,out=[];for(let v=Math.ceil(lo/s)*s;v<=hi;v+=s)out.push(v);return out};
@@ -299,4 +299,4 @@ $$(".trades").forEach(t=>{
  fill();
 });
 })();
-</script></div></main><footer><div class="wrap">Updated 2026-12-28 23:00. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</script></div></main><footer><div class="wrap">Updated 2026-12-28 23:24. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
