@@ -313,7 +313,7 @@ $$(".trades").forEach(t=>{
  const fill=()=>{const g=of("group")?.value,w=of("won")?.value;found=rows.filter(r=>(!g||r.group===g)&&(!w||r.won===(w==="won")));
   if(order){const o=order.value;if(o==="new")found.reverse();if(o==="best")found.sort((a,b)=>b.r-a.r);if(o==="worst")found.sort((a,b)=>a.r-b.r)}
   const drawn=found.filter(r=>r.file).length,sum=found.length===rows.length&&d.total!==undefined?d.total:found.reduce((a,r)=>a+(r.r||0),0),n=found.length.toLocaleString("en-US"),
-   won=found.filter(r=>r.won).length,score=found.some(r=>r.won!==null)&&!w?`, ${won.toLocaleString("en-US")} won and ${(found.length-won).toLocaleString("en-US")} lost`:"";
+   count=x=>found.filter(r=>r.won===x).length.toLocaleString("en-US"),score=found.some(r=>r.won!==null)&&!w?`, ${count(true)} won and ${count(false)} lost`:"";
   said.textContent=real?`${n} trades${score}, ${sign(sum,1)}R in total.`+(drawn<found.length?` ${drawn.toLocaleString("en-US")} of them have a chart, spread evenly over all.`:""):`${n} ${found.length===1?"chart":"charts"}${score}.`;
   gallery.replaceChildren();$("tbody",t)?.replaceChildren();gallery.hidden=view!=="charts";if(table)table.hidden=view==="charts";shown=0;add()};
  $$("select",t).forEach(s=>s.onchange=fill);more.onclick=add;
@@ -321,4 +321,4 @@ $$(".trades").forEach(t=>{
  fill();
 });
 })();
-</script></div></main><footer><div class="wrap">Updated 2026-12-28 16:23. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</script></div></main><footer><div class="wrap">Updated 2026-12-28 18:08. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
