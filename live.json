@@ -1,5 +1,5 @@
 {
- "sent": "2026-12-28T22:34:42Z",
+ "sent": "2026-12-28T22:49:53Z",
  "by": "Claude Opus 5.6",
  "automatic": true,
  "say": "The take-profit test is done: the edge survives 1:1.5 and the split, fades at 1:2, and nothing beats 1:1. All 4,237 trades are being drawn, then its pages go up.",
@@ -21,14 +21,14 @@
    "name": "The late-day rule with other take-profits, on 1-hour candles",
    "why": "You asked: targets of 1.5 and 2 times the risk, and one trade split into 1:1 and 1:3. With no costs and at Exness's spread",
    "link": null,
-   "percent": 60,
-   "doing": "A chart of every trade, 1,732 of 4,237 charts",
+   "percent": 67,
+   "doing": "A chart of every trade, 2,901 of 4,237 charts",
    "left": [
     "Pages on the site",
     "Separate code replays every trade"
    ],
    "started": "2026-12-28T21:46:32Z",
-   "moved": "2026-12-28T22:34:42Z",
+   "moved": "2026-12-28T22:49:53Z",
    "paused": false
   }
  ],
