@@ -1,22 +1,9 @@
 {
- "sent": "2026-12-28T08:43:32Z",
+ "sent": "2026-12-28T08:47:56Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "The new site is on its way to the main address. Checking it live next",
- "now": [
-  {
-   "id": "new-site-live",
-   "name": "The new site goes live",
-   "why": "You approved the prototype. Every old page is compared with it first, so nothing gets lost",
-   "link": null,
-   "percent": 90,
-   "doing": "Publish",
-   "left": [],
-   "started": "2026-12-28T07:59:00Z",
-   "moved": "2026-12-28T08:43:32Z",
-   "paused": false
-  }
- ],
+ "say": "The new site is live and every page is checked. Next up: your marks on the 30 top-down charts",
+ "now": [],
  "queue": [
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
