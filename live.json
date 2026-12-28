@@ -1,30 +1,40 @@
 {
- "sent": "2026-12-28T20:16:01Z",
+ "sent": "2026-12-28T20:20:10Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "2-hour is in and it holds up: +0.157R a trade with no costs, +0.116R at Exness's spread. Its trades are being drawn, then its page goes online. 15-minute runs next.",
+ "automatic": false,
+ "say": "Trading the late-day rule on 15-minute candles, 28 pairs from 2002 to October 2023. Nothing else changed.",
  "now": [
   {
    "id": "late-2h",
    "name": "The late-day rule on 2-hour candles",
    "why": "The same stress test",
    "link": null,
-   "percent": 77,
-   "doing": "Draw its trades, 1,063 of 1,176 charts",
+   "percent": 80,
+   "doing": "Draw its trades, 1,176 of 1,176 charts",
    "left": [
     "Its page on the site"
    ],
    "started": "2026-12-28T19:05:44Z",
-   "moved": "2026-12-28T20:16:01Z",
+   "moved": "2026-12-28T20:20:10Z",
+   "paused": false
+  },
+  {
+   "id": "late-15m",
+   "name": "The late-day rule on 15-minute candles",
+   "why": "The same stress test",
+   "link": null,
+   "percent": 0,
+   "doing": "Run on 28 pairs, 0 of 56 pairs (each on two sets of years)",
+   "left": [
+    "Draw its trades",
+    "Its page on the site"
+   ],
+   "started": "2026-12-28T20:20:09Z",
+   "moved": "2026-12-28T20:20:10Z",
    "paused": false
   }
  ],
  "queue": [
-  {
-   "name": "The late-day rule on 15-minute candles",
-   "why": "The same stress test",
-   "link": null
-  },
   {
    "name": "The late-day rule on 4-hour candles",
    "why": "Your stress test. The same rules and Exness's spread, only the candles change",
