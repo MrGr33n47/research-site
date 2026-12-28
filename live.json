@@ -1,10 +1,42 @@
 {
- "sent": "2026-12-28T16:10:20Z",
+ "sent": "2026-12-28T17:41:08Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "The late-day bot is finished, with its guide and its page on this site. It takes the same trades as our tests. A demo account comes next.",
- "now": [],
+ "say": "Building 30-minute, 2-hour, 15-minute and 4-hour candles for 28 pairs, and writing down the test's rules before any result.",
+ "now": [
+  {
+   "id": "late-30m",
+   "name": "The late-day rule on 30-minute candles",
+   "why": "Your stress test. The same rules and Exness's spread, only the candles change",
+   "link": null,
+   "percent": 0,
+   "doing": "Write the rules, build the code",
+   "left": [
+    "Run on 28 pairs",
+    "Draw its trades",
+    "Its page on the site"
+   ],
+   "started": "2026-12-28T17:41:07Z",
+   "moved": "2026-12-28T17:41:08Z",
+   "paused": false
+  }
+ ],
  "queue": [
+  {
+   "name": "The late-day rule on 2-hour candles",
+   "why": "The same stress test",
+   "link": null
+  },
+  {
+   "name": "The late-day rule on 15-minute candles",
+   "why": "The same stress test",
+   "link": null
+  },
+  {
+   "name": "The late-day rule on 4-hour candles",
+   "why": "Your stress test. The same rules and Exness's spread, only the candles change",
+   "link": null
+  },
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
