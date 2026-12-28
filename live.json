@@ -1,24 +1,9 @@
 {
- "sent": "2026-12-28T04:58:15Z",
+ "sent": "2026-12-28T05:21:01Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "The new pages are built with your real results: 75 pages, five tabs. Now checking them on phone and computer sizes.",
- "now": [
-  {
-   "id": "new-site",
-   "name": "A simpler site: prototype to approve",
-   "why": "You asked for it: results are hard to find now",
-   "link": null,
-   "percent": 75,
-   "doing": "Check on phone and computer",
-   "left": [
-    "Publish it beside this site"
-   ],
-   "started": "2026-12-28T04:34:22Z",
-   "moved": "2026-12-28T04:58:15Z",
-   "paused": false
-  }
- ],
+ "say": "The new site's prototype is up. It's under Waiting for you: open it, then approve it or say what to change.",
+ "now": [],
  "queue": [
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
