@@ -1,10 +1,34 @@
 {
- "sent": "2026-12-28T08:47:56Z",
+ "sent": "2026-12-28T12:04:36Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "The new site is live and every page is checked. Next up: your marks on the 30 top-down charts",
- "now": [],
+ "say": "Rayner's market test is read. Now storing his lessons and writing the test's rules",
+ "now": [
+  {
+   "id": "market-nature",
+   "name": "Which pairs trend and which turn back: Rayner Teo's market test on 28 pairs",
+   "why": "You asked for it before any pair is left out",
+   "link": null,
+   "percent": 0,
+   "doing": "Read and store the lessons",
+   "left": [
+    "Write the rules",
+    "Code and tests",
+    "Run on 28 pairs",
+    "Charts",
+    "Results page"
+   ],
+   "started": "2026-12-28T12:04:36Z",
+   "moved": "2026-12-28T12:04:36Z",
+   "paused": false
+  }
+ ],
  "queue": [
+  {
+   "name": "Late-day rule: does it help to leave out the pairs that lost?",
+   "why": "Your idea. It runs after the market test, because that may say which pairs suit this rule",
+   "link": null
+  },
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
