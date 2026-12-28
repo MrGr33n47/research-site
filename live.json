@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-28T21:30:13Z",
+ "sent": "2026-12-28T21:31:58Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "All five timeframes are on the site, and separate code is replaying every trade. Next up: the take-profit test you asked for.",
  "now": [
   {
@@ -9,14 +9,14 @@
    "name": "A second check of every trade on the four timeframes",
    "why": "Separate code cuts the candles, finds the signals and plays every trade again. Then I know the results aren't a mistake in my code",
    "link": null,
-   "percent": 17,
-   "doing": "1-hour's other hours, 40 of 56 pairs (each on two sets of years)",
+   "percent": 19,
+   "doing": "1-hour's other hours, 44 of 56 pairs (each on two sets of years)",
    "left": [
     "2002 to 2009",
     "2010 to October 2023"
    ],
    "started": "2026-12-28T21:21:13Z",
-   "moved": "2026-12-28T21:30:13Z",
+   "moved": "2026-12-28T21:31:58Z",
    "paused": false
   }
  ],
