@@ -33,6 +33,10 @@ th{font-size:14px;color:var(--muted);font-weight:600;background:var(--raised)}
 tr:last-child td{border-bottom:0}
 table.data th,table.data td{padding:6px 10px;font-size:14px;white-space:nowrap}
 table.data td:first-child{font-weight:600}
+/* on a phone a wide table slides under its first column, so the row names stay in sight */
+@media (max-width:760px){table.data{overflow:visible;border:0;border-radius:0}.scroll:has(>table.data){border:1px solid var(--line);border-radius:12px}
+table.data th,table.data td{white-space:normal;min-width:76px;padding:6px 8px}
+table.data th:first-child,table.data td:first-child{position:sticky;left:0;z-index:1;min-width:96px;max-width:128px;box-shadow:1px 0 0 var(--line)}table.data td:first-child{background:var(--surface)}}
 table.list td{white-space:nowrap}table.list td.what:first-child{white-space:normal;min-width:240px;max-width:420px}
 @media (max-width:760px){table.cards thead{display:none}table.cards,table.cards tbody{display:block}table.cards{border:0;background:none;border-radius:0}
 table.cards tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
@@ -299,4 +303,4 @@ $$(".trades").forEach(t=>{
  fill();
 });
 })();
-</script></div></main><footer><div class="wrap">Updated 2026-12-28 23:24. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</script></div></main><footer><div class="wrap">Updated 2026-12-29 01:12. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
