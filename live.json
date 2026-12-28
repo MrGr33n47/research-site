@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-28T17:41:08Z",
+ "sent": "2026-12-28T18:10:46Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Building 30-minute, 2-hour, 15-minute and 4-hour candles for 28 pairs, and writing down the test's rules before any result.",
+ "say": "The rules of the timeframe test are pushed. Now the code has to give every known 1-hour trade before the 30-minute run starts.",
  "now": [
   {
    "id": "late-30m",
