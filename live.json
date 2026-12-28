@@ -1,36 +1,22 @@
 {
- "sent": "2026-12-28T21:01:46Z",
+ "sent": "2026-12-28T21:04:10Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Trading the late-day rule on 4-hour candles, 28 pairs from 2002 to October 2023. Nothing else changed.",
+ "automatic": false,
+ "say": "15-minute is on the site: no edge, not even with no costs. 4-hour is running now.",
  "now": [
-  {
-   "id": "late-15m",
-   "name": "The late-day rule on 15-minute candles",
-   "why": "The same stress test",
-   "link": null,
-   "percent": 80,
-   "doing": "Draw its trades, 602 of 602 charts",
-   "left": [
-    "Its page on the site"
-   ],
-   "started": "2026-12-28T20:20:09Z",
-   "moved": "2026-12-28T20:57:35Z",
-   "paused": false
-  },
   {
    "id": "late-4h",
    "name": "The late-day rule on 4-hour candles",
    "why": "Your stress test. The same rules and Exness's spread, only the candles change",
    "link": null,
-   "percent": 23,
-   "doing": "Run on 28 pairs, 26 of 56 pairs (each on two sets of years)",
+   "percent": 28,
+   "doing": "Run on 28 pairs, 32 of 56 pairs (each on two sets of years)",
    "left": [
     "Draw its trades",
     "Its page on the site"
    ],
    "started": "2026-12-28T20:57:34Z",
-   "moved": "2026-12-28T21:01:46Z",
+   "moved": "2026-12-28T21:04:10Z",
    "paused": false
   }
  ],
