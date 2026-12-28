@@ -1,21 +1,21 @@
 {
- "sent": "2026-12-28T21:10:55Z",
+ "sent": "2026-12-28T21:11:48Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Drawing the 4-hour trades, 322 charts.",
+ "say": "4-hour is in: +0.119R a trade with no costs, but 284 trades are too few to be sure. Its charts are being drawn.",
  "now": [
   {
    "id": "late-4h",
    "name": "The late-day rule on 4-hour candles",
    "why": "Your stress test. The same rules and Exness's spread, only the candles change",
    "link": null,
-   "percent": 50,
-   "doing": "Draw its trades, 0 of 322 charts",
+   "percent": 51,
+   "doing": "Draw its trades, 15 of 322 charts",
    "left": [
     "Its page on the site"
    ],
    "started": "2026-12-28T20:57:34Z",
-   "moved": "2026-12-28T21:10:55Z",
+   "moved": "2026-12-28T21:11:48Z",
    "paused": false
   }
  ],
@@ -23,6 +23,11 @@
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
+   "link": null
+  },
+  {
+   "name": "A second check of every trade on the four timeframes",
+   "why": "Separate code cuts the candles, finds the signals and plays every trade again. Then I know the results aren't a mistake in my code",
    "link": null
   }
  ]
