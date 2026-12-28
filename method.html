@@ -146,7 +146,7 @@ h2{font-size:20px;margin:30px 0 10px}
 .row{display:grid;grid-template:"name v1 v2 v3 chip" auto "about v1 v2 v3 chip" auto/minmax(0,1fr) 92px 126px 128px 136px;gap:0 16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .row:last-child{border-bottom:0}a.row:hover{background:var(--raised)}
 .row[hidden],.group[hidden]{display:none}
-.row b{grid-area:name;font-weight:600}.row small{grid-area:about;color:var(--muted);font-size:14px;line-height:1.4}
+.row b{grid-area:name;font-weight:600}.row small{grid-area:about;color:var(--muted);font-size:14px;line-height:1.4}.row small strong{font-weight:600}
 .row .v{font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}.row .v i{display:none}.row .v em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
 .v1{grid-area:v1}.v2{grid-area:v2}.v3{grid-area:v3}.row .w{grid-area:v1/v1/v1/v3;font-size:14px;line-height:1.4;color:var(--muted)}.row .o{grid-area:chip;justify-self:end}
 .row.names{padding-top:8px;padding-bottom:8px;background:var(--raised);color:var(--muted);font-size:13px}.row.names span{font-weight:600}
@@ -243,12 +243,12 @@ if(tabs.length){
 // the list of results: words, strategy and outcome together
 const find=$(".find");
 if(find){
- const word=$("input",find),outcome=$("select",find),chips=$$(".filters button"),rows=$$(".row[data-s]"),groups=$$(".group"),said=$("#found");let pick="all";
+ const word=$("input",find),outcome=$("select",find),chips=$$(".filters button"),rows=$$(".row[data-s]"),groups=$$(".group"),newest=$("#newest"),said=$("#found");let pick="all";
  const wasOpen=groups.map(g=>g.open);
  const apply=()=>{const words=word.value.toLowerCase().split(/\s+/),any=word.value.trim()||outcome.value||pick!=="all";let n=0;
   rows.forEach(r=>{const ok=(pick==="all"||r.dataset.s===pick)&&(!outcome.value||r.dataset.o===outcome.value)&&words.every(w=>r.dataset.q.includes(w));r.hidden=!ok;n+=ok});
   groups.forEach((g,i)=>{g.hidden=!$(".row[data-s]:not([hidden])",g);if(g.tagName==="DETAILS")g.open=any?true:wasOpen[i]});
-  chips.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===pick));said.textContent=any?`${n} of ${rows.length} results`:""};
+  newest.hidden=!!any;chips.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===pick));said.textContent=any?`${n} of ${rows.length} results`:""};
  chips.forEach(b=>b.onclick=()=>{pick=b.dataset.f;history.replaceState(null,"",pick==="all"?location.pathname:"#"+pick);apply()});
  word.oninput=outcome.onchange=apply;
  const want=location.hash.slice(1);if(chips.some(b=>b.dataset.f===want))pick=want;apply();
@@ -279,4 +279,4 @@ $$(".trades").forEach(t=>{
  fill();
 });
 })();
-</script></div></main><footer><div class="wrap">Updated 2026-12-28 15:50. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
+</script></div></main><footer><div class="wrap">Updated 2026-12-28 16:23. Charts are pictures drawn from HistData prices, for research illustration only. No price data is published here.</div></footer></body></html>
