@@ -1,23 +1,21 @@
 {
- "sent": "2026-12-28T07:59:03Z",
+ "sent": "2026-12-28T08:41:47Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Moving the new site to the main address. First every old page is compared with it, so no number, chart or note gets lost.",
+ "say": "The new site is compared with every old page: all charts and trades came along. Final build now, then it goes live",
  "now": [
   {
    "id": "new-site-live",
    "name": "The new site goes live",
    "why": "You approved the prototype. Every old page is compared with it first, so nothing gets lost",
    "link": null,
-   "percent": 10,
-   "doing": "Move the new pages to the main address",
+   "percent": 65,
+   "doing": "Check every page, link and button",
    "left": [
-    "Compare every old page with the new site",
-    "Check every page, link and button",
     "Publish"
    ],
    "started": "2026-12-28T07:59:00Z",
-   "moved": "2026-12-28T07:59:03Z",
+   "moved": "2026-12-28T08:41:47Z",
    "paused": false
   }
  ],
