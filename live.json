@@ -1,9 +1,26 @@
 {
- "sent": "2026-12-29T00:02:17Z",
+ "sent": "2026-12-29T05:24:31Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Both stress tests are finished and online: other timeframes and other take-profits. Separate code played every trade again and all of them match. Nothing is running. Next in line is v3 from the top down, which waits for your marks on 30 charts.",
- "now": [],
+ "say": "Looking at 60 winning and losing charts of the late-day rule, cut at the entry, to see if anything tells them apart",
+ "now": [
+  {
+   "id": "late-day-patterns",
+   "name": "What winning and losing trades of the late-day rule have in common",
+   "why": "Your idea: group the wins and losses on 1-hour and 2-hour and look for a pattern. The rule stays as it is, and no filter is tested before you've seen the list",
+   "link": null,
+   "percent": 10,
+   "doing": "Mark 60 charts blind",
+   "left": [
+    "Measure 2,399 trades",
+    "Charts and page",
+    "Records"
+   ],
+   "started": "2026-12-29T05:24:30Z",
+   "moved": "2026-12-29T05:24:31Z",
+   "paused": false
+  }
+ ],
  "queue": [
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
