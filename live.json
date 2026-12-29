@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-28T23:50:52Z",
+ "sent": "2026-12-29T00:02:17Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The take-profit pages are online: a further target still works at 1:1.5 and with the split, but nothing beats 1:1. Separate code is playing its trades again as a check. The same check on the four timeframes is done: all 19,288 trades match.",
+ "automatic": false,
+ "say": "Both stress tests are finished and online: other timeframes and other take-profits. Separate code played every trade again and all of them match. Nothing is running. Next in line is v3 from the top down, which waits for your marks on 30 charts.",
  "now": [],
  "queue": [
   {
