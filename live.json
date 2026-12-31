@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T10:48:58Z",
+ "sent": "2026-12-31T10:50:44Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The page on pairs that move alike is online. Now version 2.0 of the bot is being built: first the stops, targets, trailing stop, two timeframes and the lock.",
+ "automatic": false,
+ "say": "Version 2.0 of the bot: its engine is done and the window's page is written. Next: trying every button of it. Three new ideas of yours are in the queue and wait for your yes.",
  "now": [
   {
    "id": "bot-window",
@@ -24,6 +24,21 @@
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
+   "link": null
+  },
+  {
+   "name": "Waiting for your yes: a statistics area in the bot's window",
+   "why": "Open trades, the account curve and the numbers behind it, next to what our tests had. Not started: it waits for your approval.",
+   "link": null
+  },
+  {
+   "name": "Waiting for your yes: the bot's window on your other devices",
+   "why": "Opening the window from another device on your network or VPN. It needs a proper login first, because the window can start real-money trading. Not started: it waits for your approval.",
+   "link": null
+  },
+  {
+   "name": "Waiting for your yes: messages from the bot",
+   "why": "An email or another message when a trade opens or closes, or when something goes wrong, with settings of its own. Not started: it waits for your approval.",
    "link": null
   }
  ]
