@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T17:51:10Z",
+ "sent": "2026-12-31T18:05:55Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Strategy Bot 2.0 is out: on GitHub in Ready to Use, with its page under Results. Now the parts the late-day strategy doesn't use are compared with our prices: the trail, other stops and targets, and two timeframes.",
+ "automatic": false,
+ "say": "Version 2.1 is built: all hours in South African time, the word correlation, and a DEBUG button for a test trade on demo. It's being tested now. A check found that 4-hour and daily candles could be read an hour off after a change of clocks. That's repaired in it too.",
  "now": [
   {
    "id": "bot-rest",
@@ -19,6 +19,21 @@
    ],
    "started": "2026-12-31T16:58:28Z",
    "moved": "2026-12-31T17:51:10Z",
+   "paused": false
+  },
+  {
+   "id": "bot-21",
+   "name": "Strategy Bot 2.1: South African time, correlation, and a test trade",
+   "why": "Your three wishes, and a repair of how 4-hour and daily candles are read after a change of clocks.",
+   "link": null,
+   "percent": 45,
+   "doing": "Test everything again",
+   "left": [
+    "On GitHub",
+    "Guide and this site"
+   ],
+   "started": "2026-12-31T18:05:52Z",
+   "moved": "2026-12-31T18:05:55Z",
    "paused": false
   }
  ],
