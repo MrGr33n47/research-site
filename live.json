@@ -1,22 +1,21 @@
 {
- "sent": "2026-12-31T15:03:37Z",
+ "sent": "2026-12-31T15:11:14Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Version 2.0 of the bot: the repair for orders whose answer gets lost has passed 1,000 made-up bad evenings. The Late Day Bot gets the same repair now, then all proofs run again on 21 years of prices.",
+ "automatic": false,
+ "say": "Both bots now find an order whose answer got lost, in the broker's own books. Version 1.0.1 of the Late Day Bot got 11 of 60 made-up bad evenings wrong, the repaired one none of 65. All proofs run again on the final code.",
  "now": [
   {
    "id": "bot-window",
    "name": "The full bot, version 2.0, with a window",
    "why": "You choose strategy, timeframes, stop, target, trail and risk in a window. A lock keeps the tested settings",
    "link": null,
-   "percent": 55,
-   "doing": "Repair in both bots: orders whose answer gets lost",
+   "percent": 67,
+   "doing": "Proof on 21 years of prices, 1 of 18 runs begun",
    "left": [
-    "Proof on 21 years of prices",
     "Guide, page and publishing"
    ],
    "started": "2026-12-31T10:11:52Z",
-   "moved": "2026-12-31T15:03:16Z",
+   "moved": "2026-12-31T15:11:14Z",
    "paused": false
   }
  ],
