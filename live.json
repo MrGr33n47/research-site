@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T21:12:41Z",
+ "sent": "2026-12-31T21:18:06Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Your three looks for the bot's window are ready to choose from. Running now: the last checks of version 2.1.1, on settings that the late-day strategy doesn't use. Expected to end at about half past one tonight.",
+ "automatic": false,
+ "say": "The late-day rule runs at every hour of the day and with four other Bollinger settings. The rules were written down first. The bot's last checks run beside it.",
  "now": [
   {
    "id": "bot-rest",
@@ -18,19 +18,39 @@
    "started": "2026-12-31T20:12:14Z",
    "moved": "2026-12-31T20:41:49Z",
    "paused": false
+  },
+  {
+   "id": "late-hours",
+   "name": "The late-day strategy at every hour of the day",
+   "why": "The same rule at all 24 hours, so that you can see for yourself what the other hours do.",
+   "link": null,
+   "percent": 10,
+   "doing": "Every window of the day on 28 pairs, 0 of 56 pair runs",
+   "left": [
+    "Charts of real trades",
+    "Results page"
+   ],
+   "started": "2026-12-31T21:17:56Z",
+   "moved": "2026-12-31T21:18:06Z",
+   "paused": false
+  },
+  {
+   "id": "late-bands",
+   "name": "The late-day strategy with other Bollinger settings",
+   "why": "Same rules on 1-hour candles, with the bands a little shorter, longer, tighter and wider. It shows whether the edge hangs on one exact setting.",
+   "link": null,
+   "percent": 10,
+   "doing": "Four other Bollinger settings on 28 pairs, 0 of 56 pair runs",
+   "left": [
+    "Charts of real trades",
+    "Results page"
+   ],
+   "started": "2026-12-31T21:18:01Z",
+   "moved": "2026-12-31T21:18:06Z",
+   "paused": false
   }
  ],
  "queue": [
-  {
-   "name": "The late-day strategy at every hour of the day",
-   "why": "The same rule at all 24 hours, so that you can see for yourself what the other hours do.",
-   "link": null
-  },
-  {
-   "name": "The late-day strategy with other Bollinger settings",
-   "why": "Same rules on 1-hour candles, with the bands a little shorter, longer, tighter and wider. It shows whether the edge hangs on one exact setting.",
-   "link": null
-  },
   {
    "name": "The trend strategy, loosened for more trades",
    "why": "It has a mild edge and trades rarely. Its rules get looser one at a time, to see how many more trades it finds before the edge goes. If none works, it stays as it is.",
