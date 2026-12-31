@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T07:34:26Z",
+ "sent": "2026-12-31T07:36:23Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The correlation check is running: do trades on pairs that move alike win and lose together? The Strategy Bot's last comparison is still going.",
+ "automatic": false,
+ "say": "The pair study and the central bot 1.0 are online. Next: the limit for pairs that move alike, then version 2.0 with a window",
  "now": [
   {
    "id": "bot-plugins",
@@ -10,27 +10,12 @@
    "why": "Your idea, for later. A copy of the ready bot in its own folder: risk, orders and records stay as they are, and each strategy is one file you plug in. You pick the strategy, timeframe and trading hours, and it fills in that strategy's tested settings and indicators",
    "link": null,
    "percent": 70,
-   "doing": "Prove it takes the tested trades, 60 of 60 runs and pairs",
+   "doing": "Guide and template",
    "left": [
-    "Guide and template",
     "Site page and records"
    ],
    "started": "2026-12-31T05:14:36Z",
-   "moved": "2026-12-31T06:18:09Z",
-   "paused": false
-  },
-  {
-   "id": "pair-differences",
-   "name": "What the big losing pairs do differently from the big winners",
-   "why": "Your question. GBPNZD loses on 1-hour and on 2-hour, while EURGBP and AUDNZD win big on 2-hour. The study compares how such pairs move late in the day, and checks first how much of the gap is luck",
-   "link": "late-day-pair-gaps.html",
-   "percent": 60,
-   "doing": "Write it up and build its page",
-   "left": [
-    "Publish and check"
-   ],
-   "started": "2026-12-31T06:56:38Z",
-   "moved": "2026-12-31T06:56:48Z",
+   "moved": "2026-12-31T07:36:23Z",
    "paused": false
   },
   {
