@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-31T23:12:47Z",
+ "sent": "2026-12-31T23:17:09Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "Both late-day tests are done and on the site, on top of Results: no other part of the day shows a clear edge, and the edge stays with other Bollinger settings. Now the trend strategy is being loosened in seven steps. First its setups are counted, then the rules are fixed, then it runs.",
  "now": [
   {
@@ -24,15 +24,15 @@
    "name": "The trend strategy, loosened for more trades",
    "why": "It has a mild edge and trades rarely. Its rules get looser one at a time, to see how many more trades it finds before the edge goes. If none works, it stays as it is.",
    "link": null,
-   "percent": 0,
-   "doing": "Count the setups of every step, no results, 0 of 56 pairs",
+   "percent": 5,
+   "doing": "Count the setups of every step, no results, 10 of 56 pairs",
    "left": [
     "Run all seven steps",
     "Charts of real trades",
     "Results page"
    ],
    "started": "2026-12-31T23:12:45Z",
-   "moved": "2026-12-31T23:12:47Z",
+   "moved": "2026-12-31T23:17:09Z",
    "paused": false
   }
  ],
