@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T15:33:55Z",
+ "sent": "2026-12-31T15:34:35Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Both bots now find an order whose answer got lost, in the broker's own books. Version 1.0.1 of the Late Day Bot got 11 of 60 made-up bad evenings wrong, the repaired one none of 65. All proofs run again on the final code.",
+ "automatic": false,
+ "say": "The repaired bot got through 2,000 of the worst made-up evenings with nothing wrong: lost answers, power cuts, a connection that breaks. The other checks run until about 21:00 or 22:00. Then version 2.0 goes online.",
  "now": [
   {
    "id": "bot-window",
