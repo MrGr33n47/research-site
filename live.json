@@ -1,5 +1,5 @@
 {
- "sent": "2026-12-31T18:22:01Z",
+ "sent": "2026-12-31T18:37:20Z",
  "by": "Claude Opus 5.6",
  "automatic": true,
  "say": "Version 2.1 is built: all hours in South African time, the word correlation, and a DEBUG button for a test trade on demo. It's being tested now. A check found that 4-hour and daily candles could be read an hour off after a change of clocks. That's repaired in it too.",
