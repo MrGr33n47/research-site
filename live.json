@@ -1,5 +1,5 @@
 {
- "sent": "2026-12-31T10:33:51Z",
+ "sent": "2026-12-31T10:48:58Z",
  "by": "Claude Opus 5.6",
  "automatic": true,
  "say": "The page on pairs that move alike is online. Now version 2.0 of the bot is being built: first the stops, targets, trailing stop, two timeframes and the lock.",
@@ -9,15 +9,14 @@
    "name": "The full bot, version 2.0, with a window",
    "why": "You choose strategy, timeframes, stop, target, trail and risk in a window. A lock keeps the tested settings",
    "link": null,
-   "percent": 5,
-   "doing": "Stops, targets, trail, two timeframes, lock",
+   "percent": 30,
+   "doing": "The window and the news filter",
    "left": [
-    "The window and the news filter",
     "Proof on 21 years of prices",
     "Guide, page and publishing"
    ],
    "started": "2026-12-31T10:11:52Z",
-   "moved": "2026-12-31T10:11:53Z",
+   "moved": "2026-12-31T10:48:58Z",
    "paused": false
   }
  ],
