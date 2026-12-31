@@ -1,36 +1,21 @@
 {
- "sent": "2026-12-31T07:49:40Z",
+ "sent": "2026-12-31T07:51:04Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The pair study and the central bot 1.0 are online. Next: the limit for pairs that move alike, then version 2.0 with a window",
+ "automatic": false,
+ "say": "Version 1.1 of the Strategy Bot is being proven on 21 years of prices: it now leaves out a second trade that is the same bet as an open one. It also measures your own broker's spread. The page with every such pair of trades comes next.",
  "now": [
-  {
-   "id": "bot-plugins",
-   "name": "One bot for every strategy: strategies become plug-ins",
-   "why": "Your idea, for later. A copy of the ready bot in its own folder: risk, orders and records stay as they are, and each strategy is one file you plug in. You pick the strategy, timeframe and trading hours, and it fills in that strategy's tested settings and indicators",
-   "link": null,
-   "percent": 70,
-   "doing": "Guide and template",
-   "left": [
-    "Site page and records"
-   ],
-   "started": "2026-12-31T05:14:36Z",
-   "moved": "2026-12-31T07:36:23Z",
-   "paused": false
-  },
   {
    "id": "pair-correlation",
    "name": "Which pairs shouldn't be open together",
    "why": "Your idea. Two pairs that move alike double the risk, and two mirrors cancel each other out. The check measures it for all 28 pairs and for the trades we took at the same time. Then the bot gets a limit for it",
    "link": null,
-   "percent": 30,
-   "doing": "Run the check once",
+   "percent": 45,
+   "doing": "Build the limit into the bot and prove it",
    "left": [
-    "Build the limit into the bot and prove it",
     "Page with real charts, publish"
    ],
    "started": "2026-12-31T07:15:53Z",
-   "moved": "2026-12-31T07:15:56Z",
+   "moved": "2026-12-31T07:51:04Z",
    "paused": false
   }
  ],
