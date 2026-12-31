@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T10:04:21Z",
+ "sent": "2026-12-31T10:11:53Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "The page on pairs that move alike is ready, and the whole site is being checked before it goes online. Then comes version 2.0 of the bot: its design first.",
+ "say": "Version 2.0 of the bot is being built. First the engine: stops, one or two targets, the trailing stop, two timeframes and the lock on tested settings.",
  "now": [
   {
    "id": "pair-correlation",
@@ -15,14 +15,25 @@
    "started": "2026-12-31T07:15:53Z",
    "moved": "2026-12-31T08:25:39Z",
    "paused": false
+  },
+  {
+   "id": "bot-window",
+   "name": "The full bot, version 2.0, with a window",
+   "why": "You choose strategy, timeframes, stop, target, trail and risk in a window. A lock keeps the tested settings",
+   "link": null,
+   "percent": 5,
+   "doing": "Stops, targets, trail, two timeframes, lock",
+   "left": [
+    "The window and the news filter",
+    "Proof on 21 years of prices",
+    "Guide, page and publishing"
+   ],
+   "started": "2026-12-31T10:11:52Z",
+   "moved": "2026-12-31T10:11:53Z",
+   "paused": false
   }
  ],
  "queue": [
-  {
-   "name": "The full bot, version 2.0, with a window",
-   "why": "You choose strategy, timeframes, stop, target, trail and risk in a window. A lock keeps the tested settings",
-   "link": null
-  },
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
