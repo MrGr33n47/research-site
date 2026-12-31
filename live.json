@@ -1,5 +1,5 @@
 {
- "sent": "2026-12-31T16:19:29Z",
+ "sent": "2026-12-31T16:34:36Z",
  "by": "Claude Opus 5.6",
  "automatic": true,
  "say": "Checking what the late-day strategy uses first: bad evenings, the lock, the window, your limits, and that it takes our tested trades. Version 2.0 goes online about 19:30. The trail and other stops and targets are checked after that.",
@@ -9,13 +9,13 @@
    "name": "The full bot, version 2.0, with a window",
    "why": "You choose strategy, timeframes, stop, target, trail and risk in a window. A lock keeps the tested settings",
    "link": null,
-   "percent": 75,
-   "doing": "Proof on 21 years of prices, 6 of 11 steps begun",
+   "percent": 80,
+   "doing": "Proof on 21 years of prices, 9 of 11 steps begun",
    "left": [
     "Guide, page and publishing"
    ],
    "started": "2026-12-31T10:11:52Z",
-   "moved": "2026-12-31T16:19:29Z",
+   "moved": "2026-12-31T16:34:36Z",
    "paused": false
   }
  ],
