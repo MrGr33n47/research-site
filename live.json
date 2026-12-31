@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T14:22:13Z",
+ "sent": "2026-12-31T15:02:11Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "A preview of the bot's window is on GitHub to look at. A stress check found that an order whose answer got lost could be missed or opened twice. That's repaired and is being tested again before version 2.0 goes out.",
+ "automatic": false,
+ "say": "Version 2.0 of the bot: the repair for orders whose answer gets lost has passed 1,000 made-up bad evenings. The Late Day Bot gets the same repair now, then all proofs run again on 21 years of prices.",
  "now": [
   {
    "id": "bot-window",
