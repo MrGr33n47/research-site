@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T12:04:37Z",
+ "sent": "2026-12-31T12:16:12Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Version 2.0 of the bot: its engine is done and the window's page is written. Next: trying every button of it. Three new ideas of yours are in the queue and wait for your yes.",
+ "automatic": false,
+ "say": "Version 2.0 of the bot: window, lock, stops, targets and trail are built, and with the tested settings it takes the same trades as before. Now the new parts are being checked against trades we already know. Then it goes online and to GitHub.",
  "now": [
   {
    "id": "bot-window",
