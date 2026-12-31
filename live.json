@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-31T12:16:12Z",
+ "sent": "2026-12-31T12:19:48Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "Version 2.0 of the bot: window, lock, stops, targets and trail are built, and with the tested settings it takes the same trades as before. Now the new parts are being checked against trades we already know. Then it goes online and to GitHub.",
  "now": [
   {
