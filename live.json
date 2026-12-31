@@ -1,5 +1,5 @@
 {
- "sent": "2026-12-31T11:04:04Z",
+ "sent": "2026-12-31T11:19:11Z",
  "by": "Claude Opus 5.6",
  "automatic": true,
  "say": "Version 2.0 of the bot: its engine is done and the window's page is written. Next: trying every button of it. Three new ideas of yours are in the queue and wait for your yes.",
@@ -9,14 +9,13 @@
    "name": "The full bot, version 2.0, with a window",
    "why": "You choose strategy, timeframes, stop, target, trail and risk in a window. A lock keeps the tested settings",
    "link": null,
-   "percent": 30,
-   "doing": "The window and the news filter",
+   "percent": 55,
+   "doing": "Proof on 21 years of prices",
    "left": [
-    "Proof on 21 years of prices",
     "Guide, page and publishing"
    ],
    "started": "2026-12-31T10:11:52Z",
-   "moved": "2026-12-31T10:48:58Z",
+   "moved": "2026-12-31T11:19:11Z",
    "paused": false
   }
  ],
