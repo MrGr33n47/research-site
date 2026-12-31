@@ -1,5 +1,5 @@
 {
- "sent": "2026-12-31T18:52:43Z",
+ "sent": "2026-12-31T19:08:13Z",
  "by": "Claude Opus 5.6",
  "automatic": true,
  "say": "Strategy Bot 2.1 is on GitHub since 20:45: all times in South African time, the limit on pairs that move alike is called Correlation, and a DEBUG button opens and closes one small test trade on a demo account. Next: the losing pairs without any costs, and the last checks of the settings behind the lock.",
@@ -28,6 +28,20 @@
    "left": [],
    "started": "2026-12-31T18:05:52Z",
    "moved": "2026-12-31T18:46:16Z",
+   "paused": false
+  },
+  {
+   "id": "losing-pairs",
+   "name": "The losing pairs without any costs",
+   "why": "Your question: would the 13 losing pairs make money with no spread, no commission and no overnight charge? The study has run. Its page is being made.",
+   "link": null,
+   "percent": 50,
+   "doing": "Page and charts",
+   "left": [
+    "Put it online"
+   ],
+   "started": "2026-12-31T18:53:58Z",
+   "moved": "2026-12-31T19:08:13Z",
    "paused": false
   }
  ],
