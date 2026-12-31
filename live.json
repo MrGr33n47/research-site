@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T06:18:48Z",
+ "sent": "2026-12-31T06:26:50Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Your question about the losing pairs is next in the queue. Right now the new bot is being compared with our tests on four more timeframes.",
+ "say": "Two of your ideas are in the queue: why some pairs lose, and which pairs shouldn't be open together. The new bot is now being compared with our tests, timeframe by timeframe.",
  "now": [
   {
    "id": "bot-plugins",
@@ -29,6 +29,11 @@
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
+   "link": null
+  },
+  {
+   "name": "Which pairs shouldn't be open together",
+   "why": "Your idea. Two pairs that move alike double the risk, and two mirrors cancel each other out. The check measures it for all 28 pairs and for the trades we took at the same time. Then the bot gets a limit for it",
    "link": null
   }
  ]
