@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-31T15:11:14Z",
+ "sent": "2026-12-31T15:18:43Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "Both bots now find an order whose answer got lost, in the broker's own books. Version 1.0.1 of the Late Day Bot got 11 of 60 made-up bad evenings wrong, the repaired one none of 65. All proofs run again on the final code.",
  "now": [
   {
