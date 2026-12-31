@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T12:19:48Z",
+ "sent": "2026-12-31T12:24:57Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Version 2.0 of the bot: window, lock, stops, targets and trail are built, and with the tested settings it takes the same trades as before. Now the new parts are being checked against trades we already know. Then it goes online and to GitHub.",
+ "automatic": false,
+ "say": "Version 2.0 of the central bot took every trade of 21 years as before, to the cent. Now its new parts are being proven: the window, two targets, stops that follow, and two timeframes. After that come the guide, the site and GitHub.",
  "now": [
   {
    "id": "bot-window",
