@@ -1,28 +1,28 @@
 {
- "sent": "2026-12-31T16:50:20Z",
+ "sent": "2026-12-31T16:58:30Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Version 2.0 passed every check of what the late-day strategy uses. It's on GitHub, in Ready to Use, and ready for a demo account. Its page on this site goes online next.",
+ "say": "Strategy Bot 2.0 is out: on GitHub in Ready to Use, with its page under Results. Now the parts the late-day strategy doesn't use are compared with our prices: the trail, other stops and targets, and two timeframes.",
  "now": [
   {
-   "id": "bot-window",
-   "name": "The full bot, version 2.0, with a window",
-   "why": "You choose strategy, timeframes, stop, target, trail and risk in a window. A lock keeps the tested settings",
+   "id": "bot-rest",
+   "name": "The trail, other stops and targets, two timeframes against our prices",
+   "why": "The late-day strategy doesn't use them, so they're checked after version 2.0 is out. Until then they're for demo only.",
    "link": null,
-   "percent": 83,
-   "doing": "Guide, page and publishing",
-   "left": [],
-   "started": "2026-12-31T10:11:52Z",
-   "moved": "2026-12-31T16:50:20Z",
+   "percent": 0,
+   "doing": "Trail, other stops, two timeframes and early targets, 0 of 8 steps begun",
+   "left": [
+    "30-minute and 15-minute trades once more",
+    "Longer candles and your hours once more",
+    "Other targets from 2010 on",
+    "Guide, page and publishing"
+   ],
+   "started": "2026-12-31T16:58:28Z",
+   "moved": "2026-12-31T16:58:30Z",
    "paused": false
   }
  ],
  "queue": [
-  {
-   "name": "The trail, other stops and targets, two timeframes against our prices",
-   "why": "The late-day strategy doesn't use them, so they're checked after version 2.0 is out. Until then they're for demo only.",
-   "link": null
-  },
   {
    "name": "The same repair for the Late Day Bot (1.0.2)",
    "why": "The old bot has the same fault with lost orders. The repair is written and gets its own bad evenings after version 2.0 is out.",
