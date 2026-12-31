@@ -1,21 +1,19 @@
 {
- "sent": "2026-12-31T08:19:58Z",
+ "sent": "2026-12-31T08:25:39Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Version 1.1 of the Strategy Bot is being proven on 21 years of prices: it now leaves out a second trade that is the same bet as an open one. It also measures your own broker's spread. The page with every such pair of trades comes next.",
+ "automatic": false,
+ "say": "Version 1.1 of the Strategy Bot is finished: on 21 years of prices it takes the same trades as before, and with the new limit it leaves out doubles. A chart of each of the 425 doubles is being drawn now, then their page goes online. After that comes version 2.0 with a window.",
  "now": [
   {
    "id": "pair-correlation",
    "name": "Which pairs shouldn't be open together",
    "why": "Your idea. Two pairs that move alike double the risk, and two mirrors cancel each other out. The check measures it for all 28 pairs and for the trades we took at the same time. Then the bot gets a limit for it",
    "link": null,
-   "percent": 45,
-   "doing": "Build the limit into the bot and prove it",
-   "left": [
-    "Page with real charts, publish"
-   ],
+   "percent": 80,
+   "doing": "Page with real charts, publish",
+   "left": [],
    "started": "2026-12-31T07:15:53Z",
-   "moved": "2026-12-31T07:51:04Z",
+   "moved": "2026-12-31T08:25:39Z",
    "paused": false
   }
  ],
