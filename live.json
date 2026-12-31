@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-31T23:42:48Z",
+ "sent": "2026-12-31T23:47:39Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "The trend strategy with looser rules is running: seven steps, from 545 up to 7,823 possible entries against v3's 169. The rules and the five marks were fixed before the run. Results around 02:30, the page after that.",
  "now": [
   {
@@ -24,14 +24,14 @@
    "name": "The trend strategy, loosened for more trades",
    "why": "It has a mild edge and trades rarely. Its rules get looser one at a time, to see how many more trades it finds before the edge goes. If none works, it stays as it is.",
    "link": null,
-   "percent": 30,
-   "doing": "Run all seven steps, 0 of 56 pairs",
+   "percent": 39,
+   "doing": "Run all seven steps, 17 of 56 pairs",
    "left": [
     "Charts of real trades",
     "Results page"
    ],
    "started": "2026-12-31T23:12:45Z",
-   "moved": "2026-12-31T23:42:48Z",
+   "moved": "2026-12-31T23:47:39Z",
    "paused": false
   }
  ],
