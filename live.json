@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T19:08:13Z",
+ "sent": "2026-12-31T19:21:25Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Strategy Bot 2.1 is on GitHub since 20:45: all times in South African time, the limit on pairs that move alike is called Correlation, and a DEBUG button opens and closes one small test trade on a demo account. Next: the losing pairs without any costs, and the last checks of the settings behind the lock.",
+ "automatic": false,
+ "say": "The losing pairs without any costs are online, with both account curves. Now the late-day strategy with Exness's overnight costs: the result is in, and its page with the curves is being made. The bot's last two checks run beside it.",
  "now": [
   {
    "id": "bot-rest",
@@ -31,17 +31,17 @@
    "paused": false
   },
   {
-   "id": "losing-pairs",
-   "name": "The losing pairs without any costs",
-   "why": "Your question: would the 13 losing pairs make money with no spread, no commission and no overnight charge? The study has run. Its page is being made.",
+   "id": "overnight",
+   "name": "The late-day strategy with overnight costs",
+   "why": "What Exness charges for a night, from your own setup check, taken off every trade. The result is in, its page is being made.",
    "link": null,
    "percent": 50,
    "doing": "Page and charts",
    "left": [
     "Put it online"
    ],
-   "started": "2026-12-31T18:53:58Z",
-   "moved": "2026-12-31T19:08:13Z",
+   "started": "2026-12-31T19:21:20Z",
+   "moved": "2026-12-31T19:21:25Z",
    "paused": false
   }
  ],
