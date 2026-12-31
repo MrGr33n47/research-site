@@ -1,7 +1,7 @@
 {
- "sent": "2026-12-31T22:05:09Z",
+ "sent": "2026-12-31T22:14:55Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "Both late-day tests are answered: no other part of the day has an edge, and the edge stays with other Bollinger settings. The charts are being drawn, about 2,300 of them, and the pages follow around 01:45. Meanwhile the looser versions of the trend strategy are being counted.",
  "now": [
   {
@@ -24,13 +24,13 @@
    "name": "The late-day strategy at every hour of the day",
    "why": "The same rule at all 24 hours, so that you can see for yourself what the other hours do.",
    "link": null,
-   "percent": 68,
-   "doing": "Charts of real trades, 129 of 505 charts",
+   "percent": 71,
+   "doing": "Charts of real trades, 221 of 505 charts",
    "left": [
     "Results page"
    ],
    "started": "2026-12-31T21:17:56Z",
-   "moved": "2026-12-31T22:05:09Z",
+   "moved": "2026-12-31T22:14:55Z",
    "paused": false
   },
   {
@@ -38,13 +38,13 @@
    "name": "The late-day strategy with other Bollinger settings",
    "why": "Same rules on 1-hour candles, with the bands a little shorter, longer, tighter and wider. It shows whether the edge hangs on one exact setting.",
    "link": null,
-   "percent": 68,
-   "doing": "Charts of real trades, 451 of 1,810 charts",
+   "percent": 71,
+   "doing": "Charts of real trades, 807 of 1,810 charts",
    "left": [
     "Results page"
    ],
    "started": "2026-12-31T21:18:01Z",
-   "moved": "2026-12-31T22:05:09Z",
+   "moved": "2026-12-31T22:14:55Z",
    "paused": false
   }
  ],
