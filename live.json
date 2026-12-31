@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T08:25:39Z",
+ "sent": "2026-12-31T08:31:13Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Version 1.1 of the Strategy Bot is finished: on 21 years of prices it takes the same trades as before, and with the new limit it leaves out doubles. A chart of each of the 425 doubles is being drawn now, then their page goes online. After that comes version 2.0 with a window.",
+ "say": "Paused: the AI's usage limit was reached. The page on pairs that move alike comes next, its 425 charts are still being drawn. Then version 2.0 of the bot.",
  "now": [
   {
    "id": "pair-correlation",
