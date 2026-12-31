@@ -1,8 +1,8 @@
 {
- "sent": "2026-12-31T23:01:01Z",
+ "sent": "2026-12-31T23:12:47Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Both late-day tests are answered: no other part of the day has an edge, and the edge stays with other Bollinger settings. The charts are being drawn, about 2,300 of them, and the pages follow around 01:45. Meanwhile the looser versions of the trend strategy are being counted.",
+ "automatic": false,
+ "say": "Both late-day tests are done and on the site, on top of Results: no other part of the day shows a clear edge, and the edge stays with other Bollinger settings. Now the trend strategy is being loosened in seven steps. First its setups are counted, then the rules are fixed, then it runs.",
  "now": [
   {
    "id": "bot-rest",
@@ -20,36 +20,23 @@
    "paused": false
   },
   {
-   "id": "late-hours",
-   "name": "The late-day strategy at every hour of the day",
-   "why": "The same rule at all 24 hours, so that you can see for yourself what the other hours do.",
+   "id": "v3-looser",
+   "name": "The trend strategy, loosened for more trades",
+   "why": "It has a mild edge and trades rarely. Its rules get looser one at a time, to see how many more trades it finds before the edge goes. If none works, it stays as it is.",
    "link": null,
-   "percent": 80,
-   "doing": "Results page",
-   "left": [],
-   "started": "2026-12-31T21:17:56Z",
-   "moved": "2026-12-31T22:45:35Z",
-   "paused": false
-  },
-  {
-   "id": "late-bands",
-   "name": "The late-day strategy with other Bollinger settings",
-   "why": "Same rules on 1-hour candles, with the bands a little shorter, longer, tighter and wider. It shows whether the edge hangs on one exact setting.",
-   "link": null,
-   "percent": 80,
-   "doing": "Results page",
-   "left": [],
-   "started": "2026-12-31T21:18:01Z",
-   "moved": "2026-12-31T22:45:35Z",
+   "percent": 0,
+   "doing": "Count the setups of every step, no results, 0 of 56 pairs",
+   "left": [
+    "Run all seven steps",
+    "Charts of real trades",
+    "Results page"
+   ],
+   "started": "2026-12-31T23:12:45Z",
+   "moved": "2026-12-31T23:12:47Z",
    "paused": false
   }
  ],
  "queue": [
-  {
-   "name": "The trend strategy, loosened for more trades",
-   "why": "It has a mild edge and trades rarely. Its rules get looser one at a time, to see how many more trades it finds before the edge goes. If none works, it stays as it is.",
-   "link": null
-  },
   {
    "name": "The same repair for the Late Day Bot (1.0.2)",
    "why": "The old bot has the same fault with lost orders. The repair is written and gets its own bad evenings after version 2.0 is out.",
