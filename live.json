@@ -1,7 +1,7 @@
 {
- "sent": "2027-01-01T00:05:03Z",
+ "sent": "2027-01-01T00:18:25Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "The trend strategy with looser rules has run. No step passes, so v3 stays as it is: every loosening lowers the average. Its charts are being drawn and its page is being written.",
  "now": [
   {
@@ -24,13 +24,13 @@
    "name": "The trend strategy, loosened for more trades",
    "why": "It has a mild edge and trades rarely. Its rules get looser one at a time, to see how many more trades it finds before the edge goes. If none works, it stays as it is.",
    "link": null,
-   "percent": 65,
-   "doing": "Charts of real trades, 2 of 7 stages begun",
+   "percent": 68,
+   "doing": "Charts of real trades, 3 of 7 stages begun",
    "left": [
     "Results page"
    ],
    "started": "2026-12-31T23:12:45Z",
-   "moved": "2027-01-01T00:05:03Z",
+   "moved": "2027-01-01T00:18:25Z",
    "paused": false
   }
  ],
@@ -58,6 +58,11 @@
   {
    "name": "Waiting for your yes: messages from the bot",
    "why": "An email or another message when a trade opens or closes, or when something goes wrong, with settings of its own. Not started: it waits for your approval.",
+   "link": null
+  },
+  {
+   "name": "Waiting for your yes: a test of the opposite trend entry",
+   "why": "When price turned up again at a broken high, it fell back first in 52 to 56 of 100 trades. A bet on that would be a new strategy, with rules and a test of its own. Not started: it waits for your approval.",
    "link": null
   }
  ]
