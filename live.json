@@ -1,22 +1,9 @@
 {
- "sent": "2027-01-01T04:54:28Z",
+ "sent": "2027-01-01T04:56:04Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Both repaired bots passed every check and are on GitHub: Strategy Bot 2.1.2 and Late Day Bot 1.0.2. Now the whole site is checked and published, done at about 07:00",
- "now": [
-  {
-   "id": "late-repair",
-   "name": "Repairs for both bots (2.1.2 and 1.0.2)",
-   "why": "A power cut in the second in which a trade opens could make the Late Day Bot trade the same signal again. That was found before it came out. It's repaired in both bots, and both go through their checks again.",
-   "link": null,
-   "percent": 75,
-   "doing": "The site checked and published",
-   "left": [],
-   "started": "2027-01-01T02:55:36Z",
-   "moved": "2027-01-01T04:22:33Z",
-   "paused": false
-  }
- ],
+ "automatic": false,
+ "say": "Everything you asked for is done and online: the looser trend rules, the late-day hours, the Bollinger settings, and both bots repaired. Nothing is running now. Two questions wait for your answer in the chat",
+ "now": [],
  "queue": [
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
