@@ -1,5 +1,5 @@
 {
- "sent": "2027-01-01T06:00:17Z",
+ "sent": "2027-01-01T06:15:31Z",
  "by": "Claude Opus 5.6",
  "automatic": true,
  "say": "All 1,599 late-day trades are being replayed on real ticks. Arkernel 3.0 goes on next to it.",
@@ -27,15 +27,14 @@
    "name": "The late-day rule on real ticks",
    "why": "You asked whether 1-minute candles tell the truth. Every trade is filled again on the real ticks.",
    "link": null,
-   "percent": 0,
-   "doing": "Rules and code first",
+   "percent": 20,
+   "doing": "Replay on every tick",
    "left": [
-    "Replay on every tick",
     "Compare and check",
     "Page on the site"
    ],
    "started": "2027-01-01T05:45:51Z",
-   "moved": "2027-01-01T05:45:52Z",
+   "moved": "2027-01-01T06:15:31Z",
    "paused": false
   }
  ],
