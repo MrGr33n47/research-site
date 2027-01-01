@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T00:18:25Z",
+ "sent": "2027-01-01T00:31:45Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The trend strategy with looser rules has run. No step passes, so v3 stays as it is: every loosening lowers the average. Its charts are being drawn and its page is being written.",
+ "automatic": false,
+ "say": "The trend strategy with looser rules is tested and its charts are drawn. Its page is being built now. No step passes, so the strategy stays as it is",
  "now": [
   {
    "id": "bot-rest",
@@ -24,13 +24,11 @@
    "name": "The trend strategy, loosened for more trades",
    "why": "It has a mild edge and trades rarely. Its rules get looser one at a time, to see how many more trades it finds before the edge goes. If none works, it stays as it is.",
    "link": null,
-   "percent": 68,
-   "doing": "Charts of real trades, 3 of 7 stages begun",
-   "left": [
-    "Results page"
-   ],
+   "percent": 80,
+   "doing": "Results page",
+   "left": [],
    "started": "2026-12-31T23:12:45Z",
-   "moved": "2027-01-01T00:18:25Z",
+   "moved": "2027-01-01T00:31:45Z",
    "paused": false
   }
  ],
