@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T18:33:48Z",
+ "sent": "2027-01-01T18:45:38Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "A small repair of Arkernel, version 3.1.1, comes first tonight. Of the 11 new markets 7 are downloaded up to October 2023, the rest should be in about 21:30. WTI oil and some indices jump when their contract changes, so I take those jumps out before any trade is counted. First results: Saturday morning.",
+ "automatic": false,
+ "say": "Arkernel 3.1.1 is out. Now gold, the Nasdaq and Brent oil up to November 2026: the rules are written down, and the candles are being made. Results about midnight. The other 11 markets follow: their downloads go on, and the first results come on Saturday morning.",
  "now": [
   {
    "id": "new-markets-2",
@@ -20,6 +20,23 @@
    ],
    "started": "2027-01-01T17:07:46Z",
    "moved": "2027-01-01T17:07:47Z",
+   "paused": false
+  },
+  {
+   "id": "new-markets-newest",
+   "name": "Gold, the Nasdaq and Brent oil up to November 2026",
+   "why": "You asked for the newest years of these three now. It's the same rule on prices it has never seen, November 2023 to November 2026. About 33 trades, so it can't prove anything. It only shows whether those years look very different",
+   "link": null,
+   "percent": 7,
+   "doing": "Minute candles of 37 months each",
+   "left": [
+    "Check the prices, count the orders",
+    "The run, on candles and ticks",
+    "Charts of every trade and the page",
+    "Check the site and put it online"
+   ],
+   "started": "2027-01-01T18:45:36Z",
+   "moved": "2027-01-01T18:45:38Z",
    "paused": false
   }
  ],
