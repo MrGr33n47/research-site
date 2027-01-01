@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T19:40:15Z",
+ "sent": "2027-01-01T19:41:23Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Gold, the Nasdaq and Brent are checked up to November 2026. They gave only 54 signals in those three years, so these markets alone can't settle it. The test runs next.",
+ "say": "The late-day rule is running on gold, the Nasdaq and Brent from November 2023 to November 2026, on candles and on every price update. Results on the site at about 23:00.",
  "now": [
   {
    "id": "new-markets-2",
@@ -27,15 +27,14 @@
    "name": "Gold, the Nasdaq and Brent oil up to November 2026",
    "why": "You asked for the newest years of these three now. It's the same rule on prices it has never seen, November 2023 to November 2026. About 33 trades, so it can't prove anything. It only shows whether those years look very different",
    "link": null,
-   "percent": 44,
-   "doing": "Check the prices, count the orders",
+   "percent": 50,
+   "doing": "The run, on candles and ticks",
    "left": [
-    "The run, on candles and ticks",
     "Charts of every trade and the page",
     "Check the site and put it online"
    ],
    "started": "2027-01-01T18:45:36Z",
-   "moved": "2027-01-01T19:40:15Z",
+   "moved": "2027-01-01T19:41:23Z",
    "paused": false
   }
  ],
