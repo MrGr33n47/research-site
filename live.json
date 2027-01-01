@@ -1,7 +1,7 @@
 {
- "sent": "2027-01-01T11:21:17Z",
+ "sent": "2027-01-01T11:35:11Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "Gold, the Nasdaq and Brent oil: the rules are saved, and the test is running now. It gives about 160 trades, more than I'd first said. Results with every chart between 15:00 and 17:00",
  "now": [
   {
@@ -38,6 +38,11 @@
   {
    "name": "Waiting for your yes: a test of the opposite trend entry",
    "why": "When price turned up again at a broken high, it fell back first in 52 to 56 of 100 trades. A bet on that would be a new strategy, with rules and a test of its own. Not started: it waits for your approval.",
+   "link": null
+  },
+  {
+   "name": "Waiting for your yes: two MetaTraders or two accounts at once",
+   "why": "Today one Arkernel serves one MetaTrader, one account and one strategy. The idea: pick the MetaTrader from a list, tie it to its account number, never let two copies trade the same account, and later several accounts in one window. Not started: it waits for your approval.",
    "link": null
   }
  ]
