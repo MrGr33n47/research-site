@@ -1,22 +1,19 @@
 {
- "sent": "2027-01-01T08:03:09Z",
+ "sent": "2027-01-01T08:09:12Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The late-day test on real ticks is online, on top under Results. Arkernel 3.0 gets its last checks and should be on GitHub at about 11:30. Gold is being downloaded, then Nasdaq and Brent oil.",
+ "automatic": false,
+ "say": "Arkernel 3.0 took all known trades exactly as before, and its buttons and tests are fine. Now its guide, its pictures and this site. Gold is being downloaded next to it.",
  "now": [
   {
    "id": "arkernel",
    "name": "Arkernel 3.0, the real bot with the new window",
    "why": "You approved the prototype. The name, the look and all its features go into the real bot",
    "link": null,
-   "percent": 55,
-   "doing": "Tests, phone and computer size",
-   "left": [
-    "Short trading check",
-    "Guide, pictures, site"
-   ],
+   "percent": 83,
+   "doing": "Guide, pictures, site",
+   "left": [],
    "started": "2027-01-01T05:25:17Z",
-   "moved": "2027-01-01T06:33:46Z",
+   "moved": "2027-01-01T08:09:12Z",
    "paused": false
   },
   {
