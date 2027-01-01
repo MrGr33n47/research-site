@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T21:08:55Z",
+ "sent": "2027-01-01T21:10:59Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The newest years of gold, the Nasdaq and Brent go online at about 23:20. One table on the Data tab was too wide for a phone, and that's fixed now. All tested years of the other eleven markets are downloaded.",
+ "automatic": false,
+ "say": "Online: the newest years of gold, the Nasdaq and Brent. 26 trades, an average loss of 0.24R, too few to prove anything. Next are the other markets. Their tested years are all downloaded, and their prices are being checked.",
  "now": [
   {
    "id": "new-markets-2",
@@ -21,18 +21,6 @@
    "started": "2027-01-01T17:07:46Z",
    "moved": "2027-01-01T17:07:47Z",
    "paused": true
-  },
-  {
-   "id": "new-markets-newest",
-   "name": "Gold, the Nasdaq and Brent oil up to November 2026",
-   "why": "You asked for the newest years of these three now. It's the same rule on prices it has never seen, November 2023 to November 2026. About 33 trades, so it can't prove anything. It only shows whether those years look very different",
-   "link": null,
-   "percent": 83,
-   "doing": "Check the site and put it online",
-   "left": [],
-   "started": "2027-01-01T18:45:36Z",
-   "moved": "2027-01-01T19:57:34Z",
-   "paused": false
   }
  ],
  "queue": [
