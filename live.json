@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T11:04:52Z",
+ "sent": "2027-01-01T11:14:40Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Gold, Nasdaq and Brent oil are downloading, and the finished months are turned into candles on both processor cores. The rules of the test are written down and saved before any result. I expect the results between 15:00 and 17:00",
+ "automatic": false,
+ "say": "All prices of gold, the Nasdaq and Brent oil are here and checked: 901 million ticks. Brent's contract changes once a month, and those jumps are taken out of its prices. Next: count the trades, then run the test. I still expect the results between 15:00 and 17:00",
  "now": [
   {
    "id": "new-markets",
@@ -10,15 +10,14 @@
    "why": "The late-day rule as it is, on three markets that had no part in finding it. You decide about the other eleven after seeing these",
    "link": "data.html#next",
    "percent": 45,
-   "doing": "Download gold, then Nasdaq, then Brent oil, 488 of 488 monthly files the test needs",
+   "doing": "Turn them into candles and check them",
    "left": [
-    "Turn them into candles and check them",
     "Late-day rule on the three: rules first",
     "Run it with no costs",
     "Page on the site"
    ],
    "started": "2027-01-01T07:46:40Z",
-   "moved": "2027-01-01T10:34:41Z",
+   "moved": "2027-01-01T11:14:40Z",
    "paused": false
   }
  ],
