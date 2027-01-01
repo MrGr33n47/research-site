@@ -1,22 +1,19 @@
 {
- "sent": "2027-01-01T04:21:22Z",
+ "sent": "2027-01-01T04:22:33Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Both repaired bots go through their checks, with power cuts at every moment a file is written. Everything should be online at about 07:00",
+ "automatic": false,
+ "say": "Both repaired bots passed every check and are on GitHub: Strategy Bot 2.1.2 and Late Day Bot 1.0.2. Now the whole site is checked and published, done at about 07:00",
  "now": [
   {
    "id": "late-repair",
    "name": "Repairs for both bots (2.1.2 and 1.0.2)",
    "why": "A power cut in the second in which a trade opens could make the Late Day Bot trade the same signal again. That was found before it came out. It's repaired in both bots, and both go through their checks again.",
    "link": null,
-   "percent": 60,
-   "doing": "Both repaired bots checked, 9 of 9 checks begun",
-   "left": [
-    "Guides, records and release",
-    "The site checked and published"
-   ],
+   "percent": 75,
+   "doing": "The site checked and published",
+   "left": [],
    "started": "2027-01-01T02:55:36Z",
-   "moved": "2027-01-01T04:06:13Z",
+   "moved": "2027-01-01T04:22:33Z",
    "paused": false
   }
  ],
