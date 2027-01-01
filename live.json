@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T11:50:33Z",
+ "sent": "2027-01-01T11:58:34Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Gold, the Nasdaq and Brent oil are played: +0.120R a trade with no costs over 143 trades, random entries +0.001R. It looks the same as on the currencies, but that isn't proof yet. Separate code checked all 434 trades on candles and found no difference. Now the charts of every trade and the page, online by about 14:30",
+ "automatic": false,
+ "say": "The page about gold, the Nasdaq and Brent gets its last checks, and Arkernel 3.1 is being built.",
  "now": [
   {
    "id": "new-markets",
@@ -15,6 +15,24 @@
    "started": "2027-01-01T07:46:40Z",
    "moved": "2027-01-01T11:36:12Z",
    "paused": false
+  },
+  {
+   "id": "arkernel-3.1",
+   "name": "Arkernel 3.1: several accounts, login, phone, messages",
+   "why": "You want two MetaTrader accounts on one strategy, each with its own risk, in sight from your phone, and a message when something happens.",
+   "link": null,
+   "percent": 0,
+   "doing": "Rules first, then several accounts at once",
+   "left": [
+    "Login and other devices",
+    "Messages by email and browser",
+    "Lifeboat trade",
+    "The new screens",
+    "All checks, guide and release"
+   ],
+   "started": "2027-01-01T11:58:33Z",
+   "moved": "2027-01-01T11:58:34Z",
+   "paused": false
   }
  ],
  "queue": [
@@ -24,23 +42,8 @@
    "link": null
   },
   {
-   "name": "Waiting for your yes: the bot's window on your other devices",
-   "why": "Opening the window from another device on your network or VPN. It needs a proper login first, because the window can start real-money trading. Not started: it waits for your approval.",
-   "link": null
-  },
-  {
-   "name": "Waiting for your yes: messages from the bot",
-   "why": "An email or another message when a trade opens or closes, or when something goes wrong, with settings of its own. Not started: it waits for your approval.",
-   "link": null
-  },
-  {
    "name": "Waiting for your yes: a test of the opposite trend entry",
    "why": "When price turned up again at a broken high, it fell back first in 52 to 56 of 100 trades. A bet on that would be a new strategy, with rules and a test of its own. Not started: it waits for your approval.",
-   "link": null
-  },
-  {
-   "name": "Waiting for your yes: two MetaTraders or two accounts at once",
-   "why": "Today one Arkernel serves one MetaTrader, one account and one strategy. The idea: pick the MetaTrader from a list, tie it to its account number, never let two copies trade the same account, and later several accounts in one window. Not started: it waits for your approval.",
    "link": null
   }
  ]
