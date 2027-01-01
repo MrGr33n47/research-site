@@ -1,37 +1,24 @@
 {
- "sent": "2027-01-01T12:05:44Z",
+ "sent": "2027-01-01T12:17:51Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The page about gold, the Nasdaq and Brent gets its last checks, and Arkernel 3.1 is being built.",
+ "automatic": false,
+ "say": "The page about gold, the Nasdaq and Brent is online. Arkernel 3.1 is being built: several accounts, login, messages.",
  "now": [
-  {
-   "id": "new-markets",
-   "name": "Gold, Nasdaq and Brent oil",
-   "why": "The late-day rule as it is, on three markets that had no part in finding it. You decide about the other eleven after seeing these",
-   "link": "data.html#next",
-   "percent": 95,
-   "doing": "Page on the site",
-   "left": [],
-   "started": "2027-01-01T07:46:40Z",
-   "moved": "2027-01-01T11:36:12Z",
-   "paused": false
-  },
   {
    "id": "arkernel-3.1",
    "name": "Arkernel 3.1: several accounts, login, phone, messages",
    "why": "You want two MetaTrader accounts on one strategy, each with its own risk, in sight from your phone, and a message when something happens.",
    "link": null,
-   "percent": 0,
-   "doing": "Rules first, then several accounts at once",
+   "percent": 25,
+   "doing": "Login and other devices",
    "left": [
-    "Login and other devices",
     "Messages by email and browser",
     "Lifeboat trade",
     "The new screens",
     "All checks, guide and release"
    ],
    "started": "2027-01-01T11:58:33Z",
-   "moved": "2027-01-01T11:58:34Z",
+   "moved": "2027-01-01T12:17:51Z",
    "paused": false
   }
  ],
