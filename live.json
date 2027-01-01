@@ -1,5 +1,5 @@
 {
- "sent": "2027-01-01T03:05:37Z",
+ "sent": "2027-01-01T03:20:47Z",
  "by": "Claude Opus 5.6",
  "automatic": true,
  "say": "Both repaired bots go through their checks, with power cuts at every moment a file is written. Everything should be online at about 07:00",
@@ -9,14 +9,14 @@
    "name": "Repairs for both bots (2.1.2 and 1.0.2)",
    "why": "A power cut in the second in which a trade opens could make the Late Day Bot trade the same signal again. That was found before it came out. It's repaired in both bots, and both go through their checks again.",
    "link": null,
-   "percent": 13,
-   "doing": "Both repaired bots checked, 2 of 9 checks begun",
+   "percent": 20,
+   "doing": "Both repaired bots checked, 3 of 9 checks begun",
    "left": [
     "Guides, records and release",
     "The site checked and published"
    ],
    "started": "2027-01-01T02:55:36Z",
-   "moved": "2027-01-01T03:05:37Z",
+   "moved": "2027-01-01T03:20:47Z",
    "paused": false
   }
  ],
