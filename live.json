@@ -1,7 +1,7 @@
 {
- "sent": "2027-01-01T17:07:47Z",
+ "sent": "2027-01-01T17:18:07Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "Arkernel 3.1 is out. Now silver, the indices and WTI oil: 5 of the 11 are downloaded and being turned into candles. First results late tonight.",
  "now": [
   {
@@ -32,6 +32,11 @@
   {
    "name": "Waiting for your yes: a test of the opposite trend entry",
    "why": "When price turned up again at a broken high, it fell back first in 52 to 56 of 100 trades. A bet on that would be a new strategy, with rules and a test of its own. Not started: it waits for your approval.",
+   "link": null
+  },
+  {
+   "name": "Waiting for your yes: Arkernel fills its news list by itself",
+   "why": "From Forex Factory's own weekly export. It has every event with its currency, time and impact, and needs no login",
    "link": null
   }
  ]
