@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T07:48:00Z",
+ "sent": "2027-01-01T07:50:46Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The real-tick result is final: +0.093R a trade on ticks against +0.088R on 1-minute candles, and a second program agrees on all 60 trades it checked. Its page is being built now. Then Arkernel 3.0 gets its last checks.",
+ "automatic": false,
+ "say": "The late-day test on real ticks is online, on top under Results. Arkernel 3.0 gets its last checks and should be on GitHub at about 11:30. Gold is being downloaded, then Nasdaq and Brent oil.",
  "now": [
   {
    "id": "arkernel",
@@ -17,18 +17,6 @@
    ],
    "started": "2027-01-01T05:25:17Z",
    "moved": "2027-01-01T06:33:46Z",
-   "paused": false
-  },
-  {
-   "id": "late-day-ticks",
-   "name": "The late-day rule on real ticks",
-   "why": "You asked whether 1-minute candles tell the truth. Every trade is filled again on the real ticks.",
-   "link": null,
-   "percent": 75,
-   "doing": "Page on the site",
-   "left": [],
-   "started": "2027-01-01T05:45:51Z",
-   "moved": "2027-01-01T06:46:07Z",
    "paused": false
   },
   {
