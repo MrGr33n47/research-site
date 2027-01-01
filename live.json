@@ -1,18 +1,32 @@
 {
- "sent": "2027-01-01T04:56:04Z",
+ "sent": "2027-01-01T05:30:06Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "Everything you asked for is done and online: the looser trend rules, the late-day hours, the Bollinger settings, and both bots repaired. Nothing is running now. Two questions wait for your answer in the chat",
- "now": [],
+ "now": [
+  {
+   "id": "arkernel",
+   "name": "Arkernel 3.0, the real bot with the new window",
+   "why": "You approved the prototype. The name, the look and all its features go into the real bot",
+   "link": null,
+   "percent": 0,
+   "doing": "Rename to Arkernel, keep settings and records",
+   "left": [
+    "Statistics from the bot's own trades",
+    "The new window with real data",
+    "Tests, phone and computer size",
+    "Short trading check",
+    "Guide, pictures, site"
+   ],
+   "started": "2027-01-01T05:25:17Z",
+   "moved": "2027-01-01T05:30:06Z",
+   "paused": false
+  }
+ ],
  "queue": [
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
-   "link": null
-  },
-  {
-   "name": "Waiting for your yes: a statistics area in the bot's window",
-   "why": "Open trades, the account curve and the numbers behind it, next to what our tests had. Not started: it waits for your approval.",
    "link": null
   },
   {
