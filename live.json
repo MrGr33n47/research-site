@@ -1,23 +1,21 @@
 {
- "sent": "2027-01-01T11:20:04Z",
+ "sent": "2027-01-01T11:21:17Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "All prices of gold, the Nasdaq and Brent oil are here and checked: 901 million ticks. Brent's contract changes once a month, and those jumps are taken out of its prices. Next: count the trades, then run the test. I still expect the results between 15:00 and 17:00",
+ "automatic": false,
+ "say": "Gold, the Nasdaq and Brent oil: the rules are saved, and the test is running now. It gives about 160 trades, more than I'd first said. Results with every chart between 15:00 and 17:00",
  "now": [
   {
    "id": "new-markets",
    "name": "Gold, Nasdaq and Brent oil",
    "why": "The late-day rule as it is, on three markets that had no part in finding it. You decide about the other eleven after seeing these",
    "link": "data.html#next",
-   "percent": 45,
-   "doing": "Turn them into candles and check them",
+   "percent": 85,
+   "doing": "Run it with no costs",
    "left": [
-    "Late-day rule on the three: rules first",
-    "Run it with no costs",
     "Page on the site"
    ],
    "started": "2027-01-01T07:46:40Z",
-   "moved": "2027-01-01T11:14:40Z",
+   "moved": "2027-01-01T11:21:17Z",
    "paused": false
   }
  ],
