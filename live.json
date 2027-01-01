@@ -1,5 +1,5 @@
 {
- "sent": "2027-01-01T09:34:14Z",
+ "sent": "2027-01-01T09:49:20Z",
  "by": "Claude Opus 5.6",
  "automatic": true,
  "say": "Gold, Nasdaq and Brent oil are downloading, and the finished months are turned into candles on both processor cores. The rules of the test are written down and saved before any result. I expect the results between 15:00 and 17:00",
@@ -9,8 +9,8 @@
    "name": "Gold, Nasdaq and Brent oil",
    "why": "The late-day rule as it is, on three markets that had no part in finding it. You decide about the other eleven after seeing these",
    "link": "data.html#next",
-   "percent": 34,
-   "doing": "Download gold, then Nasdaq, then Brent oil, 376 of 488 monthly files the test needs",
+   "percent": 35,
+   "doing": "Download gold, then Nasdaq, then Brent oil, 388 of 488 monthly files the test needs",
    "left": [
     "Turn them into candles and check them",
     "Late-day rule on the three: rules first",
@@ -18,7 +18,7 @@
     "Page on the site"
    ],
    "started": "2027-01-01T07:46:40Z",
-   "moved": "2027-01-01T09:34:14Z",
+   "moved": "2027-01-01T09:49:20Z",
    "paused": false
   }
  ],
