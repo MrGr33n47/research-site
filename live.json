@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T05:30:06Z",
+ "sent": "2027-01-01T05:32:42Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Everything you asked for is done and online: the looser trend rules, the late-day hours, the Bollinger settings, and both bots repaired. Nothing is running now. Two questions wait for your answer in the chat",
+ "automatic": false,
+ "say": "Building Arkernel 3.0, the real bot with the new window. The list of markets to download next is on the Data tab: gold, silver, 10 indices and oil",
  "now": [
   {
    "id": "arkernel",
@@ -24,6 +24,11 @@
   }
  ],
  "queue": [
+  {
+   "name": "Download gold, silver, 10 indices and oil, then check them",
+   "why": "You asked for it. The exact list is on the Data tab, so you can change it first. It starts once Arkernel is finished",
+   "link": "data.html#next"
+  },
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
