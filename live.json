@@ -1,7 +1,7 @@
 {
- "sent": "2027-01-01T07:35:33Z",
+ "sent": "2027-01-01T07:48:00Z",
  "by": "Claude Opus 5.6",
- "automatic": false,
+ "automatic": true,
  "say": "The real-tick result is final: +0.093R a trade on ticks against +0.088R on 1-minute candles, and a second program agrees on all 60 trades it checked. Its page is being built now. Then Arkernel 3.0 gets its last checks.",
  "now": [
   {
@@ -30,14 +30,26 @@
    "started": "2027-01-01T05:45:51Z",
    "moved": "2027-01-01T06:46:07Z",
    "paused": false
+  },
+  {
+   "id": "new-markets",
+   "name": "Gold, Nasdaq and Brent oil",
+   "why": "The late-day rule as it is, on three markets that had no part in finding it. You decide about the other eleven after seeing these",
+   "link": "data.html#next",
+   "percent": 0,
+   "doing": "Download gold, then Nasdaq, then Brent oil",
+   "left": [
+    "Turn them into candles and check them",
+    "Late-day rule on the three: rules first",
+    "Run it with no costs",
+    "Page on the site"
+   ],
+   "started": "2027-01-01T07:46:40Z",
+   "moved": "2027-01-01T07:48:00Z",
+   "paused": false
   }
  ],
  "queue": [
-  {
-   "name": "Download gold, silver, 10 indices and oil, then check them",
-   "why": "You asked for it. The exact list is on the Data tab, so you can change it first. It starts once Arkernel is finished",
-   "link": "data.html#next"
-  },
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
