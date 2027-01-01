@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T01:04:05Z",
+ "sent": "2027-01-01T01:11:00Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The trend strategy with looser rules is tested and its charts are drawn. Its page is being built now. No step passes, so the strategy stays as it is",
+ "automatic": false,
+ "say": "The trend strategy's page is finished and its last check is running: on prices where a coin decides the direction, the same rules win 49.8%, as they should. Online at about 03:25",
  "now": [
   {
    "id": "bot-rest",
