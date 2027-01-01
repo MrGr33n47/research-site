@@ -1,28 +1,16 @@
 {
- "sent": "2027-01-01T08:33:40Z",
+ "sent": "2027-01-01T08:37:20Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Arkernel 3.0 took all known trades exactly as before, and its buttons and tests are fine. Now its guide, its pictures and this site. Gold is being downloaded next to it.",
+ "automatic": false,
+ "say": "Arkernel 3.0 is ready in the folder Ready to Use. Gold, Nasdaq and Brent oil are being downloaded, four files at a time. Meanwhile I write the rules of their test.",
  "now": [
-  {
-   "id": "arkernel",
-   "name": "Arkernel 3.0, the real bot with the new window",
-   "why": "You approved the prototype. The name, the look and all its features go into the real bot",
-   "link": null,
-   "percent": 83,
-   "doing": "Guide, pictures, site",
-   "left": [],
-   "started": "2027-01-01T05:25:17Z",
-   "moved": "2027-01-01T08:09:12Z",
-   "paused": false
-  },
   {
    "id": "new-markets",
    "name": "Gold, Nasdaq and Brent oil",
    "why": "The late-day rule as it is, on three markets that had no part in finding it. You decide about the other eleven after seeing these",
    "link": "data.html#next",
-   "percent": 0,
-   "doing": "Download gold, then Nasdaq, then Brent oil",
+   "percent": 8,
+   "doing": "Download gold, then Nasdaq, then Brent oil, 112 of 599 monthly files",
    "left": [
     "Turn them into candles and check them",
     "Late-day rule on the three: rules first",
@@ -30,7 +18,7 @@
     "Page on the site"
    ],
    "started": "2027-01-01T07:46:40Z",
-   "moved": "2027-01-01T07:48:00Z",
+   "moved": "2027-01-01T08:37:20Z",
    "paused": false
   }
  ],
