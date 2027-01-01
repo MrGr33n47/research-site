@@ -1,15 +1,29 @@
 {
- "sent": "2027-01-01T17:04:02Z",
+ "sent": "2027-01-01T17:07:47Z",
  "by": "Claude Opus 5.6",
  "automatic": false,
- "say": "Arkernel 3.1 is out and its page is online. The eleven other markets are still being downloaded. Their test comes next.",
- "now": [],
- "queue": [
+ "say": "Arkernel 3.1 is out. Now silver, the indices and WTI oil: 5 of the 11 are downloaded and being turned into candles. First results late tonight.",
+ "now": [
   {
+   "id": "new-markets-2",
    "name": "Silver, the indices and WTI oil",
    "why": "You liked what gold and the Nasdaq show. The other eleven markets are being downloaded, up to November 2026. Then the late-day rule as it is runs on all fourteen",
-   "link": null
-  },
+   "link": null,
+   "percent": 0,
+   "doing": "Download the prices and turn them into candles",
+   "left": [
+    "Check every market's hours and prices",
+    "Write the rules down first",
+    "Play the eleven up to October 2023",
+    "Charts and the page",
+    "One fair try on the years up to November 2026"
+   ],
+   "started": "2027-01-01T17:07:46Z",
+   "moved": "2027-01-01T17:07:47Z",
+   "paused": false
+  }
+ ],
+ "queue": [
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
