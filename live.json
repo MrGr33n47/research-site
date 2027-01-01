@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T16:14:53Z",
+ "sent": "2027-01-01T16:24:42Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Arkernel 3.1: the 1,408 known trades came out the same with the new code. Now every test runs once more, then the guide and the release, planned between 21:00 and 22:00 SAST.",
+ "automatic": false,
+ "say": "Arkernel 3.1: the last full round of its tests is running. A trial of the change from older versions found a fault: an update inside the same folder didn't start, because an older settings file lacked the new line. That's repaired. Planned to be out at about 19:30 SAST",
  "now": [
   {
    "id": "arkernel-3.1",
