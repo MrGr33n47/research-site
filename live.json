@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T16:45:11Z",
+ "sent": "2027-01-01T16:48:39Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Arkernel 3.1: the last full round of its tests is running. A trial of the change from older versions found a fault: an update inside the same folder didn't start, because an older settings file lacked the new line. That's repaired. Planned to be out at about 19:30 SAST",
+ "automatic": false,
+ "say": "Arkernel 3.1 is out, in Ready to Use, Versions, Arkernel 3.1. Its page here follows in about 15 minutes.",
  "now": [
   {
    "id": "arkernel-3.1",
