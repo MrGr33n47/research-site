@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T07:17:28Z",
+ "sent": "2027-01-01T07:21:51Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The late-day edge holds on 168 million real ticks: +0.093R a trade, against +0.088R on candles. Now checking how far Exness's spread jumps just after midnight.",
+ "automatic": false,
+ "say": "The late-day trades are being filled on real ticks a second time, because my check found a small mistake in the replay. Its page goes online at about 10:00. Arkernel 3.0 is in its last checks.",
  "now": [
   {
    "id": "arkernel",
