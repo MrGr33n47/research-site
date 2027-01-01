@@ -1,23 +1,21 @@
 {
- "sent": "2027-01-01T14:13:37Z",
+ "sent": "2027-01-01T14:27:03Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Arkernel 3.0.1 is ready to try: several MetaTraders in one window, a login, and your phone. Next: messages by email and browser, then the lifeboat trade. 3.1 follows between 21:00 and 22:00",
+ "automatic": false,
+ "say": "Arkernel 3.1: messages and the lifeboat are done. Now I'm repairing how the window looks on a phone, then all checks run again.",
  "now": [
   {
    "id": "arkernel-3.1",
    "name": "Arkernel 3.1: several accounts, login, phone, messages",
    "why": "You want two MetaTrader accounts on one strategy, each with its own risk, in sight from your phone, and a message when something happens.",
    "link": null,
-   "percent": 40,
-   "doing": "Messages by email and browser",
+   "percent": 60,
+   "doing": "The new screens",
    "left": [
-    "Lifeboat trade",
-    "The new screens",
     "All checks, guide and release"
    ],
    "started": "2027-01-01T11:58:33Z",
-   "moved": "2027-01-01T13:29:31Z",
+   "moved": "2027-01-01T14:27:03Z",
    "paused": false
   }
  ],
