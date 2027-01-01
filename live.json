@@ -1,30 +1,26 @@
 {
- "sent": "2027-01-01T01:49:47Z",
+ "sent": "2027-01-01T01:54:18Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The trend strategy with looser rules is online: no step keeps the edge, so v3 stays as it is. Now the last checks of bot version 2.1.1 run, then it's released",
+ "automatic": false,
+ "say": "Strategy Bot 2.1.1 is on GitHub. Now the Late Day Bot's small repair runs through the same bad evenings, then both go on the site together, at about 05:15",
  "now": [
   {
-   "id": "bot-rest",
-   "name": "Version 2.1.1: a repaired clock, and the last checks of other settings",
-   "why": "The late-day strategy on 1-hour candles uses none of it. Twice the bot had read some brokers' clocks an hour off, so the check of two timeframes runs a third time.",
+   "id": "late-repair",
+   "name": "The same repair for the Late Day Bot (1.0.2)",
+   "why": "The old bot has the same fault with lost orders. The repair is written and gets its own bad evenings after version 2.0 is out.",
    "link": null,
-   "percent": 75,
-   "doing": "Bad evenings once more",
+   "percent": 20,
+   "doing": "Bad evenings",
    "left": [
+    "The same evenings with the old version",
     "Guide, page and publishing"
    ],
-   "started": "2026-12-31T20:12:14Z",
-   "moved": "2027-01-01T01:04:05Z",
+   "started": "2027-01-01T01:54:15Z",
+   "moved": "2027-01-01T01:54:18Z",
    "paused": false
   }
  ],
  "queue": [
-  {
-   "name": "The same repair for the Late Day Bot (1.0.2)",
-   "why": "The old bot has the same fault with lost orders. The repair is written and gets its own bad evenings after version 2.0 is out.",
-   "link": null
-  },
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
