@@ -1,8 +1,8 @@
 {
- "sent": "2027-01-01T12:24:09Z",
+ "sent": "2027-01-01T12:30:51Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "The page about gold, the Nasdaq and Brent is online. Arkernel 3.1 is being built: several accounts, login, messages.",
+ "automatic": false,
+ "say": "Eleven more markets are being downloaded in the background. Arkernel 3.1 comes first: several accounts side by side work, and so does the login.",
  "now": [
   {
    "id": "arkernel-3.1",
@@ -23,6 +23,11 @@
   }
  ],
  "queue": [
+  {
+   "name": "Silver, the indices and WTI oil",
+   "why": "You liked what gold and the Nasdaq show. The other eleven markets are being downloaded, up to November 2026. Then the late-day rule as it is runs on all fourteen",
+   "link": null
+  },
   {
    "name": "Your v3 from the top down: trend and level on the 4-hour chart, entry on the 1-hour chart",
    "why": "Your idea. The daily chart gave 5 setups in 14 years, so it's the 4-hour chart. You mark 30 charts first, then the test runs",
