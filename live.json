@@ -1,16 +1,16 @@
 {
- "sent": "2027-01-01T09:03:52Z",
+ "sent": "2027-01-01T09:12:33Z",
  "by": "Claude Opus 5.6",
- "automatic": true,
- "say": "Arkernel 3.0 is ready in the folder Ready to Use. Gold, Nasdaq and Brent oil are being downloaded, four files at a time. Meanwhile I write the rules of their test.",
+ "automatic": false,
+ "say": "Gold, Nasdaq and Brent oil are downloading, and the finished months are turned into candles on both processor cores. The rules of the test are written down and saved before any result. I expect the results between 15:00 and 17:00",
  "now": [
   {
    "id": "new-markets",
    "name": "Gold, Nasdaq and Brent oil",
    "why": "The late-day rule as it is, on three markets that had no part in finding it. You decide about the other eleven after seeing these",
    "link": "data.html#next",
-   "percent": 22,
-   "doing": "Download gold, then Nasdaq, then Brent oil, 304 of 599 monthly files",
+   "percent": 26,
+   "doing": "Download gold, then Nasdaq, then Brent oil, 348 of 599 monthly files",
    "left": [
     "Turn them into candles and check them",
     "Late-day rule on the three: rules first",
@@ -18,7 +18,7 @@
     "Page on the site"
    ],
    "started": "2027-01-01T07:46:40Z",
-   "moved": "2027-01-01T09:03:52Z",
+   "moved": "2027-01-01T09:12:33Z",
    "paused": false
   }
  ],
